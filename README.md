@@ -1,9 +1,69 @@
-Personne 1 — Deep Learning Engineer
-Reconnaissance des équations- Préparation et prétraitement du dataset.
+## P1 — Deep Learning & Speech Processing
 
-- Fine-tuning de Pix2Tex.
-- Comparaison avant et après entraînement.
-- Évaluation : accuracy, taux d'erreur, exact match.
-- Intégration du modèle dans une API.
+### Sprint 1 — Setup & Proof of Concept
 
-  PyTorch · Pix2Tex · OpenCV · Colab
+Implementation and validation of the multimodal perception and speech synthesis modules using pretrained models running locally on CPU.
+
+### Technologies
+
+- Python 3.11
+- PyTorch (CPU)
+- Pix2Tex — Mathematical Equation Recognition
+- Faster-Whisper Base (INT8) — Speech-to-Text
+- Piper TTS (SIWIS Medium) — Text-to-Speech
+
+### Current Progress
+
+- [x] Python virtual environment setup
+- [x] Pix2Tex proof of concept
+- [x] Mathematical equation recognition benchmark
+- [x] Faster-Whisper proof of concept
+- [x] Piper TTS proof of concept
+- [ ] Dataset selection
+- [ ] Model fine-tuning and evaluation
+- [ ] API integration
+
+### Preliminary Results
+
+| Component | Task | Inference Time | Result |
+|---|---|---|---|
+| Pix2Tex | Image to LaTeX | 1.60 s (avg.) | 5/6 correct |
+| Faster-Whisper | Speech to Text | 4.83 s | RTF: 0.70 |
+| Piper TTS | Text to Speech | 6.09 s | RTF: 0.88 |
+
+All preliminary tests were performed locally on an Intel Core i5-6300U with 8 GB RAM, without a dedicated GPU.
+
+### Installation
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r deep-learning/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+Download the Piper voice model:
+
+```powershell
+python -m piper.download_voices fr_FR-siwis-medium --data-dir deep-learning/models/piper
+```
+
+### Run Proofs of Concept
+
+```powershell
+python deep-learning/poc/test_pix2tex.py
+python deep-learning/poc/benchmark_pix2tex.py
+python deep-learning/poc/test_whisper.py
+python deep-learning/poc/test_piper.py
+```
+
+### Documentation
+
+- [Pix2Tex POC](docs/1-Pix2Tex_proof.png)
+- [Pix2Tex Benchmark](docs/2-Pix2Tex_benchmark.png)
+- [Faster-Whisper POC](docs/3-FasterWhisper_proof.png)
+- [Piper TTS POC](docs/4-PiperTTS_proof.png)
+- [Multimodal POC Summary](docs/4b-Multimodal_POC_summary.png)
+
+### Next Steps
+
+Dataset preparation, OCR model adaptation, performance evaluation and integration with the agentic AI pipeline.
