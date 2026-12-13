@@ -1,18 +1,49 @@
-# main.py
-
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+from sqlalchemy import text
 
-app = FastAPI(title="AI Adaptive Teacher API")
+from app.database.session import get_db
+from app.api.routes.students import router as students_router
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+
+app = FastAPI(
+    title="AI Adaptive Teacher API",
+    description="Backend API for the AI Adaptive Teacher Avatar project",
+    version="1.0.0"
 )
 
-@app.get("/api/health")
-def health():
-    return {"status": "healthy"}
+
+# Allow communication with the Angular frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:4200",
+        "http://127.0.0.1:4200"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+
+# Register the student routes
+app.include_router(
+    students_router,
+    prefix="/api"
+)
+
+
+# Basic API test
+@app.get("/health")
+def health_check():
+    return {"status": "API is running"}
+
+
+# Database connection test through FastAPI
+@app.get("/health/db")
+def database_health(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {
+        "status": "Database connected successfully"
+    }
