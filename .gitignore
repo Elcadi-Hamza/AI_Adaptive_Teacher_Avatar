@@ -5,3 +5,6 @@ __pycache__/
 *.pth
 *.pt
 *.ckpt
+
+#Generative AI
+generative-ai/.venv/

@@ -1,0 +1,25 @@
+# Agent orchestration
+langgraph
+
+# LLM
+ollama
+
+# RAG
+sentence-transformers
+qdrant-client
+pymupdf
+
+# Validation
+pydantic
+pydantic-settings
+
+# Utilities
+python-dotenv
+
+# API integration
+fastapi
+uvicorn
+
+# Testing
+pytest
+pytest-cov
