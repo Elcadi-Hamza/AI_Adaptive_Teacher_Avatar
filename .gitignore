@@ -8,3 +8,7 @@ __pycache__/
 
 #Generative AI
 generative-ai/.venv/
+
+#backend
+backend/.env
+backend/.venv
