@@ -1,10 +1,19 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
-.env
+
+# Model weights
 *.pth
 *.pt
 *.ckpt
+*.onnx
+
+# Downloaded Piper models
+deep-learning/models/piper/
+
+# Environment variables
+.env
 
 #Generative AI
 generative-ai/.venv/
