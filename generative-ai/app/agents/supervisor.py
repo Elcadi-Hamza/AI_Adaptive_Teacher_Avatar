@@ -36,9 +36,15 @@ class SupervisorAgent:
         context: str = ""
     ) -> SupervisorDecision:
 
-        prompt = self.prompt.format(
-            question=question,
-            context=context
+        # prompt = self.prompt.format(
+        #     question=question,
+        #     context=context
+        # )
+
+        prompt = self.prompt.replace(
+            "{question}", question
+        ).replace(
+            "{context}", context
         )
 
         response = ollama.chat(
