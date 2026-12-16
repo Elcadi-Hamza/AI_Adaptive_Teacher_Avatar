@@ -64,4 +64,9 @@
 
 **Testing langGraphWorkflow:**
 
-![Testing langGraphWorkflow:](../docs/yassine/test_langGraphWorkflow)
+![Testing langGraphWorkflow:](../docs/yassine/test_langGraphWorkflow.png)
+
+
+**Testing exerciseGenerator:**
+
+![Testing exerciseGenerator:](../docs/yassine/test_exerciseGenerator.png)
