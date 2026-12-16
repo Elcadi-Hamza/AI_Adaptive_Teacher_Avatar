@@ -1,10 +1,9 @@
 ## Yassine — Generative AI Engineer
+**Create virtual environment and install dependencies**
 
-### 1. Virtual Environment Setup and Dependency Installation
 
 ![Create virtual environment and install dependencies](../docs/yassine/createVenvAndInstallDependencies.png)
 
-### 2. Testing the Ollama Model (Qwen3:4B)
 
 **Sending a prompt to the Ollama model:**
 
@@ -26,3 +25,13 @@
 **Testing Chunking mvp:**
 
 ![Testing Chunking mvp](../docs/yassine/test_chunkingMvp.png)
+
+
+**Testing embedding:**
+
+![Testing embedding:](../docs/yassine/test_chunkingMvp.png)
+
+
+**Testing VectorStroe:**
+
+![Testing embedding:](../docs/yassine/test_vectorStore.png)
