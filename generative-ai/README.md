@@ -41,3 +41,8 @@
 **Testing retriever:**
 
 ![Testing embedding:](../docs/yassine/test_retriever.png)
+
+
+**Testing agentsSchemas:**
+
+![Testing embedding:](../docs/yassine/test_agentsSchemas.png)
