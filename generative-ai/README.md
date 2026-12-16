@@ -1,10 +1,9 @@
 ## Yassine — Generative AI Engineer
+**Create virtual environment and install dependencies**
 
-### 1. Virtual Environment Setup and Dependency Installation
 
 ![Create virtual environment and install dependencies](../docs/yassine/createVenvAndInstallDependencies.png)
 
-### 2. Testing the Ollama Model (Qwen3:4B)
 
 **Sending a prompt to the Ollama model:**
 
@@ -26,3 +25,48 @@
 **Testing Chunking mvp:**
 
 ![Testing Chunking mvp](../docs/yassine/test_chunkingMvp.png)
+
+
+**Testing embedding:**
+
+![Testing embedding:](../docs/yassine/test_chunkingMvp.png)
+
+
+**Testing VectorStroe:**
+
+![Testing VectorStroe:](../docs/yassine/test_vectorStore.png)
+
+
+
+**Testing retriever:**
+
+![Testing retriever:](../docs/yassine/test_retriever.png)
+
+
+**Testing agentsSchemas:**
+
+![Testing agentsSchemas:](../docs/yassine/test_agentsSchemas.png)
+
+
+**Testing knowledgeAgent:**
+
+![Testing knowledgeAgent:](../docs/yassine/test_knowledgeAgent.png)
+
+
+**Testing TeacherAgent:**
+
+![Testing TeacherAgent:](../docs/yassine/test_teacherAgent.png)
+
+**Testing SupervisorAgent:**
+
+![Testing SupervisorAgent:](../docs/yassine/test_supervisorAgent.png)
+
+
+**Testing langGraphWorkflow:**
+
+![Testing langGraphWorkflow:](../docs/yassine/test_langGraphWorkflow.png)
+
+
+**Testing exerciseGenerator:**
+
+![Testing exerciseGenerator:](../docs/yassine/test_exerciseGenerator.png)
