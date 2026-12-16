@@ -24,8 +24,12 @@ class KnowledgeRetriever:
         return [
             {
                 "text": result.payload["text"],
-                "source": result.payload.get("metadata", {}).get("source"),
-                "page": result.payload.get("metadata", {}).get("page"),
+                "source": (
+                    result.payload.get("metadata") or result.payload
+                ).get("source"),
+                "page": (
+                    result.payload.get("metadata") or result.payload
+                ).get("page"),
                 "score": result.score
             }
             for result in results

@@ -46,3 +46,8 @@
 **Testing agentsSchemas:**
 
 ![Testing embedding:](../docs/yassine/test_agentsSchemas.png)
+
+
+**Testing knowledgeAgent:**
+
+![Testing embedding:](../docs/yassine/test_knowledgeAgent.png)

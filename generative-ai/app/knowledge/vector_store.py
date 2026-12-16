@@ -34,6 +34,9 @@ class VectorStore:
                 )
             )
 
+    def close(self):
+        self.client.close()
+
     def add_chunks(self, chunks: list[dict]):
 
         if not chunks:
