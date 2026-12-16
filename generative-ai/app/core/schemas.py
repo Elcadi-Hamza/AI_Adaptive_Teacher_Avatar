@@ -44,7 +44,6 @@ class GeneratedExercise(BaseModel):
 
 
 class SupervisorDecision(BaseModel):
-
     intent: Literal[
         "explain",
         "search_knowledge",

@@ -56,3 +56,7 @@
 **Testing TeacherAgent:**
 
 ![Testing embedding:](../docs/yassine/test_teacherAgent.png)
+
+**Testing SupervisorAgent:**
+
+![Testing embedding:](../docs/yassine/test_supervisorAgent.png)
