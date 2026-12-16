@@ -51,3 +51,8 @@
 **Testing knowledgeAgent:**
 
 ![Testing embedding:](../docs/yassine/test_knowledgeAgent.png)
+
+
+**Testing TeacherAgent:**
+
+![Testing embedding:](../docs/yassine/test_teacherAgent.png)

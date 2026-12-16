@@ -41,3 +41,20 @@ class GeneratedExercise(BaseModel):
     difficulty: Literal["beginner", "intermediate", "advanced"]
     hint: str
     expected_skill: str
+
+
+class SupervisorDecision(BaseModel):
+
+    intent: Literal[
+        "explain",
+        "search_knowledge",
+        "generate_exercise",
+        "clarify",
+        "evaluate_answer"
+    ]
+
+    reasoning: str
+
+    required_agents: list[str]
+
+    requires_math_verification: bool
