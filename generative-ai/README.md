@@ -35,3 +35,9 @@
 **Testing VectorStroe:**
 
 ![Testing embedding:](../docs/yassine/test_vectorStore.png)
+
+
+
+**Testing retriever:**
+
+![Testing embedding:](../docs/yassine/test_retriever.png)
