@@ -21,3 +21,8 @@
 **Testing Pdf information extraction:**
 
 ![pdf information extraction](../docs/yassine/testPdfInformationExtraction.png)
+
+
+**Testing Chunking mvp:**
+
+![Testing Chunking mvp](../docs/yassine/test_chunkingMvp.png)
