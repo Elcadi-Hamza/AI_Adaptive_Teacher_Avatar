@@ -67,3 +67,45 @@ python deep-learning/poc/test_piper.py
 ### Next Steps
 
 Dataset preparation, OCR model adaptation, performance evaluation and integration with the agentic AI pipeline.
+
+
+
+## Sprint 2 — MVP API Integration
+
+The perception and speech modules are exposed as an
+independent FastAPI service running locally on CPU.
+
+### Run the API
+
+```powershell
+python -m uvicorn p1_api.main:app --app-dir deep-learning --port 8001
+```
+
+Swagger UI: http://localhost:8001/docs
+
+### API Endpoints
+
+| Method | Endpoint | Input | Output |
+|---|---|---|---|
+| GET | /health | None | JSON |
+| POST | /api/perception/ocr | Image file | LaTeX JSON |
+| POST | /api/speech/stt | Audio file | Transcription JSON |
+| POST | /api/speech/tts | Text JSON | WAV audio |
+
+### Initial API Results
+
+| Module | Processing Time | Status |
+|---|---|---|
+| OCR - Pix2Tex | 1.032 s | Working |
+| STT - Faster-Whisper | 3.709 s | Working |
+| TTS - Piper | 8.733 s | Working |
+
+Results obtained from individual local CPU tests.
+
+### Integration Tests
+
+With the API server running:
+
+```powershell
+python deep-learning/tests/smoke_test.py
+```
