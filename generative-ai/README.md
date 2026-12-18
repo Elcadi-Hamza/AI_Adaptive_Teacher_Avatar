@@ -242,3 +242,12 @@ All P2 agents can also be injected with `configure_agentic_agents(...)`:
 
 This keeps the compiled LangGraph stable while allowing tests and application
 bootstrap code to provide alternate implementations.
+
+End-to-end LangGraph tests are in `tests/test_workflow_end_to_end.py`. They
+execute the compiled graph with injected test agents and validate both the
+direct Teacher path and the complete evaluation path without Ollama or a real
+RAG backend.
+
+**End-to-end workflow test result:**
+
+![End-to-end LangGraph workflow tests](../docs/anass/test_workflow_end_to_end.png)
