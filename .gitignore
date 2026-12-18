@@ -17,3 +17,7 @@ deep-learning/models/piper/
 
 #Generative AI
 generative-ai/.venv/
+
+#backend
+backend/.env
+backend/.venv
