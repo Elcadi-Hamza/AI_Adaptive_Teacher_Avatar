@@ -1,3 +1,5 @@
+from typing import Any, Protocol
+
 from langgraph.graph import StateGraph, START, END
 
 from app.agents.state import TeacherState
@@ -7,16 +9,29 @@ from app.agents.assessment_agent import AssessmentAgent
 from app.core.schemas import (
     AssessmentRequest,
     ExerciseRequest,
+    ProgressRecord,
     SkillHistory,
 )
 from app.exercises.adaptation import recommend_skill_difficulty
 from app.exercises.generator import ExerciseGenerator
 
 supervisor = SupervisorAgent()
-knowledge = None
 teacher = TeacherAgent()
 assessment = AssessmentAgent()
 exercise_generator = ExerciseGenerator()
+knowledge_agent = None
+
+
+class KnowledgeAgentPort(Protocol):
+    def retrieve_knowledge(self, question: str) -> dict[str, Any]:
+        ...
+
+
+def configure_knowledge_agent(agent: KnowledgeAgentPort) -> None:
+    """Inject the RAG implementation owned by the Knowledge team."""
+
+    global knowledge_agent
+    knowledge_agent = agent
 
 def supervisor_node(state: TeacherState):
 
@@ -30,19 +45,21 @@ def supervisor_node(state: TeacherState):
     }
 
 def knowledge_node(state: TeacherState):
-    global knowledge
+    if knowledge_agent is None:
+        return {
+            "retrieved_documents": [],
+            "knowledge_status": "not_configured",
+            "error_code": "knowledge_agent_not_configured",
+        }
 
-    if knowledge is None:
-        from app.agents.knowledge_agent import KnowledgeAgent
-
-        knowledge = KnowledgeAgent()
-
-    result = knowledge.retrieve_knowledge(
+    result = knowledge_agent.retrieve_knowledge(
         state["question"]
     )
 
     return {
-        "retrieved_documents": result["documents"]
+        "retrieved_documents": result.get("documents", []),
+        "knowledge_status": "found" if result.get("found") else "empty",
+        "knowledge_message": result.get("message", ""),
     }
 
 def teacher_node(state: TeacherState):
@@ -116,6 +133,34 @@ def adaptive_learning_node(state: TeacherState):
         "skill_history": previous_scores,
     }
 
+
+def progress_node(state: TeacherState):
+    assessment_result = state.get("assessment", {})
+    mastery = state.get("mastery", {})
+    difficulty = state.get("difficulty", "beginner")
+    if difficulty not in {"beginner", "intermediate", "advanced"}:
+        difficulty = "beginner"
+
+    record = ProgressRecord(
+        student_id=state.get("student_id"),
+        session_id=state.get("session_id"),
+        skill=state.get("skill", "unknown"),
+        topic=state.get("concept"),
+        score=assessment_result.get("score"),
+        mastery_level=mastery.get(
+            "mastery_level",
+            state.get("mastery_level", "unknown")
+        ),
+        difficulty=difficulty,
+        error_type=assessment_result.get("error_type"),
+        attempts=mastery.get(
+            "attempts",
+            len(state.get("skill_history", []))
+        ),
+    )
+
+    return {"progress_record": record.model_dump()}
+
 def route_intent(state: TeacherState):
 
     intent = state["intent"]
@@ -172,6 +217,7 @@ builder.add_node("teacher", teacher_node)
 builder.add_node("exercise", exercise_node)
 builder.add_node("assessment", assessment_node)
 builder.add_node("adaptive_learning", adaptive_learning_node)
+builder.add_node("progress", progress_node)
 
 builder.add_edge(START, "supervisor")
 
@@ -190,6 +236,7 @@ builder.add_edge("knowledge", "teacher")
 builder.add_edge("teacher", END)
 builder.add_edge("exercise", END)
 builder.add_edge("assessment", "adaptive_learning")
-builder.add_edge("adaptive_learning", "teacher")
+builder.add_edge("adaptive_learning", "progress")
+builder.add_edge("progress", "teacher")
 
 teacher_graph = builder.compile()

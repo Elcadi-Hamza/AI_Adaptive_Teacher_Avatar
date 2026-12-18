@@ -19,6 +19,8 @@ class TeacherState(TypedDict, total=False):
 
     supervisor_decision: dict[str, Any]
     retrieved_documents: list[dict[str, Any]]
+    knowledge_status: str
+    knowledge_message: str
 
     explanation: dict[str, Any]
     exercise: dict[str, Any]
@@ -26,6 +28,7 @@ class TeacherState(TypedDict, total=False):
     assessment_feedback: str
     mastery: dict[str, Any]
     adaptive_decision: dict[str, Any]
+    progress_record: dict[str, Any]
     skill_history: list[float]
     mastery_level: str
     current_difficulty: str

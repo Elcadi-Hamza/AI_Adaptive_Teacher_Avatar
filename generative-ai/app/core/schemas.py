@@ -119,3 +119,17 @@ class AdaptiveDecision(BaseModel):
     ]
     current_difficulty: Literal["beginner", "intermediate", "advanced"]
     next_difficulty: Literal["beginner", "intermediate", "advanced"]
+
+
+class ProgressRecord(BaseModel):
+    """P3-compatible progress event emitted by the Agentic workflow."""
+
+    student_id: str | None = None
+    session_id: int | str | None = None
+    skill: str
+    topic: str | None = None
+    score: float | None = None
+    mastery_level: str
+    difficulty: Literal["beginner", "intermediate", "advanced"]
+    error_type: str | None = None
+    attempts: int

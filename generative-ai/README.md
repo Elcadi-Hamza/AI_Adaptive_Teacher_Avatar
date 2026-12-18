@@ -187,9 +187,10 @@ assessment contract can be validated before changing the existing graph.
 3. Add an Assessment node and the `evaluate_answer` route to LangGraph.
    **In progress:** `evaluate_answer` now routes to `assessment`, and the node
    writes `assessment` plus `verified_solution` into the shared state. Progress
-   persistence remains a separate step. Assessment now transitions through the
-   deterministic adaptive policy before Teacher; the policy updates skill
-   history, mastery level and next difficulty in the shared state.
+   database persistence remains a separate step. Assessment now transitions
+   through the deterministic adaptive policy and emits a P3-compatible
+   `ProgressRecord` before Teacher; the policy updates skill history, mastery
+   level and next difficulty in the shared state.
 4. Connect the result to the P3 `Progress` model.
 5. Add the skill-based adaptive learning policy.
 6. Expose the complete learning turn through FastAPI.
@@ -198,3 +199,23 @@ The exercise generation path is now connected: `generate_exercise` builds an
 `ExerciseRequest`, calls `ExerciseGenerator`, and returns a structured
 `GeneratedExercise`. Ollama failures are returned as a structured workflow
 error instead of the previous `pending` placeholder.
+
+### RAG integration boundary
+
+The LangGraph workflow does not instantiate Qdrant, embeddings or document
+retrieval. The RAG implementation is injected through
+`configure_knowledge_agent(agent)`. The injected object only needs a
+`retrieve_knowledge(question)` method returning the existing shape:
+
+```python
+{
+    "found": True,
+    "documents": [...],
+    "message": ""
+}
+```
+
+If no RAG agent is configured, the graph continues with an empty document
+context and exposes `knowledge_agent_not_configured` in the state. This keeps
+the Agentic workflow testable and lets the RAG implementation evolve
+independently.

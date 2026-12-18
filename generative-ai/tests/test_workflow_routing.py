@@ -4,6 +4,9 @@ import app.graph.workflow as workflow
 from app.graph.workflow import (
     adaptive_learning_node,
     assessment_node,
+    configure_knowledge_agent,
+    knowledge_node,
+    progress_node,
     route_intent,
 )
 
@@ -12,6 +15,35 @@ def test_evaluate_answer_routes_to_assessment():
     state: TeacherState = {"intent": "evaluate_answer"}
 
     assert route_intent(state) == "assessment"
+
+
+def test_knowledge_node_is_safe_without_rag_agent(monkeypatch):
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
+
+    result = knowledge_node({"question": "What is an equation?"})
+
+    assert result["retrieved_documents"] == []
+    assert result["knowledge_status"] == "not_configured"
+    assert result["error_code"] == "knowledge_agent_not_configured"
+
+
+def test_knowledge_agent_is_injected_through_port(monkeypatch):
+    class FakeKnowledgeAgent:
+        def retrieve_knowledge(self, question):
+            assert question == "What is an equation?"
+            return {
+                "found": True,
+                "documents": [{"text": "definition"}],
+            }
+
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
+    configure_knowledge_agent(FakeKnowledgeAgent())
+
+    result = knowledge_node({"question": "What is an equation?"})
+
+    assert result["knowledge_status"] == "found"
+    assert result["retrieved_documents"] == [{"text": "definition"}]
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
 
 
 def test_assessment_node_writes_result_to_state():
@@ -70,3 +102,35 @@ def test_exercise_node_calls_generator(monkeypatch):
 
     assert result["exercise"]["concept"] == "isolate_variable"
     assert result["exercise"]["difficulty"] == "intermediate"
+
+
+def test_progress_node_emits_p3_compatible_record():
+    result = progress_node(
+        {
+            "student_id": "student-42",
+            "session_id": 7,
+            "skill": "isolate_variable",
+            "concept": "first_degree_equation",
+            "difficulty": "beginner",
+            "assessment": {
+                "score": 100,
+                "error_type": None,
+            },
+            "mastery": {
+                "mastery_level": "advanced",
+                "attempts": 2,
+            },
+        }
+    )
+
+    assert result["progress_record"] == {
+        "student_id": "student-42",
+        "session_id": 7,
+        "skill": "isolate_variable",
+        "topic": "first_degree_equation",
+        "score": 100.0,
+        "mastery_level": "advanced",
+        "difficulty": "beginner",
+        "error_type": None,
+        "attempts": 2,
+    }
