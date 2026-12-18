@@ -17,6 +17,42 @@ def test_evaluate_answer_routes_to_assessment():
     assert route_intent(state) == "assessment"
 
 
+def test_math_verification_flag_routes_any_intent_to_assessment():
+    state: TeacherState = {
+        "intent": "explain",
+        "supervisor_decision": {
+            "required_agents": ["teacher"],
+            "requires_math_verification": True,
+        },
+    }
+
+    assert route_intent(state) == "assessment"
+
+
+def test_supervisor_error_routes_to_terminal_error_path():
+    state: TeacherState = {"intent": "error"}
+
+    assert route_intent(state) == "error"
+
+
+def test_explain_routes_to_knowledge_when_selected_by_supervisor():
+    state: TeacherState = {
+        "intent": "explain",
+        "supervisor_decision": {"required_agents": ["knowledge", "teacher"]},
+    }
+
+    assert route_intent(state) == "knowledge"
+
+
+def test_explain_can_route_directly_to_teacher_without_knowledge():
+    state: TeacherState = {
+        "intent": "explain",
+        "supervisor_decision": {"required_agents": ["teacher"]},
+    }
+
+    assert route_intent(state) == "teacher"
+
+
 def test_knowledge_node_is_safe_without_rag_agent(monkeypatch):
     monkeypatch.setattr(workflow, "knowledge_agent", None)
 

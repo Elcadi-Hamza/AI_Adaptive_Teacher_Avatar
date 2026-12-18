@@ -219,3 +219,12 @@ If no RAG agent is configured, the graph continues with an empty document
 context and exposes `knowledge_agent_not_configured` in the state. This keeps
 the Agentic workflow testable and lets the RAG implementation evolve
 independently.
+
+The Supervisor decision is also used for routing: `required_agents` determines
+whether an explanation goes through Knowledge or directly to Teacher. The
+workflow therefore treats the Supervisor as the orchestration authority rather
+than hard-coding Knowledge for every explanation.
+
+When `requires_math_verification` is true, the workflow routes to Assessment
+before Teacher. Supervisor LLM, invalid JSON and unauthorized-agent failures
+are converted into a structured terminal error state.

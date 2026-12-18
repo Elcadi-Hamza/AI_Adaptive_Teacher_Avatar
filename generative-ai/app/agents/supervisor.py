@@ -7,6 +7,10 @@ from app.config.settings import settings
 from app.core.schemas import SupervisorDecision
 
 
+class SupervisorError(RuntimeError):
+    """Raised when the Supervisor cannot produce a safe decision."""
+
+
 class SupervisorAgent:
 
     def __init__(self):
@@ -47,21 +51,29 @@ class SupervisorAgent:
             "{context}", context
         )
 
-        response = ollama.chat(
-            model=self.model,
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],
-            format=SupervisorDecision.model_json_schema(),
-            options={"temperature": 0}
-        )
+        try:
+            response = ollama.chat(
+                model=self.model,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
+                format=SupervisorDecision.model_json_schema(),
+                options={"temperature": 0}
+            )
+        except Exception as exc:
+            raise SupervisorError("Supervisor LLM call failed") from exc
 
-        decision = SupervisorDecision.model_validate_json(
-            response.message.content
-        )
+        try:
+            decision = SupervisorDecision.model_validate_json(
+                response.message.content
+            )
+        except Exception as exc:
+            raise SupervisorError(
+                "Supervisor returned an invalid decision"
+            ) from exc
 
         # Normaliser les noms d'agents connus.
         normalized_agents = [
@@ -78,7 +90,7 @@ class SupervisorAgent:
         selected = set(decision.required_agents)
 
         if not selected.issubset(allowed):
-            raise ValueError(
+            raise SupervisorError(
                 f"Unauthorized agent selection: "
                 f"intent={decision.intent}, "
                 f"required_agents={decision.required_agents}, "

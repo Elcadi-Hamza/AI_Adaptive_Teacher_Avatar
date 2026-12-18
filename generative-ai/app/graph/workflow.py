@@ -6,6 +6,7 @@ from app.agents.state import TeacherState
 from app.agents.supervisor import SupervisorAgent
 from app.agents.teacher_agent import TeacherAgent
 from app.agents.assessment_agent import AssessmentAgent
+from app.agents.supervisor import SupervisorError
 from app.core.schemas import (
     AssessmentRequest,
     ExerciseRequest,
@@ -34,10 +35,16 @@ def configure_knowledge_agent(agent: KnowledgeAgentPort) -> None:
     knowledge_agent = agent
 
 def supervisor_node(state: TeacherState):
-
-    decision = supervisor.decide(
-        state["question"]
-    )
+    try:
+        decision = supervisor.decide(
+            state["question"]
+        )
+    except SupervisorError as exc:
+        return {
+            "intent": "error",
+            "error_code": "supervisor_decision_failed",
+            "error_details": {"message": str(exc)},
+        }
 
     return {
         "intent": decision.intent,
@@ -164,12 +171,24 @@ def progress_node(state: TeacherState):
 def route_intent(state: TeacherState):
 
     intent = state["intent"]
+    if intent == "error":
+        return "error"
+
+    if state.get("supervisor_decision", {}).get(
+        "requires_math_verification",
+        False,
+    ):
+        return "assessment"
+
+    required_agents = set(
+        state.get("supervisor_decision", {}).get("required_agents", [])
+    )
 
     if intent == "search_knowledge":
         return "knowledge"
 
     if intent in {"explain", "clarify"}:
-        return "knowledge"
+        return "knowledge" if "knowledge" in required_agents else "teacher"
 
     if intent == "generate_exercise":
         return "exercise"
@@ -226,8 +245,10 @@ builder.add_conditional_edges(
     route_intent,
     {
         "knowledge": "knowledge",
+        "teacher": "teacher",
         "exercise": "exercise",
         "assessment": "assessment",
+        "error": END,
         "end": END
     }
 )
