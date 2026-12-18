@@ -94,6 +94,52 @@ python -m pytest tests/test_exerciseGenerator.py -q
 
 ![Improved exercise generator test](../docs/anass/test_exerciseGenerator_Amelioré.png)
 
+### P2 validation evidence
+
+The following captures document the Agentic AI validation performed locally
+with Ollama and the compiled LangGraph workflow. They are evidence of the
+corresponding execution paths; unit and integration assertions remain the
+authoritative validation mechanism.
+
+#### Supervisor Agent - intent routing
+
+The Supervisor classifies five representative requests and selects the
+required agents. The evaluation request correctly sets
+`requires_math_verification` to `true`.
+
+![Supervisor Agent intent routing](../docs/anass/test_supervisorAgent.png)
+
+#### Teacher Agent - structured pedagogical response
+
+The Teacher returns a structured response containing the explanation, teaching
+steps, sources, key takeaway and next action.
+
+![Teacher Agent structured response](../docs/anass/test_teacherAgent.png)
+
+#### LangGraph - explanation path without RAG
+
+This execution demonstrates the `Supervisor -> Teacher` path with the RAG
+agent not configured. The workflow continues with an empty document context
+and returns a structured Teacher explanation.
+
+![LangGraph explanation path without RAG](../docs/anass/test_LangGraph.png)
+
+#### LangGraph - mathematical evaluation path
+
+This execution demonstrates the evaluation path with Assessment, Adaptive
+Learning, Progress and Teacher. The answer `x = 4` is verified as correct for
+`2*x + 6 = 14`.
+
+![LangGraph mathematical evaluation path](../docs/anass/test_LanGraph2.png)
+
+#### End-to-end evaluation result
+
+This capture shows the complete real Ollama evaluation command and the
+structured state returned by LangGraph, including the assessment, mastery,
+adaptive decision, progress record and Teacher explanation.
+
+![Complete agentic evaluation workflow](../docs/anass/test_evaluation_workflow_runs_all_agentic_nodes.png)
+
 
 ## Agentic AI - Assessment increment
 

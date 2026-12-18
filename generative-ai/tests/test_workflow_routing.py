@@ -105,7 +105,52 @@ def test_knowledge_agent_is_injected_through_port(monkeypatch):
     result = knowledge_node({"question": "What is an equation?"})
 
     assert result["knowledge_status"] == "found"
-    assert result["retrieved_documents"] == [{"text": "definition"}]
+    assert result["retrieved_documents"] == [{
+        "text": "definition",
+        "source": None,
+        "page": None,
+        "score": None,
+    }]
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
+
+
+def test_knowledge_node_normalizes_the_rag_document_contract(monkeypatch):
+    class FakeKnowledgeAgent:
+        def retrieve_knowledge(self, _question):
+            return {
+                "found": True,
+                "documents": [{
+                    "text": "Une equation contient une inconnue.",
+                    "source": "algebra.pdf",
+                    "page": 4,
+                    "score": 0.91,
+                }],
+                "message": "Source trouvee.",
+            }
+
+    monkeypatch.setattr(workflow, "knowledge_agent", FakeKnowledgeAgent())
+
+    result = knowledge_node({"question": "Qu'est-ce qu'une equation ?"})
+
+    assert result["knowledge_status"] == "found"
+    assert result["knowledge_message"] == "Source trouvee."
+    assert result["retrieved_documents"][0]["source"] == "algebra.pdf"
+    assert result["retrieved_documents"][0]["page"] == 4
+    assert result["retrieved_documents"][0]["score"] == 0.91
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
+
+
+def test_knowledge_node_rejects_malformed_documents(monkeypatch):
+    class MalformedKnowledgeAgent:
+        def retrieve_knowledge(self, _question):
+            return {"found": True, "documents": ["not a document"]}
+
+    monkeypatch.setattr(workflow, "knowledge_agent", MalformedKnowledgeAgent())
+
+    result = knowledge_node({"question": "What is an equation?"})
+
+    assert result["knowledge_status"] == "error"
+    assert result["error_code"] == "knowledge_agent_failed"
     monkeypatch.setattr(workflow, "knowledge_agent", None)
 
 

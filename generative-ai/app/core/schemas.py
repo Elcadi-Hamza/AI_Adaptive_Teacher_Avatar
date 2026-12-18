@@ -9,6 +9,15 @@ class SourceReference(BaseModel):
     excerpt: str
 
 
+class KnowledgeDocument(BaseModel):
+    """Document contract exchanged between the RAG agent and LangGraph."""
+
+    text: str
+    source: str | None = None
+    page: int | None = None
+    score: float | None = None
+
+
 class TeachingStep(BaseModel):
     title: str
     explanation: str

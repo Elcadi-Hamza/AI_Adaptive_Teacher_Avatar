@@ -10,6 +10,7 @@ from app.agents.supervisor import SupervisorError
 from app.core.schemas import (
     AssessmentRequest,
     ExerciseRequest,
+    KnowledgeDocument,
     ProgressRecord,
     SkillHistory,
 )
@@ -104,6 +105,15 @@ def knowledge_node(state: TeacherState):
         result = knowledge_agent.retrieve_knowledge(
             state["question"]
         )
+        if not isinstance(result, dict):
+            raise ValueError("Knowledge Agent must return a dictionary.")
+        raw_documents = result.get("documents", [])
+        if not isinstance(raw_documents, list):
+            raise ValueError("Knowledge Agent documents must be a list.")
+        documents = [
+            KnowledgeDocument.model_validate(document).model_dump()
+            for document in raw_documents
+        ]
     except Exception as exc:
         return {
             "retrieved_documents": [],
@@ -113,8 +123,8 @@ def knowledge_node(state: TeacherState):
         }
 
     return {
-        "retrieved_documents": result.get("documents", []),
-        "knowledge_status": "found" if result.get("found") else "empty",
+        "retrieved_documents": documents,
+        "knowledge_status": "found" if result.get("found") and documents else "empty",
         "knowledge_message": result.get("message", ""),
     }
 
