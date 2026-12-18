@@ -2,6 +2,9 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 
 from p1_api.services.ocr import ocr_service, InvalidImageError
 from p1_api.services.stt import stt_service, InvalidAudioError
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
+from p1_api.services.tts import tts_service
 
 
 app = FastAPI(
@@ -63,3 +66,38 @@ def transcribe_audio(file: UploadFile = File(...)):
             status_code=400,
             detail=str(exc)
         ) from exc
+
+
+class TTSRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+@app.post("/api/speech/tts")
+def generate_speech(request: TTSRequest):
+
+    text = request.text.strip()
+
+    if not text:
+        raise HTTPException(
+            status_code=400,
+            detail="Text cannot be empty"
+        )
+
+    try:
+        audio_bytes, metadata = tts_service.synthesize(text)
+
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Piper model unavailable"
+        ) from exc
+
+    return Response(
+        content=audio_bytes,
+        media_type="audio/wav",
+        headers={
+            "X-Sample-Rate": str(metadata["sample_rate"]),
+            "X-Audio-Duration": str(metadata["audio_duration_s"]),
+            "X-Synthesis-Time": str(metadata["synthesis_time_s"])
+        }
+    )
