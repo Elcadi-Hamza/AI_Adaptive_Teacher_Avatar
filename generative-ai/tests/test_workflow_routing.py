@@ -4,6 +4,7 @@ import app.graph.workflow as workflow
 from app.graph.workflow import (
     adaptive_learning_node,
     assessment_node,
+    configure_agentic_agents,
     configure_knowledge_agent,
     knowledge_node,
     progress_node,
@@ -33,6 +34,32 @@ def test_supervisor_error_routes_to_terminal_error_path():
     state: TeacherState = {"intent": "error"}
 
     assert route_intent(state) == "error"
+
+
+def test_supervisor_agent_can_be_injected(monkeypatch):
+    class FakeSupervisor:
+        def decide(self, question):
+            assert question == "Explain this"
+            return type(
+                "Decision",
+                (),
+                {
+                    "intent": "explain",
+                    "model_dump": lambda self: {
+                        "intent": "explain",
+                        "required_agents": ["teacher"],
+                        "requires_math_verification": False,
+                    },
+                },
+            )()
+
+    monkeypatch.setattr(workflow, "supervisor", workflow.supervisor)
+    configure_agentic_agents(supervisor_agent=FakeSupervisor())
+
+    result = workflow.supervisor_node({"question": "Explain this"})
+
+    assert result["intent"] == "explain"
+    assert result["supervisor_decision"]["required_agents"] == ["teacher"]
 
 
 def test_explain_routes_to_knowledge_when_selected_by_supervisor():
@@ -82,6 +109,20 @@ def test_knowledge_agent_is_injected_through_port(monkeypatch):
     monkeypatch.setattr(workflow, "knowledge_agent", None)
 
 
+def test_knowledge_failure_is_structured(monkeypatch):
+    class FailingKnowledgeAgent:
+        def retrieve_knowledge(self, _question):
+            raise ConnectionError("RAG unavailable")
+
+    monkeypatch.setattr(workflow, "knowledge_agent", FailingKnowledgeAgent())
+
+    result = knowledge_node({"question": "What is an equation?"})
+
+    assert result["knowledge_status"] == "error"
+    assert result["error_code"] == "knowledge_agent_failed"
+    monkeypatch.setattr(workflow, "knowledge_agent", None)
+
+
 def test_assessment_node_writes_result_to_state():
     state: TeacherState = {
         "equation": "2*x + 6 = 14",
@@ -94,6 +135,31 @@ def test_assessment_node_writes_result_to_state():
     assert result["assessment"]["status"] == "correct"
     assert result["assessment"]["score"] == 100
     assert result["verified_solution"] == "4"
+    assert result["assessment_feedback"]
+
+
+def test_teacher_failure_is_structured(monkeypatch):
+    class FailingTeacher:
+        def teach(self, **_kwargs):
+            raise ConnectionError("LLM unavailable")
+
+    monkeypatch.setattr(workflow, "teacher", FailingTeacher())
+
+    result = workflow.teacher_node({"question": "Explain x = 4"})
+
+    assert result["error_code"] == "teacher_generation_failed"
+
+
+def test_assessment_failure_is_structured(monkeypatch):
+    class FailingAssessment:
+        def assess(self, _request):
+            raise RuntimeError("assessment unavailable")
+
+    monkeypatch.setattr(workflow, "assessment", FailingAssessment())
+
+    result = assessment_node({"equation": "x = 4"})
+
+    assert result["error_code"] == "assessment_failed"
     assert result["assessment_feedback"]
 
 

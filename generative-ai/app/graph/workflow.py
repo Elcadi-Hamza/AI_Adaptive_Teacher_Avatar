@@ -28,6 +28,47 @@ class KnowledgeAgentPort(Protocol):
         ...
 
 
+class SupervisorAgentPort(Protocol):
+    def decide(self, question: str) -> Any:
+        ...
+
+
+class TeacherAgentPort(Protocol):
+    def teach(self, **kwargs: Any) -> Any:
+        ...
+
+
+class AssessmentAgentPort(Protocol):
+    def assess(self, request: AssessmentRequest) -> Any:
+        ...
+
+
+class ExerciseGeneratorPort(Protocol):
+    def generate(self, request: ExerciseRequest) -> Any:
+        ...
+
+
+def configure_agentic_agents(
+    *,
+    supervisor_agent: SupervisorAgentPort | None = None,
+    teacher_agent: TeacherAgentPort | None = None,
+    assessment_agent: AssessmentAgentPort | None = None,
+    exercise_agent: ExerciseGeneratorPort | None = None,
+) -> None:
+    """Inject P2 agents without changing the compiled graph."""
+
+    global supervisor, teacher, assessment, exercise_generator
+
+    if supervisor_agent is not None:
+        supervisor = supervisor_agent
+    if teacher_agent is not None:
+        teacher = teacher_agent
+    if assessment_agent is not None:
+        assessment = assessment_agent
+    if exercise_agent is not None:
+        exercise_generator = exercise_agent
+
+
 def configure_knowledge_agent(agent: KnowledgeAgentPort) -> None:
     """Inject the RAG implementation owned by the Knowledge team."""
 
@@ -59,9 +100,17 @@ def knowledge_node(state: TeacherState):
             "error_code": "knowledge_agent_not_configured",
         }
 
-    result = knowledge_agent.retrieve_knowledge(
-        state["question"]
-    )
+    try:
+        result = knowledge_agent.retrieve_knowledge(
+            state["question"]
+        )
+    except Exception as exc:
+        return {
+            "retrieved_documents": [],
+            "knowledge_status": "error",
+            "error_code": "knowledge_agent_failed",
+            "error_details": {"type": type(exc).__name__},
+        }
 
     return {
         "retrieved_documents": result.get("documents", []),
@@ -70,27 +119,32 @@ def knowledge_node(state: TeacherState):
     }
 
 def teacher_node(state: TeacherState):
-
-    response = teacher.teach(
-        question=state["question"],
-        equation=state.get("equation", ""),
-        verified_solution=state.get(
-            "verified_solution",
-            "Non fournie"
-        ),
-        student_level=state.get(
-            "student_level",
-            "beginner"
-        ),
-        retrieved_documents=state.get(
-            "retrieved_documents",
-            []
-        ),
-        assessment_feedback=state.get(
-            "assessment_feedback",
-            ""
+    try:
+        response = teacher.teach(
+            question=state["question"],
+            equation=state.get("equation", ""),
+            verified_solution=state.get(
+                "verified_solution",
+                "Non fournie"
+            ),
+            student_level=state.get(
+                "student_level",
+                "beginner"
+            ),
+            retrieved_documents=state.get(
+                "retrieved_documents",
+                []
+            ),
+            assessment_feedback=state.get(
+                "assessment_feedback",
+                ""
+            )
         )
-    )
+    except Exception as exc:
+        return {
+            "error_code": "teacher_generation_failed",
+            "error_details": {"type": type(exc).__name__},
+        }
 
     return {
         "explanation": response.model_dump()
@@ -98,14 +152,21 @@ def teacher_node(state: TeacherState):
 
 
 def assessment_node(state: TeacherState):
-    result = assessment.assess(
-        AssessmentRequest(
-            equation=state.get("equation", ""),
-            student_answer=state.get("student_answer", ""),
-            expected_skill=state.get("skill", "unknown"),
-            concept=state.get("concept"),
+    try:
+        result = assessment.assess(
+            AssessmentRequest(
+                equation=state.get("equation", ""),
+                student_answer=state.get("student_answer", ""),
+                expected_skill=state.get("skill", "unknown"),
+                concept=state.get("concept"),
+            )
         )
-    )
+    except Exception as exc:
+        return {
+            "error_code": "assessment_failed",
+            "error_details": {"type": type(exc).__name__},
+            "assessment_feedback": "L'évaluation est indisponible.",
+        }
 
     return {
         "assessment": result.model_dump(),
@@ -115,22 +176,28 @@ def assessment_node(state: TeacherState):
 
 
 def adaptive_learning_node(state: TeacherState):
-    assessment_result = state.get("assessment", {})
-    previous_scores = list(state.get("skill_history", []))
-    score = assessment_result.get("score")
-    if score is not None:
-        previous_scores.append(float(score))
+    try:
+        assessment_result = state.get("assessment", {})
+        previous_scores = list(state.get("skill_history", []))
+        score = assessment_result.get("score")
+        if score is not None:
+            previous_scores.append(float(score))
 
-    decision = recommend_skill_difficulty(
-        SkillHistory(
-            skill=state.get("skill", "unknown"),
-            scores=previous_scores,
-            current_difficulty=state.get(
-                "current_difficulty",
-                state.get("difficulty", "beginner")
-            ),
+        decision = recommend_skill_difficulty(
+            SkillHistory(
+                skill=state.get("skill", "unknown"),
+                scores=previous_scores,
+                current_difficulty=state.get(
+                    "current_difficulty",
+                    state.get("difficulty", "beginner")
+                ),
+            )
         )
-    )
+    except Exception as exc:
+        return {
+            "error_code": "adaptive_learning_failed",
+            "error_details": {"type": type(exc).__name__},
+        }
 
     return {
         "mastery": decision.model_dump(),
@@ -142,29 +209,35 @@ def adaptive_learning_node(state: TeacherState):
 
 
 def progress_node(state: TeacherState):
-    assessment_result = state.get("assessment", {})
-    mastery = state.get("mastery", {})
-    difficulty = state.get("difficulty", "beginner")
-    if difficulty not in {"beginner", "intermediate", "advanced"}:
-        difficulty = "beginner"
+    try:
+        assessment_result = state.get("assessment", {})
+        mastery = state.get("mastery", {})
+        difficulty = state.get("difficulty", "beginner")
+        if difficulty not in {"beginner", "intermediate", "advanced"}:
+            difficulty = "beginner"
 
-    record = ProgressRecord(
-        student_id=state.get("student_id"),
-        session_id=state.get("session_id"),
-        skill=state.get("skill", "unknown"),
-        topic=state.get("concept"),
-        score=assessment_result.get("score"),
-        mastery_level=mastery.get(
-            "mastery_level",
-            state.get("mastery_level", "unknown")
-        ),
-        difficulty=difficulty,
-        error_type=assessment_result.get("error_type"),
-        attempts=mastery.get(
-            "attempts",
-            len(state.get("skill_history", []))
-        ),
-    )
+        record = ProgressRecord(
+            student_id=state.get("student_id"),
+            session_id=state.get("session_id"),
+            skill=state.get("skill", "unknown"),
+            topic=state.get("concept"),
+            score=assessment_result.get("score"),
+            mastery_level=mastery.get(
+                "mastery_level",
+                state.get("mastery_level", "unknown")
+            ),
+            difficulty=difficulty,
+            error_type=assessment_result.get("error_type"),
+            attempts=mastery.get(
+                "attempts",
+                len(state.get("skill_history", []))
+            ),
+        )
+    except Exception as exc:
+        return {
+            "error_code": "progress_record_failed",
+            "error_details": {"type": type(exc).__name__},
+        }
 
     return {"progress_record": record.model_dump()}
 

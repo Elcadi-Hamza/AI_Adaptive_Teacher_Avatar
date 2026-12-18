@@ -228,3 +228,17 @@ than hard-coding Knowledge for every explanation.
 When `requires_math_verification` is true, the workflow routes to Assessment
 before Teacher. Supervisor LLM, invalid JSON and unauthorized-agent failures
 are converted into a structured terminal error state.
+
+The other workflow nodes also return structured error data: Knowledge, Teacher,
+Assessment, Adaptive Learning and Progress do not expose raw exceptions to the
+graph caller.
+
+All P2 agents can also be injected with `configure_agentic_agents(...)`:
+
+- `SupervisorAgent`
+- `TeacherAgent`
+- `AssessmentAgent`
+- `ExerciseGenerator`
+
+This keeps the compiled LangGraph stable while allowing tests and application
+bootstrap code to provide alternate implementations.
