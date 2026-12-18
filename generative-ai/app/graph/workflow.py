@@ -4,7 +4,8 @@ from app.agents.state import TeacherState
 from app.agents.supervisor import SupervisorAgent
 from app.agents.teacher_agent import TeacherAgent
 from app.agents.assessment_agent import AssessmentAgent
-from app.core.schemas import AssessmentRequest
+from app.core.schemas import AssessmentRequest, SkillHistory
+from app.exercises.adaptation import recommend_skill_difficulty
 
 supervisor = SupervisorAgent()
 knowledge = None
@@ -54,6 +55,10 @@ def teacher_node(state: TeacherState):
         retrieved_documents=state.get(
             "retrieved_documents",
             []
+        ),
+        assessment_feedback=state.get(
+            "assessment_feedback",
+            ""
         )
     )
 
@@ -75,6 +80,34 @@ def assessment_node(state: TeacherState):
     return {
         "assessment": result.model_dump(),
         "verified_solution": ", ".join(result.correct_solution),
+        "assessment_feedback": result.feedback,
+    }
+
+
+def adaptive_learning_node(state: TeacherState):
+    assessment_result = state.get("assessment", {})
+    previous_scores = list(state.get("skill_history", []))
+    score = assessment_result.get("score")
+    if score is not None:
+        previous_scores.append(float(score))
+
+    decision = recommend_skill_difficulty(
+        SkillHistory(
+            skill=state.get("skill", "unknown"),
+            scores=previous_scores,
+            current_difficulty=state.get(
+                "current_difficulty",
+                state.get("difficulty", "beginner")
+            ),
+        )
+    )
+
+    return {
+        "mastery": decision.model_dump(),
+        "adaptive_decision": decision.model_dump(),
+        "mastery_level": decision.mastery_level,
+        "current_difficulty": decision.next_difficulty,
+        "skill_history": previous_scores,
     }
 
 def route_intent(state: TeacherState):
@@ -111,6 +144,7 @@ builder.add_node("knowledge", knowledge_node)
 builder.add_node("teacher", teacher_node)
 builder.add_node("exercise", exercise_node)
 builder.add_node("assessment", assessment_node)
+builder.add_node("adaptive_learning", adaptive_learning_node)
 
 builder.add_edge(START, "supervisor")
 
@@ -128,6 +162,7 @@ builder.add_conditional_edges(
 builder.add_edge("knowledge", "teacher")
 builder.add_edge("teacher", END)
 builder.add_edge("exercise", END)
-builder.add_edge("assessment", END)
+builder.add_edge("assessment", "adaptive_learning")
+builder.add_edge("adaptive_learning", "teacher")
 
 teacher_graph = builder.compile()

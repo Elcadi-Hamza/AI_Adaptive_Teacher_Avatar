@@ -93,3 +93,29 @@ class AssessmentResult(BaseModel):
     error_type: str | None = None
     feedback: str
     skill: str
+
+
+class SkillHistory(BaseModel):
+    """Scores available for one skill before the next adaptive decision."""
+
+    skill: str
+    scores: list[float] = Field(default_factory=list)
+    current_difficulty: Literal["beginner", "intermediate", "advanced"] = "beginner"
+
+
+class AdaptiveDecision(BaseModel):
+    """Mastery snapshot and next difficulty for one skill."""
+
+    skill: str
+    attempts: int
+    average_score: float | None = None
+    mastery_level: Literal[
+        "unknown",
+        "beginner",
+        "developing",
+        "intermediate",
+        "advanced",
+        "mastered",
+    ]
+    current_difficulty: Literal["beginner", "intermediate", "advanced"]
+    next_difficulty: Literal["beginner", "intermediate", "advanced"]

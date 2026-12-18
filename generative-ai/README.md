@@ -188,7 +188,9 @@ assessment contract can be validated before changing the existing graph.
 3. Add an Assessment node and the `evaluate_answer` route to LangGraph.
    **In progress:** `evaluate_answer` now routes to `assessment`, and the node
    writes `assessment` plus `verified_solution` into the shared state. Progress
-   persistence and Teacher feedback remain separate steps.
+   persistence remains a separate step. Assessment now transitions through the
+   deterministic adaptive policy before Teacher; the policy updates skill
+   history, mastery level and next difficulty in the shared state.
 4. Connect the result to the P3 `Progress` model.
 5. Add the skill-based adaptive learning policy.
 6. Expose the complete learning turn through FastAPI.

@@ -23,8 +23,12 @@ class TeacherState(TypedDict, total=False):
     explanation: dict[str, Any]
     exercise: dict[str, Any]
     assessment: dict[str, Any]
+    assessment_feedback: str
     mastery: dict[str, Any]
     adaptive_decision: dict[str, Any]
+    skill_history: list[float]
+    mastery_level: str
+    current_difficulty: str
 
     error: str
     error_code: str

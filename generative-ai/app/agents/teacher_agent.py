@@ -24,7 +24,8 @@ class TeacherAgent:
         equation: str,
         verified_solution: str,
         student_level: str,
-        retrieved_documents: list[dict]
+        retrieved_documents: list[dict],
+        assessment_feedback: str = ""
     ) -> TeacherResponse:
 
         context = "\n\n".join(
@@ -41,6 +42,7 @@ class TeacherAgent:
             question=question,
             equation=equation,
             verified_solution=verified_solution,
+            assessment_feedback=assessment_feedback,
             retrieved_context=context
         )
 
