@@ -87,6 +87,15 @@ class ExerciseGenerator:
                 raise ExerciseValidationError(
                     "The generated exercise repeats the original equation."
                 )
+            original_verification = self.assessment_agent.verify_equation(original)
+            if (
+                original_verification.status == "verified"
+                and sorted(verification.solutions)
+                == sorted(original_verification.solutions)
+            ):
+                raise ExerciseValidationError(
+                    "The generated exercise has the same mathematical solution as the original."
+                )
 
         return exercise
 

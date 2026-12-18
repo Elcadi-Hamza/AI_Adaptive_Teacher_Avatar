@@ -42,6 +42,57 @@ def test_wrong_answer_is_reported():
     assert result.error_type == "wrong_solution"
 
 
+def test_sign_error_is_detected():
+    result = AssessmentAgent().assess(
+        AssessmentRequest(
+            equation="2*x + 6 = 14",
+            student_answer="x = 10",
+            expected_skill="isolate_variable",
+        )
+    )
+
+    assert result.status == "incorrect"
+    assert result.error_type == "sign_error"
+
+
+def test_transposition_error_is_detected():
+    result = AssessmentAgent().assess(
+        AssessmentRequest(
+            equation="2*x + 6 = 14",
+            student_answer="x = -4",
+            expected_skill="isolate_variable",
+        )
+    )
+
+    assert result.status == "incorrect"
+    assert result.error_type == "transposition_error"
+
+
+def test_rich_answer_uses_the_last_solution_assignment():
+    result = AssessmentAgent().assess(
+        AssessmentRequest(
+            equation="2*x + 6 = 14",
+            student_answer="2x + 6 = 14\n2x = 8\nx = 4",
+            expected_skill="isolate_variable",
+        )
+    )
+
+    assert result.status == "correct"
+
+
+def test_rich_answer_detects_arithmetic_error():
+    result = AssessmentAgent().assess(
+        AssessmentRequest(
+            equation="2*x + 6 = 14",
+            student_answer="2x + 6 = 14\n2x = 8\nx = 5",
+            expected_skill="isolate_variable",
+        )
+    )
+
+    assert result.status == "incorrect"
+    assert result.error_type == "arithmetic_error"
+
+
 def test_empty_answer_is_ungradable():
     result = AssessmentAgent().assess(
         AssessmentRequest(

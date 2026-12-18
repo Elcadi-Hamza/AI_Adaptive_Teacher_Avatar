@@ -68,6 +68,14 @@ def test_validate_exercise_rejects_repeated_original_equation():
         )
 
 
+def test_validate_exercise_rejects_equivalent_original_equation():
+    with pytest.raises(ExerciseValidationError, match="same mathematical solution"):
+        ExerciseGenerator().validate_exercise(
+            _request(),
+            _exercise(equation_latex=r"\frac{2x + 6}{2} = \frac{14}{2}"),
+        )
+
+
 def test_validate_exercise_rejects_wrong_difficulty():
     with pytest.raises(ExerciseValidationError, match="difficulty"):
         ExerciseGenerator().validate_exercise(
