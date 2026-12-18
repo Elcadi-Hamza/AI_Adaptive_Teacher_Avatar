@@ -72,6 +72,29 @@
 ![Testing exerciseGenerator:](../docs/yassine/test_exerciseGenerator.png)
 
 
+## Improved Exercise Generator
+
+The exercise generator now validates the LLM output before returning it to the
+workflow. The validation checks:
+
+- required pedagogical fields;
+- consistency between the requested concept and difficulty;
+- mathematical validity of the generated equation with SymPy;
+- existence of a usable solution;
+- rejection of the original equation when a new exercise is requested.
+
+The JSON prompt is also formatted without interpreting the JSON braces as
+template variables.
+
+The dedicated tests are executed with:
+
+```powershell
+python -m pytest tests/test_exerciseGenerator.py -q
+```
+
+![Improved exercise generator test](../docs/anass/test_exerciseGenerator_Amelioré.png)
+
+
 ## Agentic AI - Assessment increment
 
 This module contains the Supervisor, Knowledge, Teacher and LangGraph prototype
