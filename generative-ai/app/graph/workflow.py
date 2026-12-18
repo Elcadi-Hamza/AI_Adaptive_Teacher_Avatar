@@ -2,12 +2,14 @@ from langgraph.graph import StateGraph, START, END
 
 from app.agents.state import TeacherState
 from app.agents.supervisor import SupervisorAgent
-from app.agents.knowledge_agent import KnowledgeAgent
 from app.agents.teacher_agent import TeacherAgent
+from app.agents.assessment_agent import AssessmentAgent
+from app.core.schemas import AssessmentRequest
 
 supervisor = SupervisorAgent()
-knowledge = KnowledgeAgent()
+knowledge = None
 teacher = TeacherAgent()
+assessment = AssessmentAgent()
 
 def supervisor_node(state: TeacherState):
 
@@ -16,10 +18,17 @@ def supervisor_node(state: TeacherState):
     )
 
     return {
-        "intent": decision.intent
+        "intent": decision.intent,
+        "supervisor_decision": decision.model_dump()
     }
 
 def knowledge_node(state: TeacherState):
+    global knowledge
+
+    if knowledge is None:
+        from app.agents.knowledge_agent import KnowledgeAgent
+
+        knowledge = KnowledgeAgent()
 
     result = knowledge.retrieve_knowledge(
         state["question"]
@@ -52,6 +61,22 @@ def teacher_node(state: TeacherState):
         "explanation": response.model_dump()
     }
 
+
+def assessment_node(state: TeacherState):
+    result = assessment.assess(
+        AssessmentRequest(
+            equation=state.get("equation", ""),
+            student_answer=state.get("student_answer", ""),
+            expected_skill=state.get("skill", "unknown"),
+            concept=state.get("concept"),
+        )
+    )
+
+    return {
+        "assessment": result.model_dump(),
+        "verified_solution": ", ".join(result.correct_solution),
+    }
+
 def route_intent(state: TeacherState):
 
     intent = state["intent"]
@@ -64,6 +89,9 @@ def route_intent(state: TeacherState):
 
     if intent == "generate_exercise":
         return "exercise"
+
+    if intent == "evaluate_answer":
+        return "assessment"
 
     return "end"
 
@@ -82,6 +110,7 @@ builder.add_node("supervisor", supervisor_node)
 builder.add_node("knowledge", knowledge_node)
 builder.add_node("teacher", teacher_node)
 builder.add_node("exercise", exercise_node)
+builder.add_node("assessment", assessment_node)
 
 builder.add_edge(START, "supervisor")
 
@@ -91,6 +120,7 @@ builder.add_conditional_edges(
     {
         "knowledge": "knowledge",
         "exercise": "exercise",
+        "assessment": "assessment",
         "end": END
     }
 )
@@ -98,5 +128,6 @@ builder.add_conditional_edges(
 builder.add_edge("knowledge", "teacher")
 builder.add_edge("teacher", END)
 builder.add_edge("exercise", END)
+builder.add_edge("assessment", END)
 
 teacher_graph = builder.compile()
