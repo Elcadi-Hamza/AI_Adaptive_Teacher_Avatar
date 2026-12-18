@@ -4,13 +4,19 @@ from app.agents.state import TeacherState
 from app.agents.supervisor import SupervisorAgent
 from app.agents.teacher_agent import TeacherAgent
 from app.agents.assessment_agent import AssessmentAgent
-from app.core.schemas import AssessmentRequest, SkillHistory
+from app.core.schemas import (
+    AssessmentRequest,
+    ExerciseRequest,
+    SkillHistory,
+)
 from app.exercises.adaptation import recommend_skill_difficulty
+from app.exercises.generator import ExerciseGenerator
 
 supervisor = SupervisorAgent()
 knowledge = None
 teacher = TeacherAgent()
 assessment = AssessmentAgent()
+exercise_generator = ExerciseGenerator()
 
 def supervisor_node(state: TeacherState):
 
@@ -129,12 +135,33 @@ def route_intent(state: TeacherState):
     return "end"
 
 def exercise_node(state: TeacherState):
+    difficulty = state.get(
+        "current_difficulty",
+        state.get("difficulty", "beginner")
+    )
+    if difficulty not in {"beginner", "intermediate", "advanced"}:
+        difficulty = "beginner"
+
+    request = ExerciseRequest(
+        concept=state.get("concept", "general mathematics"),
+        difficulty=difficulty,
+        original_equation=state.get("equation"),
+    )
+
+    try:
+        exercise = exercise_generator.generate(request)
+    except Exception as exc:
+        return {
+            "exercise": {
+                "status": "error",
+                "message": "Exercise generation failed",
+            },
+            "error_code": "exercise_generation_failed",
+            "error_details": {"type": type(exc).__name__},
+        }
 
     return {
-        "exercise": {
-            "status": "pending",
-            "message": "Exercise generator integration pending"
-        }
+        "exercise": exercise.model_dump()
     }
 
 builder = StateGraph(TeacherState)

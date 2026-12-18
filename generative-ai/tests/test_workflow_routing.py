@@ -1,4 +1,6 @@
 from app.agents.state import TeacherState
+from app.core.schemas import GeneratedExercise
+import app.graph.workflow as workflow
 from app.graph.workflow import (
     adaptive_learning_node,
     assessment_node,
@@ -40,3 +42,31 @@ def test_adaptive_learning_node_updates_skill_history():
     assert result["skill_history"] == [90, 95.0]
     assert result["mastery_level"] == "advanced"
     assert result["current_difficulty"] == "intermediate"
+
+
+def test_exercise_node_calls_generator(monkeypatch):
+    class FakeGenerator:
+        def generate(self, request):
+            assert request.concept == "isolate_variable"
+            assert request.difficulty == "intermediate"
+            assert request.original_equation == "2*x + 6 = 14"
+            return GeneratedExercise(
+                statement="Resous l'equation.",
+                equation_latex="2x + 6 = 14",
+                concept=request.concept,
+                difficulty=request.difficulty,
+                hint="Isole 2x.",
+                expected_skill="isolate_variable",
+            )
+
+    monkeypatch.setattr(workflow, "exercise_generator", FakeGenerator())
+    result = workflow.exercise_node(
+        {
+            "concept": "isolate_variable",
+            "difficulty": "intermediate",
+            "equation": "2*x + 6 = 14",
+        }
+    )
+
+    assert result["exercise"]["concept"] == "isolate_variable"
+    assert result["exercise"]["difficulty"] == "intermediate"

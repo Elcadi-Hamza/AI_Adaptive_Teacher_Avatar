@@ -171,7 +171,6 @@ This increment does not yet:
 - modify `TeacherState`;
 - persist scores in the P3 database;
 - calculate mastery by skill;
-- adapt the next exercise difficulty;
 - expose the graph through FastAPI;
 - connect the result to Angular or the avatar;
 - classify detailed pedagogical mistakes such as sign or transposition errors.
@@ -194,3 +193,8 @@ assessment contract can be validated before changing the existing graph.
 4. Connect the result to the P3 `Progress` model.
 5. Add the skill-based adaptive learning policy.
 6. Expose the complete learning turn through FastAPI.
+
+The exercise generation path is now connected: `generate_exercise` builds an
+`ExerciseRequest`, calls `ExerciseGenerator`, and returns a structured
+`GeneratedExercise`. Ollama failures are returned as a structured workflow
+error instead of the previous `pending` placeholder.
