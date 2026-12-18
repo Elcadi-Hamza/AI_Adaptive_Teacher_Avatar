@@ -70,3 +70,122 @@
 **Testing exerciseGenerator:**
 
 ![Testing exerciseGenerator:](../docs/yassine/test_exerciseGenerator.png)
+
+
+## Agentic AI - Assessment increment
+
+This module contains the Supervisor, Knowledge, Teacher and LangGraph prototype
+described above. The first implementation increment for the `anass_P2_agentic`
+branch adds deterministic mathematical assessment without changing the existing
+agents or the LangGraph workflow.
+
+### Current architecture
+
+```text
+equation + student answer
+          |
+          v
+    AssessmentAgent
+          |
+          v
+       SymPy
+          |
+          v
+assessment result
+```
+
+The Assessment Agent is intentionally independent from Ollama. The language
+model must not be responsible for deciding whether a mathematical answer is
+correct.
+
+### New contracts
+
+The contracts are defined in `app/core/schemas.py`:
+
+- `AssessmentRequest`: equation, student answer and expected skill.
+- `MathVerification`: parsed equation, solutions and verification status.
+- `AssessmentResult`: status, score, correct solution, error type, feedback and
+  evaluated skill.
+
+The existing contracts remain unchanged:
+
+- `SupervisorDecision`
+- `TeacherResponse`
+- `ExerciseRequest`
+- `GeneratedExercise`
+- `SourceReference`
+- `TeachingStep`
+
+### AssessmentAgent behavior
+
+`app/agents/assessment_agent.py` exposes:
+
+- `verify_equation(equation)`: parses and solves one equation with SymPy.
+- `assess(request)`: compares the learner answer with the symbolic solution.
+
+Supported first-version outcomes:
+
+| Status | Meaning |
+| --- | --- |
+| `correct` | The learner answer is symbolically equivalent to the solution. |
+| `incorrect` | The equation is valid but the answer is wrong. |
+| `ungradable` | The answer is empty or cannot be parsed. |
+| `invalid_equation` | The equation cannot be evaluated. |
+
+The first version supports a single variable `x`, accepts answers such as
+`x = 4` and `4`, and compares symbolic values instead of relying only on
+string equality.
+
+### Dependency
+
+SymPy is now listed in `requirements.txt` because mathematical verification is
+performed locally and deterministically.
+
+Install or update dependencies from this directory:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### Targeted tests
+
+The Assessment Agent tests are in `tests/test_assessment_agent.py`:
+
+```powershell
+pytest tests/test_assessment_agent.py -q
+```
+
+The tests cover:
+
+- correct answer `x = 4`;
+- equivalent answer `4`;
+- wrong answer `x = 5`;
+- empty answer;
+- invalid equation.
+
+### Current limitations
+
+This increment does not yet:
+
+- add an Assessment node to `app/graph/workflow.py`;
+- modify `TeacherState`;
+- persist scores in the P3 database;
+- calculate mastery by skill;
+- adapt the next exercise difficulty;
+- expose the graph through FastAPI;
+- connect the result to Angular or the avatar;
+- classify detailed pedagogical mistakes such as sign or transposition errors.
+
+These are deliberately separate increments so that the deterministic
+assessment contract can be validated before changing the existing graph.
+
+### Next implementation steps
+
+1. Run the targeted Assessment tests in the configured Python environment.
+2. Add optional assessment fields to `TeacherState`. **Completed:** the state
+   now carries student answer, skill, assessment, mastery, adaptive decision
+   and structured error data while preserving all existing fields.
+3. Add an Assessment node and the `evaluate_answer` route to LangGraph.
+4. Connect the result to the P3 `Progress` model.
+5. Add the skill-based adaptive learning policy.
+6. Expose the complete learning turn through FastAPI.

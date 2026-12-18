@@ -57,3 +57,39 @@ class SupervisorDecision(BaseModel):
     required_agents: list[str]
 
     requires_math_verification: bool
+
+
+class AssessmentRequest(BaseModel):
+    """Input contract for deterministic mathematical assessment."""
+
+    equation: str
+    student_answer: str
+    expected_skill: str
+    concept: str | None = None
+
+
+class MathVerification(BaseModel):
+    """Result of parsing and solving the submitted equation."""
+
+    equation: str
+    normalized_equation: str | None = None
+    solutions: list[str] = Field(default_factory=list)
+    status: Literal["verified", "invalid", "unsupported"]
+    error: str | None = None
+
+
+class AssessmentResult(BaseModel):
+    """Deterministic assessment result consumed by the graph later."""
+
+    status: Literal[
+        "correct",
+        "incorrect",
+        "ungradable",
+        "invalid_equation"
+    ]
+    score: float | None = None
+    student_answer: str
+    correct_solution: list[str] = Field(default_factory=list)
+    error_type: str | None = None
+    feedback: str
+    skill: str
