@@ -117,7 +117,7 @@ def test_vector_store_and_retriever_share_embedding_service(
             }
         ])
 
-        retriever = KnowledgeRetriever(store=store)
+        retriever = KnowledgeRetriever(store=store, score_threshold=0.0)
         results = retriever.search("isoler l'inconnue")
 
         assert retriever.embeddings is fake_embeddings

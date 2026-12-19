@@ -24,6 +24,10 @@ class Settings(BaseSettings):
 
     top_k: int = 5
 
+    # Calibrated for intfloat/multilingual-e5-small on the course corpus:
+    # relevant French questions score >= 0.81, out-of-domain queries stay below.
+    retrieval_score_threshold: float = 0.81
+
     chunk_size: int = 500
     chunk_overlap: int = 80
 
