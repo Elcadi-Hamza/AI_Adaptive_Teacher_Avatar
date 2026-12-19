@@ -30,6 +30,9 @@ QUESTION :
 SOLUTION MATHÉMATIQUE VALIDÉE :
 {verified_solution}
 
+EVALUATION DE LA REPONSE DE L'ETUDIANT :
+{assessment_feedback}
+
 DOCUMENTS PÉDAGOGIQUES :
 {retrieved_context}
 
