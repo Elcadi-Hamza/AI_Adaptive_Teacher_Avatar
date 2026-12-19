@@ -1,6 +1,10 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 
-from p1_api.services.ocr import ocr_service, InvalidImageError
+from p1_api.services.ocr import (
+    ocr_service,
+    InvalidImageError,
+    OCRModelUnavailableError
+)
 from p1_api.services.stt import stt_service, InvalidAudioError
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -37,7 +41,11 @@ def recognize_equation(file: UploadFile = File(...)):
 
     try:
         return ocr_service.recognize(image_bytes)
-
+    except OCRModelUnavailableError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc)
+        ) from exc
     except InvalidImageError as exc:
         raise HTTPException(
             status_code=400,
