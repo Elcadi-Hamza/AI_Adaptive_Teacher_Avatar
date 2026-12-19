@@ -1,0 +1,25 @@
+{
+  "documents": [
+    {
+      "file": "equations_first_degree.pdf",
+      "title": "Équations et inéquations du premier degré",
+      "concept": "equations_premier_degre",
+      "level": "beginner",
+      "language": "fr"
+    },
+    {
+      "file": "equations_examples.pdf",
+      "title": "Résolution d'équations : vocabulaire, exemples et méthodes",
+      "concept": "resolution_equations",
+      "level": "beginner",
+      "language": "fr"
+    },
+    {
+      "file": "equations_exercises.pdf",
+      "title": "Équations du premier degré : exercices",
+      "concept": "exercices_equations_premier_degre",
+      "level": "intermediate",
+      "language": "fr"
+    }
+  ]
+}
