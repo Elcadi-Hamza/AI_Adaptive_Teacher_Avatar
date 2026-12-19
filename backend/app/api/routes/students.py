@@ -25,7 +25,8 @@ def create_student(
 ):
     new_student = Student(
         username=student_data.username,
-        email=student_data.email
+        email=student_data.email,
+        external_id=student_data.external_id
     )
 
     db.add(new_student)
@@ -36,7 +37,7 @@ def create_student(
         db.rollback()
         raise HTTPException(
             status_code=409,
-            detail="Username or email already exists."
+            detail="Username, email or external_id already exists."
         )
 
     db.refresh(new_student)

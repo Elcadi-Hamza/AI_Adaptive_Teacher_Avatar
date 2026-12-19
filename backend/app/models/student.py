@@ -1,4 +1,3 @@
-
 from sqlalchemy import Column, Integer, String, DateTime, func
 from sqlalchemy.orm import relationship
 
@@ -10,6 +9,15 @@ class Student(Base):
     __tablename__ = "students"
 
     id = Column(Integer, primary_key=True, index=True)
+
+    # Identifier used by P2 / LangGraph (e.g. "student-123").
+    # Our integer id stays the primary key; this is the external alias.
+    external_id = Column(
+        String(64),
+        unique=True,
+        nullable=True,
+        index=True
+    )
 
     username = Column(
         String(50),

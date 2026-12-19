@@ -5,6 +5,10 @@ from sqlalchemy import text
 
 from app.database.session import get_db
 from app.api.routes.students import router as students_router
+from app.api.routes.progress import router as progress_router 
+from app.api.routes.quizzes import router as quiz_router
+from app.api.routes.perception import router as perception_router
+from app.api.routes.speech import router as speech_router
 
 
 app = FastAPI(
@@ -12,6 +16,8 @@ app = FastAPI(
     description="Backend API for the AI Adaptive Teacher Avatar project",
     version="1.0.0"
 )
+
+
 
 
 # Allow communication with the Angular frontend
@@ -23,7 +29,8 @@ app.add_middleware(
     ],
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
+    expose_headers=["X-Sample-Rate", "X-Audio-Duration", "X-Synthesis-Time"]
 )
 
 
@@ -33,6 +40,10 @@ app.include_router(
     prefix="/api"
 )
 
+app.include_router(progress_router, prefix="/api")
+app.include_router(quiz_router, prefix="/api")
+app.include_router(perception_router, prefix="/api")
+app.include_router(speech_router, prefix="/api")
 
 # Basic API test
 @app.get("/health")
