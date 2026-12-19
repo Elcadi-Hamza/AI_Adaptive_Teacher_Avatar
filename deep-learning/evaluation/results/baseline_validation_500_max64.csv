@@ -1,0 +1,501 @@
+id,category,expected,prediction,correct,edit_distance,reference_length,inference_time_s
+linear_1932,linear,- x - 28 = -22,-x-28=-22,1,0,9,1.3662
+linear_1257,linear,11 x + 29 = 62,"1\,\vert\,x+29=62",0,5,9,1.1672
+linear_1672,linear,19 - 4 x = -37,\models\n\rfloor\subseteq\arg\bigstar\bigstar\bigstar\to\cdots\overset{\sim}{\sim}\check{\cal P},0,95,9,2.586
+linear_1829,linear,11 x - 10 = 133,11x-10=133,1,0,10,0.6932
+linear_0916,linear,9 x - 27 = -162,9x-37\longrightarrow-16\rbrace,0,23,10,0.6565
+linear_1509,linear,- 3 x - 15 = 27,\overline{{{\longrightarrow}}}\mathcal{X}\underline{{{-}}}\ \ J\underline{{{\otimes}}}\underline{{{\ K}}}^{\ }\stackrel{\mathcal{\mathcal{X}}},0,133,9,2.3921
+linear_1587,linear,- x - 8 = 2,-x-8=2,1,0,6,0.5448
+linear_0999,linear,x - 2 = -8,\chi\d\lbrack\sum\rightarrow\nabla\rightarrow\nabla,0,51,6,0.6556
+linear_1910,linear,11 - 7 x = -115,\mid1\mid-\bar{7}x=-\mid1\rangle,0,25,10,0.9271
+linear_1379,linear,12 x + 16 = 4,12x+16=4,1,0,8,0.6187
+linear_0666,linear,23 - 7 x = -110,\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D},0,66,10,1.3623
+linear_0728,linear,20 - 11 x = 108,20-11x=108,1,0,10,0.7173
+linear_1880,linear,6 - 12 x = -210,\Theta\ --\ \rfloor\Omega\chi\longrightarrow\mathrm{-\infty\\bar{l}\Theta\ },0,68,10,1.0992
+linear_1599,linear,2 x + 27 = 35,2x+27=35,1,0,8,0.7222
+linear_1726,linear,12 x + 6 = 198,12x+6=198,1,0,9,0.7645
+linear_1103,linear,8 x - 5 = -5,8x-5=-5,1,0,7,0.6826
+linear_1330,linear,14 - 3 x = -7,"\Big|\;\mathcal{A}\longrightarrow\ ^{2}\,\Im\,\mathcal{X}\;\longrightarrow\overline{{{\;}}}",0,77,8,2.839
+linear_1331,linear,12 x + 24 = -36,12x+24=-36,1,0,10,0.9336
+linear_1683,linear,9 - 4 x = -63,9-4x=-63,1,0,8,0.7396
+linear_1740,linear,- 10 x - 1 = -81,-10x-1=-81,1,0,10,0.5987
+linear_0408,linear,22 - 4 x = 102,22-4x=102,1,0,9,0.7076
+linear_1241,linear,21 - 6 x = 123,21-6x=123,1,0,9,0.9835
+linear_1392,linear,11 x + 23 = 23,11x+23=23,1,0,9,0.7402
+linear_0720,linear,19 - 9 x = -134,19-9x=-134,1,0,10,0.6217
+linear_0249,linear,2 x + 1 = -37,2x+1=-37,1,0,8,0.6209
+linear_0844,linear,x - 7 = -25,x-70--25\qquad,0,2,7,0.5655
+linear_0041,linear,9 x - 1 = -100,9x-1\underline{{{--1}}}00,0,17,9,0.8037
+linear_0705,linear,4 x + 8 = 64,4x+8=64,1,0,7,0.6017
+linear_1850,linear,- 9 x - 20 = -146,-9x-20\equiv-146,0,6,11,0.771
+linear_1999,linear,8 x - 13 = 27,{\bf Q}\chi\bf{\bar{-}}\perp\Lambda^{\mu}\bf{\bar{\longrightarrow}}\Lambda^{\mu}\bf{\bar{\scriptscriptstyle=}}\Lambda^{\mu}\rangle,0,127,8,2.2758
+linear_1148,linear,- 2 x - 6 = 0,-2x-6=0,1,0,7,0.5276
+linear_0738,linear,11 x + 1 = 34,11x+1=34,1,0,8,0.632
+linear_0740,linear,12 x - 3 = -183,12x-3=-183,1,0,10,0.7844
+linear_0533,linear,8 - 2 x = 30,8-2x=30,1,0,7,0.5958
+linear_0686,linear,3 x + 26 = 32,\mathcal{\otimes}\mathcal{X}\sqcup\mathcal{X}\mathcal{Z}\mathcal{Z},0,67,8,1.0844
+linear_1525,linear,23 - 5 x = 38,23\leftarrow5x=38,0,10,8,0.6153
+linear_0922,linear,- 11 x - 30 = -19,-1\ 1x-30=-19,1,0,11,0.7117
+linear_0198,linear,10 x + 17 = -73,10x+17=-73,1,0,10,0.6884
+linear_1290,linear,- 3 x - 22 = -34,\longrightarrow{\stackrel{\mathcal{D}}{\otimes}}{\chi}\ \/{\stackrel{\mathcal{D}}{\longrightarrow}}\mathcal{D}\underline{{{-}}}\underline{{{-}}}\underline{,0,151,10,2.5344
+linear_1849,linear,2 - 2 x = 32,2-2x=32,1,0,7,0.5043
+linear_0521,linear,- 12 x - 19 = 29,-12x-19=29,1,0,10,0.7562
+linear_0442,linear,3 - 5 x = -27,3-5x=-27,1,0,8,0.5964
+linear_0123,linear,x - 23 = -7,x-23=-7,1,0,7,0.4936
+linear_0335,linear,- 3 x - 25 = -10,\longrightarrow\mathop{\bigcup}^{\infty}\mathcal{N}\underbrace{\longrightarrow}\overbrace{\longrightarrow}\sp{\mathcal{N}\longrightarrow}\longrightarrow\ \longrightarrow\ \longrightarrow\ \not=,0,187,10,2.302
+linear_1415,linear,9 x - 25 = 128,9x-25=128,1,0,9,0.7223
+linear_0203,linear,8 x + 11 = 11,8x+11=11,1,0,8,1.0456
+linear_1986,linear,x - 8 = 9,x-8=9,1,0,5,0.5361
+linear_0098,linear,- 11 x - 5 = -16,\underline{{{\infty}}}\parallel\chi\ \underline{{{-\ \infty}}}\ \underline{{{\infty}}}\ \underline{{{-\ 0}}}\ \underline{{{\infty}}}\ \underline,0,128,10,3.1473
+linear_1163,linear,19 - 9 x = 64,19-9x=64,1,0,8,0.5512
+linear_1152,linear,30 - 12 x = -78,30-12x=-78,1,0,10,0.6279
+linear_0514,linear,- 5 x - 9 = 46,-5x-9=46,1,0,8,0.6573
+linear_0615,linear,8 x - 21 = -149,8x-21=-149,1,0,10,0.5921
+linear_0997,linear,3 x + 8 = -43,3x+8=-43,1,0,8,0.5433
+linear_1609,linear,9 x - 10 = -37,{\mathrm{O}}\chi-{\mathrm{~l}}(\bar{\leq}\zeta\bar{\ n},0,52,9,1.1071
+linear_1720,linear,8 x - 29 = -125,8x-29=-125,1,0,10,0.6476
+linear_1476,linear,- 8 x - 19 = 141,-8x-19=141,1,0,10,0.5684
+linear_1094,linear,18 - 8 x = -22,\Big|\;\aleph\;\longrightarrow\;\aleph\Big\rangle\chi\;\longrightarrow\;{\cal P}^{*}\Big\rangle,0,84,9,1.2795
+linear_1059,linear,10 x - 27 = -227,10x-27=-227,1,0,11,0.8839
+linear_1292,linear,3 - 10 x = -157,3-10x=-157,1,0,10,1.0801
+linear_0276,linear,x + 30 = 22,x+30=22,1,0,7,0.6135
+linear_1024,linear,4 - 10 x = 84,4-10x=84,1,0,8,0.7643
+linear_0864,linear,11 x + 6 = -5,\mid\mid\chi\ w\mid\Theta\implies\omega,0,37,8,1.0325
+linear_0362,linear,11 x - 5 = -38,\mid\mid\chi\rightarrow\overbrace{\sim}\overbrace{\longrightarrow}\longrightarrow\widetilde{\longrightarrow}\widetilde{\longrightarrow},0,135,9,1.2979
+linear_1810,linear,9 - 6 x = -39,9-6x=-39,1,0,8,0.9143
+linear_1651,linear,27 - 12 x = 27,271\vdash13x\ =37,0,9,9,1.3094
+linear_0969,linear,2 x - 1 = 31,\mathrm{~\operatorname{}}\ {\sqrt{\mathcal{D}}}\ 1\ \to\ \cdots\ \vdash,0,60,7,2.0129
+linear_0307,linear,- 10 x - 12 = 48,-10x-12=48,1,0,10,1.1589
+linear_1513,linear,- 12 x - 3 = 177,-\rfloor\2x x-3\ --177,0,11,10,1.3464
+linear_1816,linear,10 x - 26 = -116,10x-26=-116,1,0,11,1.2749
+linear_0299,linear,- 2 x - 13 = -49,\longrightarrow\sum_{\ell=1}^{\infty}\frac{\pi^{2}}{\sqrt{\frac{\alpha}{\lambda\pi}}^{2}}\stackrel{\ldots}{\rightarrow\alpha\pi}^{,0,125,10,4.6585
+linear_0402,linear,4 x - 15 = 21,4x-15=21,1,0,8,0.57
+linear_0781,linear,20 - 6 x = 92,20-6x=92,1,0,8,0.8753
+linear_0886,linear,4 - 2 x = 0,4-2x=0,1,0,6,0.6883
+linear_1138,linear,- 3 x - 30 = -45,-3x-30=-45,1,0,10,0.8024
+linear_0483,linear,6 x - 7 = -97,6x-7=-97,1,0,8,0.6865
+linear_1917,linear,7 x - 5 = 114,\mathcal{V}\mathcal{X}\longrightarrow\mathcal{\;}\underline{{{>}}}\underline{{{1}}}\underline{{{\lambda}}},0,103,8,1.9432
+linear_0553,linear,12 - 2 x = 38,12-2x\overline{{{-}}}\cdot38,0,21,8,0.9677
+linear_1477,linear,11 x + 30 = 206,"1\,1\,x+30=206",1,0,10,0.7304
+linear_0205,linear,10 x - 17 = 103,10x-17=103,1,0,10,0.5514
+linear_1668,linear,12 x - 29 = 175,12x-29=175,1,0,10,0.6032
+linear_0469,linear,9 x - 24 = 156,9x-24=156,1,0,9,0.5341
+linear_1405,linear,- x - 5 = -17,-x-5=-17,1,0,8,0.4634
+linear_1180,linear,4 x - 24 = 8,4x-24=8,1,0,7,0.5152
+linear_0269,linear,7 x + 30 = -19,7x+30=-119,0,1,9,0.51
+linear_1171,linear,7 x + 14 = 126,7x+\ 14\not{=}\not{D},0,13,9,0.6442
+linear_0369,linear,7 x + 30 = -103,7x+30=-103,1,0,10,0.5797
+linear_0924,linear,- 2 x - 12 = -30,\longrightarrow\stackrel{\prime}{\sim}\vee\star\longrightarrow\bigg|\Big>\angle\longrightarrow\;\longrightarrow\frac{\downarrow}{\sim}\longrightarrow\frac{\downarrow}{\sim}\ 6\Big|,0,176,10,2.0619
+linear_0573,linear,- 6 x - 6 = -42,-6x-6=-42,1,0,9,0.5615
+linear_1936,linear,5 x + 28 = 43,\hat{\bar{\Im}}{\chi}_{\Omega}_{\Omega}_{\Sigma}^{\dagger}\hat{\Psi}_{\Omega}^{\dagger},0,87,8,1.5346
+linear_0748,linear,12 x + 25 = 49,12x+25=49,1,0,9,0.715
+linear_0763,linear,- x - 5 = -5,-x-5=-5,1,0,7,0.5534
+linear_1541,linear,- 8 x - 28 = -84,\not{D}\stackrel{\mathrm{Q}}{\longrightarrow}\stackrel{\mathrm{Q}}{\longrightarrow}\stackrel{\mathrm{\Large~x~}}\longrightarrow\stackrel{\mathrm{\Large~Q~}}{\longrightarrow}\,0,173,10,2.0217
+linear_1809,linear,- 11 x - 30 = 14,-11x-30=14,1,0,10,0.5282
+linear_0859,linear,8 - 8 x = -88,\mathbf{8}-8x=-88,0,9,8,0.5095
+linear_1715,linear,- 9 x - 22 = 131,-9x-22=131,1,0,10,0.6488
+linear_0869,linear,8 - 12 x = -112,8-12x=-112,1,0,10,0.5992
+linear_1785,linear,15 - 2 x = -15,\textstyle\bigsqcup\infty\ --\stackrel{\prime}{\mathcal D}\mathcal{X}\longrightarrow\ [\mathcal{\otimes}],0,99,9,1.0774
+linear_0377,linear,10 x - 24 = -124,10x-24=-124,1,0,11,0.7563
+linear_0750,linear,9 x + 20 = -133,9x+20=-133,1,0,10,0.6018
+linear_0703,linear,2 x + 10 = 48,2x+10=48,1,0,8,0.5022
+linear_1256,linear,x + 2 = -1,x+2=-1,1,0,6,0.4629
+linear_1951,linear,9 x - 13 = -76,\mathrm{O}{\mathcal{X}}\longrightarrow\ \bigg|\mathcal{\longrightarrow}\ \longrightarrow\ -\ \mathrm{P}^{-}\mathcal{Y}\Theta,0,114,9,1.3465
+linear_1790,linear,15 - 2 x = 41,15-2x\underline{{{-41}}},0,17,8,0.6543
+linear_0486,linear,13 - x = 17,\textstyle\bigsqcup\sim\ -\ {\mathcal{X}}\subseteq\bigcup^{\mathcal{+}},0,66,7,0.8764
+linear_1974,linear,x - 22 = -36,x-22=-36,1,0,8,0.4412
+linear_1124,linear,- 12 x - 12 = -84,-12x-12=-84,1,0,11,0.6818
+linear_0384,linear,10 x + 25 = 165,10x+25=165,1,0,10,0.5554
+linear_0532,linear,27 - 10 x = 177,271-10x=177,0,1,10,0.7375
+linear_1255,linear,10 - 10 x = 160,10-10x=160,1,0,10,0.8089
+linear_0741,linear,2 x + 8 = -10,2x+8=-10,1,0,8,1.3423
+linear_0667,linear,16 - 7 x = -40,\mid\in\lbrack\mathcal{V}\mathcal{V}\longrightarrow\overline{{{\;\Delta}}}\longrightarrow\mathcal{A}\big\Vert\mathcal{\bigcup},0,124,9,1.9455
+linear_0207,linear,10 x - 25 = -45,10x-25=-45,1,0,10,0.8014
+linear_1190,linear,9 x - 19 = -100,9x-19=-100,1,0,10,0.6303
+linear_0778,linear,11 x + 15 = 235,"1\,1\,x+1\,5=235",1,0,10,0.7728
+linear_0432,linear,6 x - 28 = 86,6x-28=86,1,0,8,0.6283
+linear_1904,linear,15 - 5 x = -20,\vert\J\emptyset\ -\ \otimes\chi\longrightarrow\angle\Im\Theta\rangle,0,64,9,0.88
+linear_0025,linear,- 9 x - 6 = 21,-9x-6=21,1,0,8,0.6198
+linear_0018,linear,12 x - 1 = 167,12x-1=167,1,0,9,0.6973
+linear_1412,linear,- 9 x - 30 = 123,-9x-30=123,1,0,10,0.6613
+linear_1815,linear,- 3 x - 2 = 25,-3x-2=25,1,0,8,0.7908
+linear_0943,linear,11 - 4 x = -1,1\mid\leftarrow\mathrm{4}x\equiv-\mid,0,33,8,0.7908
+linear_1916,linear,9 x - 29 = 124,9x-29=124,1,0,9,0.6738
+linear_1908,linear,19 - x = 20,\models9-\chi\longrightarrow\ 20,0,26,7,0.8008
+linear_0247,linear,8 x + 27 = -21,8x+\angle/\equiv-21,0,13,9,0.7615
+linear_0937,linear,- 7 x - 22 = -92,\mathbb{C}^{7}7^{2}\not\to\mathbb{Z}^{2}\not\longrightarrow\emptyset\geq,0,63,10,1.3354
+linear_0358,linear,- 10 x - 27 = 73,-1{\backslash}x-27=73,0,12,10,0.744
+linear_1590,linear,24 - 6 x = 60,\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D}\mathcal{D},0,77,8,1.2079
+linear_1406,linear,13 - 11 x = 24,13-11x=24,1,0,9,0.8603
+linear_0807,linear,12 x + 27 = 243,12x+27=243,1,0,10,0.7476
+linear_1873,linear,10 x - 29 = 71,10x-29=71,1,0,9,0.7577
+linear_1030,linear,- 6 x = 42,-6x=42,1,0,6,0.5433
+linear_0067,linear,4 x - 29 = -81,4x-29=-81,1,0,9,0.7768
+linear_1108,linear,10 x - 6 = -156,10x-6=-156,1,0,10,0.6618
+linear_0980,linear,27 - x = 23,271-x=23,0,1,7,0.6695
+linear_0867,linear,2 x + 7 = 5,2x+7=5,1,0,6,0.416
+linear_1637,linear,- 8 x - 18 = -26,\mp\aleph_{\mathcal{Q}\mathcal{X}}\underline{{{-\;}}}\downarrow\underline{{{\otimes\;}}}\underline{{{-\;}}}\underline{{{-\;}}}\mathcal{Z,0,125,10,2.3418
+linear_1077,linear,3 x + 6 = -9,3x+6=-9,1,0,7,0.6487
+linear_0111,linear,11 x + 16 = 181,"1\,1\,x+16=181",1,0,10,0.7695
+linear_0263,linear,30 - 11 x = 8,"30-\ 1\,\mathrm{l}\,\mathrm{l}\,\mathrm{}\,\mathrm{,}\,\mathrm{=\,8}\,\mathrm{.}",0,58,8,2.0518
+linear_1182,linear,- 2 x - 26 = -24,\longrightarrow\sum_{i=1}^{\infty}\frac{g_{i}}{\alpha_{i}}\stackrel{\sim}{\longrightarrow}{\sim}\frac{1}{\alpha_{i}},0,115,10,2.5427
+linear_1537,linear,7 x + 13 = 146,\mathcal{V}_{X}+\mathcal{10}\underline{{{-1}}}\mathcal{+0},0,55,9,1.2013
+linear_1944,linear,7 - x = 23,7-x=23,1,0,6,0.428
+linear_0815,linear,9 x - 11 = 79,{\9}\chi\rightarrow\ |\mid\longrightarrow\stackrel{\mathcal{D}}{\mathcal{D}},0,73,8,1.145
+linear_0574,linear,3 x - 9 = -39,3x-9=-39,1,0,8,0.5707
+linear_1047,linear,7 x + 16 = 58,7x+16=58,1,0,8,0.5627
+linear_1760,linear,1 - 7 x = 85,\hat{{\bf I}}\;-\;\hat{\overline{{{\bf\nabla}}}}\chi\;\overline{{{\bf C}}}\;\underline{{{\otimes}}},0,88,7,1.9616
+linear_1789,linear,5 x + 4 = 104,\mathcal{\L}\mathcal{X}\mathcal{+\ }\mathcal{+\L}\mathcal{+\L}\mathcal{+\L}\mathcal{+\L},0,85,8,1.7081
+linear_1006,linear,10 x + 3 = -57,1(0x+3/\equiv-57),0,9,9,0.8318
+linear_0563,linear,6 x + 19 = 133,6x+19=133,1,0,9,0.955
+linear_1177,linear,- x - 11 = -12,-x-11=-12,1,0,9,0.7462
+linear_1763,linear,- 6 x - 18 = 60,-6x-18=60,1,0,9,0.5264
+linear_0646,linear,- 10 x - 9 = 131,-10x-9=131,1,0,10,0.7086
+linear_1272,linear,- 12 x - 3 = 93,\longrightarrow\Big|\Im\frac{\sqrt{}}{\sqrt{}}\longrightarrow\ \longrightarrow\ \longrightarrow\ \Big|\emptyset\frac{\downarrow}{\sqrt{}},0,131,9,1.8864
+linear_0761,linear,- x - 2 = 14,-x-2=14,1,0,7,0.6695
+linear_1827,linear,4 x + 20 = 84,"\operatorname*{det}_{\Omega}\chi\,\mathrm{ut}\,\gg\iiint\longrightarrow\ \frac{\bf G\,}{\otimes\Lambda_{\mathbb{H}}}",0,107,8,2.0512
+linear_1737,linear,- 4 x - 27 = -75,\longrightarrow\frac{\lambda\protect\lambda\rightarrow\begin{array}{c}{{0}}\\ {{0}}\end{array}\longrightarrow\longrightarrow\frac{\alpha}{\longrightarrow}\sum,0,156,10,2.3423
+linear_0087,linear,25 - 11 x = 14,25-11x=14,1,0,9,0.6911
+linear_1109,linear,8 x - 12 = -52,"\mathrm{\bfQ}\chi\,\longrightarrow\,\bigg|\,\mathcal{\;}\overline{{{-\;}}}\,\longrightarrow\,\frac{\infty}{\infty}\mathcal{W\;}",0,110,9,2.0083
+linear_1756,linear,- 12 x - 9 = -33,\longrightarrow\Big|\stackrel{\gamma}{\sim}\chi\longrightarrow\ 0\Big|\longrightarrow\ 0\stackrel{\gamma}{\longrightarrow}\longrightarrow,0,133,10,1.4789
+linear_1566,linear,- 5 x - 22 = -17,\longrightarrow\stackrel{\triangle}{\sim}\chi\;\longrightarrow\;\stackrel{\gamma}{\sim}\;\longrightarrow\;\mp\;\downarrow\Big>^{\neq},0,123,10,2.0584
+linear_0014,linear,18 - 6 x = 12,18-6x=12,1,0,8,0.5578
+linear_1935,linear,12 - 11 x = 89,12-11x=89,1,0,9,0.7849
+linear_1009,linear,12 x + 28 = -80,12x+28=-80,1,0,10,0.6795
+linear_1359,linear,2 x + 28 = 28,2x+28\equiv28,0,6,8,0.6167
+linear_1385,linear,3 x + 17 = -28,\stackrel{\mathcal{}}{\sim}\chi\mathrm{~u~}\underline{{{\ |}}}\stackrel{\mathcal{}\longrightarrow}{\longrightarrow}\stackrel{\mathcal{}\longrightarrow}{\longrightarrow}\stackrel{\mathcal,0,184,9,2.4551
+linear_0161,linear,- 3 x - 7 = 47,-3x-7=47,1,0,8,0.5725
+linear_0246,linear,2 x + 4 = 32,2x+4=32,1,0,7,0.4855
+linear_1859,linear,- 11 x - 25 = 151,-11x-25=151,1,0,11,0.7535
+linear_1596,linear,- 12 x - 16 = 32,-1.2x-16=32,0,1,10,0.6802
+linear_0320,linear,5 x + 8 = -2,5x+8=-2,1,0,7,0.613
+linear_0730,linear,5 x - 5 = 65,5x-5=65,1,0,7,0.5688
+linear_1267,linear,6 - 8 x = -82,6-8x=-82,1,0,8,0.8346
+linear_1713,linear,x + 14 = 24,x+14=24,1,0,7,0.4887
+linear_0512,linear,- 6 x - 26 = -116,-6x-26=-116,1,0,11,0.7581
+linear_1710,linear,22 - x = 21,\mathcal{D}\mathcal{D}\;\longrightarrow\;\mathcal{A}\;\underline{{{D}}}\;\underline{{{D}}}\;,0,82,7,1.5334
+linear_0416,linear,7 x - 6 = -48,7x-6=-48,1,0,8,0.5249
+linear_0470,linear,9 x - 28 = -37,\mathrm{GM}\chi\mathrm{-\overline{{{\bf\nabla}}}\cdots\overline{{{\bf\nabla}}\otimes\overline{{{\bf\nabla}}}-\mu_{\bf\nabla}^{2,0,125,9,2.756
+linear_0424,linear,16 - 12 x = 148,16-12x=148,1,0,10,0.7253
+linear_0544,linear,x - 4 = -18,x-4=-18,1,0,7,0.578
+linear_0496,linear,6 x - 22 = 2,6x-22=2,1,0,7,0.583
+linear_1985,linear,2 x - 16 = 4,2x-16=4,1,0,7,0.6443
+linear_0481,linear,18 - 8 x = 66,18-8x=66,1,0,8,0.6316
+linear_0409,linear,16 - 3 x = 19,16-3x=19,1,0,8,0.5435
+linear_1885,linear,- 8 x - 20 = 52,-8x-20=52,1,0,9,0.7118
+linear_1022,linear,- 6 x - 9 = 81,-6x-9=81,1,0,8,0.605
+linear_0390,linear,29 - 8 x = 45,29--8x=45,0,1,8,0.6769
+linear_1400,linear,24 - 4 x = 76,\gamma_{\lambda{}(\alpha))=\Omega_{\lambda}\chi_{\lambda}\longrightarrow\psi(\lambda)+(2\lambda)\nonumber(\mathrm{)},0,115,8,2.005
+linear_1529,linear,6 x - 4 = 98,6x-4=98,1,0,7,0.6491
+linear_0375,linear,- 10 x = -20,-10x=-20,1,0,8,0.6287
+linear_0552,linear,7 x + 5 = 110,"\mathcal{V}\chi+\underline{{{\sim}}}\supset\underline{{{-}}}\downarrow\downarrow\slash{c}\ ,",0,89,8,1.5406
+linear_1175,linear,- 9 x - 12 = -66,\mp9\chi\ -\ \mid\mathcal{D}\supset\ \longrightarrow\ \longrightarrow\Theta,0,65,10,1.0514
+linear_0448,linear,- 8 x - 16 = -88,-8x-16=-88,1,0,10,0.7311
+linear_0725,linear,9 x - 19 = -127,9x-19=-127,1,0,10,0.7163
+linear_0643,linear,x - 4 = -3,x-4=-3,1,0,6,0.587
+linear_0976,linear,6 x - 27 = -123,6x-37rfloor\underline{{{-}}}-1\underline{{{\mathcal{D}}}},0,51,10,1.232
+linear_0366,linear,12 x - 10 = 206,12x-10=206,1,0,10,0.6922
+linear_1136,linear,8 x + 9 = -55,8x+9=-55,1,0,8,0.5656
+linear_0156,linear,- 12 x - 23 = 169,-12x-23=169,1,0,11,0.985
+linear_0701,linear,- 3 x - 15 = -12,\longrightarrow\stackrel{\mathcal{}}{\longrightarrow}\mathcal{N}\underbrace{-\ \ }{\downarrow\atop\sim}\ \Big|\Q\supset\ \longrightarrow\ \not=\bigcup,0,138,10,2.2576
+linear_1682,linear,10 x - 24 = 106,10x-24=106,1,0,10,0.7513
+quadratic_0883,quadratic,2 x^{2} + 6 x + 4 = 0,2x^{2}+6x+4=0,1,0,11,0.8496
+quadratic_1029,quadratic,- 4 x^{2} + 100 x - 616 = 0,-4x^{2}+100x-616=0,1,0,16,0.8145
+quadratic_0813,quadratic,4 x^{2} + 12 x - 432 = 0,4x^{2}+12x-432=0,1,0,14,1.1978
+quadratic_0309,quadratic,- 4 x^{2} - 16 x + 384 = 0,-4x^{2}-16x+384=0,1,0,15,1.4158
+quadratic_1395,quadratic,2 x^{2} - 4 x - 390 = 0,"\chi^{2}-4x-396)\underline{{{-}}}(0,\underline{{{0}}}",0,41,13,2.2526
+quadratic_0884,quadratic,4 x^{2} + 16 x + 16 = 0,4x^{2}+16x+16=0,1,0,13,1.4102
+quadratic_0726,quadratic,- 4 x^{2} - 28 x - 40 = 0,-\bar{4}\chi^{2}\h-\lambda\aleph x-\bar{4}(\alpha,0,38,14,1.9242
+quadratic_0173,quadratic,- 3 x^{2} + 21 x = 0,-3x^{2}+21x=0,1,0,11,0.883
+quadratic_1128,quadratic,- 2 x^{2} + 2 x + 420 = 0,-\Im x^{2}\sp{2}\l+\ Z\chi\sb{+}\ A\f\l=\Theta,0,32,14,1.5604
+quadratic_0243,quadratic,- 3 x^{2} - 60 x - 297 = 0,-3x^{2}-60x-297=0,1,0,15,0.8286
+quadratic_0544,quadratic,x^{2} + 18 x + 80 = 0,x^{2}+18x+80=0,1,0,12,0.6595
+quadratic_0721,quadratic,450 - 2 x^{2} = 0,4\varsigma(0-2x^{2}=0,0,10,10,0.6394
+quadratic_1370,quadratic,- 4 x^{2} - 72 x - 288 = 0,-4x^{2}-72x-288=0,1,0,15,0.7561
+quadratic_1088,quadratic,3 x^{2} - 30 x + 75 = 0,3x^{2}-3(9x+79\underline{{{-}}},0,20,13,0.8775
+quadratic_0976,quadratic,4 x^{2} + 20 x - 336 = 0,4x^{2}+20x-336=0,1,0,14,0.7209
+quadratic_0059,quadratic,- 2 x^{2} - 50 x - 300 = 0,-2x^{2}-50x-300=0,1,0,15,0.768
+quadratic_0547,quadratic,4 x^{2} - 32 x - 80 = 0,4x^{2}-3\mathcal{D}x-\mathbf{8}(0\underline{{{-}}},0,38,13,1.082
+quadratic_0384,quadratic,3 x^{2} + 66 x + 315 = 0,3x^{2}+66x+315=0,1,0,14,0.7321
+quadratic_1291,quadratic,- 4 x^{2} + 28 x + 176 = 0,-4x^{2}+28x+176=0,1,0,15,0.982
+quadratic_1415,quadratic,2 x^{2} + 52 x + 338 = 0,2x^{2}+52x+338=0,1,0,14,0.7712
+quadratic_1280,quadratic,4 x^{2} - 32 x + 28 = 0,4x^{2}-3\mathcal{D}\chi+\mathcal{D}\underline{{{S}}},0,43,13,1.03
+quadratic_0226,quadratic,- x^{2} + 24 x - 140 = 0,-\chi^{2}\vdash\mathcal{D}\lambda\chi-\ |\mathcal{A}(\underline{{{\bigcup}}}\underline{{{\bigcup}}}\underline{{{\bigcup}}}\underline{{{\bigcup,0,134,14,2.2214
+quadratic_0220,quadratic,- 3 x^{2} + 24 x = 0,-3x^{2}+\ 24x=0,1,0,11,0.5988
+quadratic_0945,quadratic,- 3 x^{2} - 51 x - 156 = 0,-3x^{2}-51x-156=0,1,0,15,0.8049
+quadratic_0302,quadratic,- x^{2} - 4 x + 60 = 0,-x^{2}-4x+60=0,1,0,12,0.7083
+quadratic_0210,quadratic,x^{2} - 2 x - 168 = 0,x^{2}-2x-168=0,1,0,12,0.717
+quadratic_1183,quadratic,3 x^{2} - 9 x = 0,3x^{2}-9x\underline{{{}}},0,2,9,0.6778
+quadratic_0630,quadratic,x^{2} - 2 x - 143 = 0,x^{2}-2x-143=0,1,0,12,0.7352
+quadratic_0337,quadratic,x^{2} - 16 x + 63 = 0,x^{2}-16x+63=0,1,0,12,0.7283
+quadratic_0867,quadratic,- x^{2} + 14 x - 24 = 0,-x^{2}+14x-24=0,1,0,13,0.7943
+quadratic_1390,quadratic,x^{2} + 7 x - 18 = 0,x^{2}+7x-18=0,1,0,11,0.592
+quadratic_0141,quadratic,3 x^{2} - 18 x - 405 = 0,3x^{2}-18x-405=0,1,0,14,0.7592
+quadratic_1297,quadratic,- x^{2} - 12 x - 35 = 0,-x^{2}-12x-35=0,1,0,13,0.9004
+quadratic_1337,quadratic,x^{2} - 24 x + 140 = 0,x^{2}-\gg\!{\lambda}x+1\lambda\bar{u}=0,0,26,13,1.2176
+quadratic_0416,quadratic,- x^{2} - 11 x - 24 = 0,-x^{2}-11x-24=0,1,0,13,1.0715
+quadratic_1052,quadratic,- 3 x^{2} - 87 x - 630 = 0,-3x^{2}-87x-630=0,1,0,15,0.953
+quadratic_0927,quadratic,4 x^{2} + 24 x - 160 = 0,4x^{2}+24x-160=0,1,0,14,0.9958
+quadratic_1398,quadratic,- 2 x^{2} + 26 x - 84 = 0,-\mathcal{D}\chi^{2}+\mathcal{D}\mathcal{S}\mathcal{D}\mathcal{D}\mathcal{D},0,70,14,1.5419
+quadratic_0745,quadratic,- 3 x^{2} - 45 x = 0,-3x^{2}-45x=0,1,0,11,0.7659
+quadratic_0449,quadratic,- 4 x^{2} + 76 x - 352 = 0,-4x^{2}+76x-352=0,1,0,15,0.9567
+quadratic_0267,quadratic,- 4 x^{2} - 44 x - 112 = 0,-4x^{2}-44x-112=0,1,0,15,1.2277
+quadratic_0217,quadratic,x^{2} - 24 x + 135 = 0,x^{2}-\gg\!{\cal{A}}x+135\longrightarrow(0),0,29,13,1.1985
+quadratic_1034,quadratic,- 2 x^{2} + 18 x + 44 = 0,-\Im x^{2}\sp{2}\sb{\l}\downarrow\mathrm{8}\l{x}\downarrow\ 4\l{0}\l,0,55,14,1.7814
+quadratic_0316,quadratic,3 x^{2} + 9 x - 324 = 0,3x^{2}+9x-324=0,1,0,13,0.7369
+quadratic_0930,quadratic,- 3 x^{2} + 24 x + 99 = 0,"-{3}{\chi}^{2}\,\d1^{\ }\,\ d{\chi}+\,\bf0\,g\,\longrightarrow\,0",0,41,14,1.5623
+quadratic_1459,quadratic,2 x^{2} - 4 x - 336 = 0,\chi^{2}-4x-336=0,0,4,13,1.057
+quadratic_1334,quadratic,x^{2} - 9 x - 52 = 0,x^{2}-9x-52=0,1,0,11,1.0166
+quadratic_1053,quadratic,- 4 x^{2} + 36 x - 72 = 0,-\lambda\chi^{2}\vdash\ 36\chi-7\lambda\underline{{{-}}},0,45,14,1.9814
+quadratic_1281,quadratic,x^{2} - 6 x - 72 = 0,x^{2}-6x-72=0,1,0,11,0.8377
+quadratic_1210,quadratic,4 x^{2} + 52 x + 168 = 0,4x^{2}+52x+168=0,1,0,14,0.8833
+quadratic_0428,quadratic,- 3 x^{2} - 3 x + 60 = 0,-3x^{2}-3x+60=0,1,0,13,1.3356
+quadratic_0698,quadratic,3 x^{2} - 588 = 0,3x^{2}-588=0,1,0,10,0.7766
+quadratic_0215,quadratic,2 x^{2} - 24 x + 70 = 0,\ F_{1}^{e}\ F_{2}^{e}\mathrm{~}\ F_{1}^{e}\mathrm{~}\Phi\mathrm{~}\Phi,0,63,13,3.7853
+quadratic_0999,quadratic,- 4 x^{2} - 4 x + 624 = 0,-\mathrm{d}x^{2}-\mathrm{d}x+6\mathrm{}2\mathrm{}4=0,0,38,14,6.6763
+quadratic_0385,quadratic,4 x^{2} + 48 x - 180 = 0,4x^{2}+48x-180=0,1,0,14,5.3767
+quadratic_0789,quadratic,- 2 x^{2} - 10 x + 208 = 0,-2x^{2}-10x+208=0,1,0,15,1.4265
+quadratic_0959,quadratic,- x^{2} + 6 x + 7 = 0,-x^{2}+6x+7=0,1,0,11,1.1028
+quadratic_1495,quadratic,- 2 x^{2} - 42 x - 180 = 0,-2x^{2}-42x-180=0,1,0,15,5.5527
+quadratic_0027,quadratic,- 3 x^{2} - 18 x + 48 = 0,-3x^{2}-\mid8x+48\equiv0,0,10,14,2.7262
+quadratic_0436,quadratic,2 x^{2} - 12 x - 110 = 0,2x^{2}-12x-110=0,1,0,14,1.021
+quadratic_0124,quadratic,2 x^{2} - 10 x - 208 = 0,2x^{2}-10x-208=0,1,0,14,2.7805
+quadratic_1013,quadratic,4 x^{2} + 24 x - 540 = 0,4x^{2}+24x-540=0,1,0,14,1.4547
+quadratic_1300,quadratic,- x^{2} + 16 x - 64 = 0,-x^{2}+16x-64=0,1,0,13,10.4442
+quadratic_0160,quadratic,- 3 x^{2} - 21 x - 36 = 0,-3x^{2}-21x-36=0,1,0,14,8.2397
+quadratic_1457,quadratic,2 x^{2} - 14 x - 88 = 0,"{\mathcal{D}}\chi^{2}\,-\,\left.\right]\!{\mathcal{D}}\chi\,-\,\otimes\mathbf{G}=0",0,53,13,4.2046
+quadratic_0497,quadratic,- x^{2} - x + 12 = 0,-x^{2}-x+12=0,1,0,11,1.3211
+quadratic_1144,quadratic,- 4 x^{2} - 4 x + 24 = 0,-4x^{2}-4x+24=0,1,0,13,1.5276
+quadratic_1442,quadratic,3 x^{2} - 30 x - 225 = 0,3x^{2}-30x-225=0,1,0,14,2.1637
+quadratic_0170,quadratic,3 x^{2} + 63 x + 294 = 0,3x^{2}+63x+294=0,1,0,14,1.7325
+quadratic_0607,quadratic,- 3 x^{2} + 18 x + 273 = 0,-3x^{2}+18x+273=0,1,0,15,1.7489
+quadratic_1299,quadratic,3 x^{2} + 36 x + 33 = 0,3x^{2}+36x+33=0,1,0,13,1.6157
+quadratic_1480,quadratic,x^{2} - 13 x + 22 = 0,x^{2}-13x+22=0,1,0,12,1.7724
+quadratic_0463,quadratic,2 x^{2} - 10 x - 28 = 0,"\ F^{2}=\O(\mathcal{I}_{1}\mathcal{I}_{2}(\mathcal{D}_{1})\,\mathsf{G}_{2}=\emptyset\,\mathsf{G}_{1}\,\",0,88,13,19.2807
+quadratic_0989,quadratic,- x^{2} - 14 x - 33 = 0,-x^{2}-14x-33=0,1,0,13,3.072
+quadratic_0660,quadratic,2 x^{2} - 20 x - 112 = 0,2x^{2}-20x-112=0,1,0,14,1.7781
+quadratic_0575,quadratic,4 x^{2} - 56 x + 160 = 0,4x^{2}-56x+160=0,1,0,14,2.1345
+quadratic_1004,quadratic,- x^{2} - 10 x - 16 = 0,-x^{2}-10x-16=0,1,0,13,4.9561
+quadratic_0979,quadratic,- 2 x^{2} - 30 x - 100 = 0,-2x^{2}-30x-100=0,1,0,15,5.7133
+quadratic_1184,quadratic,- 2 x^{2} - 44 x - 210 = 0,-2x^{2}-44x-210=0,1,0,15,6.9465
+quadratic_0493,quadratic,- x^{2} - 12 x - 20 = 0,-x^{2}-12x-20=0,1,0,13,1.554
+quadratic_1350,quadratic,- x^{2} - 19 x - 60 = 0,-x^{2}-19x-60=0,1,0,13,1.3908
+quadratic_1069,quadratic,2 x^{2} + 4 x - 336 = 0,\chi^{2}+\ 4\chi-\lambda36=0,0,15,13,1.3321
+quadratic_1410,quadratic,- 3 x^{2} + 12 x + 495 = 0,-3x^{2}+12x+495=0,1,0,15,2.6004
+quadratic_0916,quadratic,x^{2} + 23 x + 130 = 0,x^{2}+\gg_{\mathcal{D}}x+1\underline{{{3}}}\underline{{{0}}}\underline{{{-}}},0,66,13,2.9816
+quadratic_0847,quadratic,- 4 x^{2} - 32 x = 0,-4x^{2}-32x=0,1,0,11,1.0821
+quadratic_1197,quadratic,3 x^{2} - 21 x + 18 = 0,3x^{2}-\mathcal{D}\mathcal{X}+\mathcal{18}\underline{{{-}}},0,49,13,2.3931
+quadratic_0304,quadratic,- 2 x^{2} + 40 x - 192 = 0,-2x^{2}+40x-192=0,1,0,15,2.3386
+quadratic_0654,quadratic,- 2 x^{2} - 32 x - 56 = 0,-\Im x^{2}-\ 32x-\protect\it{n g-\ }\it{-\Theta\o{0}\longrightarrow0},0,51,14,2.1284
+quadratic_0259,quadratic,x^{2} + 13 x = 0,x^{2}+13x=0,1,0,9,2.3359
+quadratic_0246,quadratic,3 x^{2} + 84 x + 585 = 0,3x^{2}+84x+585=0,1,0,14,1.8169
+quadratic_0944,quadratic,3 x^{2} - 33 x + 54 = 0,3x^{2}-33x+\varsigma4\equiv0,0,15,13,1.8913
+quadratic_1195,quadratic,x^{2} - 16 x + 28 = 0,x^{2}-16x+28=0,1,0,12,2.0298
+quadratic_0283,quadratic,- 3 x^{2} - 9 x - 6 = 0,-3x^{2}-9x-6=0,1,0,12,2.0422
+quadratic_1312,quadratic,- 4 x^{2} - 32 x + 192 = 0,-4x^{2}-32x+192=0,1,0,15,2.2804
+quadratic_0553,quadratic,3 x^{2} - 18 x - 120 = 0,3x^{2}-18x-120=0,1,0,14,2.7293
+quadratic_0778,quadratic,2 x^{2} - 10 x - 252 = 0,2x^{2}-10x-252=0,1,0,14,1.0583
+quadratic_1332,quadratic,- 2 x^{2} - 24 x - 40 = 0,-\Im x^{2}-\sum\!\slash\!\!\slash A\chi-\lambda\vphantom\slash()\longrightarrow\emptyset,0,72,14,1.6708
+quadratic_0675,quadratic,- x^{2} - 10 x - 24 = 0,-x^{2}-10x-24=0,1,0,13,1.8923
+quadratic_0541,quadratic,x^{2} - 5 x - 50 = 0,x^{2}-5x-50=0,1,0,11,2.1676
+quadratic_1387,quadratic,x^{2} + 8 x - 20 = 0,x^{2}+8x-20=0,1,0,11,3.3446
+quadratic_0624,quadratic,- 4 x^{2} + 36 x + 208 = 0,-4x^{2}+36x+208=0,1,0,15,6.2117
+quadratic_0099,quadratic,2 x^{2} + 30 x + 108 = 0,2x^{2}+30x+108=0,1,0,14,1.9083
+quadratic_0227,quadratic,x^{2} + 24 x + 135 = 0,x^{2}+\ 34x+135\underline{{{-}}},0,18,13,1.1685
+quadratic_0089,quadratic,- 4 x^{2} - 24 x + 64 = 0,-\mathbf{d}{x}^{2}-\mathbf{\nabla}2\mathbf{d}{x}+6\mathbf{4}=0,0,48,14,2.279
+quadratic_0532,quadratic,- x^{2} - 12 x + 45 = 0,-x^{2}-12x+45=0,1,0,13,1.0231
+quadratic_0108,quadratic,2 x^{2} - 2 x - 144 = 0,\Im x^{2}-\mathcal{D}x-1\lambda\alpha\underline{{{}}}=0,0,27,13,1.4551
+quadratic_0011,quadratic,- x^{2} + x + 12 = 0,-x^{2}+x+12=0,1,0,11,0.9794
+quadratic_1101,quadratic,4 x^{2} - 20 x - 24 = 0,4x^{2}-30x-34=0,0,2,13,1.6605
+quadratic_0756,quadratic,4 x^{2} + 12 x - 112 = 0,4x^{2}+12x-112=0,1,0,14,3.365
+quadratic_0392,quadratic,- 3 x^{2} + 69 x - 396 = 0,-3x^{2}+69x-396=0,1,0,15,2.0225
+quadratic_0181,quadratic,x^{2} + 5 x - 84 = 0,x^{2}+5x-84=0,1,0,11,1.7332
+quadratic_0349,quadratic,2 x^{2} + 34 x + 132 = 0,2x^{2}+34x+132=0,1,0,14,2.3408
+quadratic_0464,quadratic,x^{2} + 12 x - 13 = 0,x^{2}+12x-13=0,1,0,12,2.5806
+quadratic_0893,quadratic,x^{2} + 2 x - 63 = 0,x^{2}+2x-63=0,1,0,11,1.8119
+quadratic_0662,quadratic,- 2 x^{2} + 8 x + 42 = 0,-2x^{2}+8x+42=0,1,0,13,1.8798
+quadratic_0216,quadratic,x^{2} - 13 x = 0,x^{2}-13x=0,1,0,9,1.198
+quadratic_0285,quadratic,- 2 x^{2} - 2 x + 420 = 0,-\Im{\chi}^{2}\leftarrow\Gamma{\chi}+\ 4\mathcal{W}(\mathcal{)}\longrightarrow\emptyset,0,78,14,4.1592
+quadratic_0022,quadratic,3 x^{2} + 54 x + 231 = 0,3x^{2}+54x+231=0,1,0,14,3.2703
+quadratic_0098,quadratic,- 4 x^{2} - 36 x + 280 = 0,-4x^{2}-36x+280=0,1,0,15,1.9183
+quadratic_0459,quadratic,- 2 x^{2} + 26 x + 28 = 0,-\ 2{x}^{2}+\ 26x+28\ =0,0,2,14,2.3598
+quadratic_0060,quadratic,- 4 x^{2} + 28 x + 312 = 0,-4x^{2}+28x+312=0,1,0,15,2.6687
+quadratic_1392,quadratic,- 4 x^{2} - 60 x - 224 = 0,-4x^{2}-60x-224=0,1,0,15,1.997
+quadratic_1266,quadratic,2 x^{2} - 4 x - 96 = 0,"\mathcal{D}\chi^{2}\,\subset\,\mathcal{D}\chi\,\underline{{{\sum}}}\,\mathsf{G}\underline{{{\sum}}}\,\mathsf{G}",0,97,12,3.9949
+quadratic_1441,quadratic,676 - 4 x^{2} = 0,{\Theta}7{\Theta}-{\bf4}{\chi}^{2}=0,0,27,10,2.3172
+quadratic_0249,quadratic,4 x^{2} - 40 x + 84 = 0,4x^{2}-\left.40x+84\right]\right.,0,3,13,2.1491
+quadratic_1313,quadratic,- 3 x^{2} - 12 x + 495 = 0,-3x^{2}-12x+495=0,1,0,15,1.7094
+quadratic_1011,quadratic,3 x^{2} - 15 x + 12 = 0,3x^{2}-\ 19x+12=0,0,1,13,1.3444
+quadratic_0931,quadratic,- x^{2} - 4 x + 5 = 0,-x^{2}-4x+5=0,1,0,11,1.2074
+quadratic_0612,quadratic,4 x^{2} + 20 x + 16 = 0,4x^{2}+\mathcal{D}(x+\mid\Theta\underline{{{-}}}\;\underline{{{0}}},0,55,13,2.2157
+quadratic_0806,quadratic,2 x^{2} + 38 x + 156 = 0,2x^{2}+38x+156=0,1,0,14,1.6934
+quadratic_0097,quadratic,- 2 x^{2} + 40 x - 168 = 0,-2x^{2}+40x-168=0,1,0,15,1.5834
+quadratic_1255,quadratic,2 x^{2} + 22 x + 60 = 0,\chi^{2}+\ 3\chi+\Theta(\l)=\l{0},0,23,13,2.0913
+quadratic_1377,quadratic,x^{2} + x - 56 = 0,x^{2}+x-56=0,1,0,10,1.5412
+quadratic_0642,quadratic,4 x^{2} + 44 x + 120 = 0,4x^{2}+44x+120=0,1,0,14,2.3065
+quadratic_1140,quadratic,4 x^{2} - 196 = 0,4x^{2}-196=0,1,0,10,3.5408
+quadratic_0164,quadratic,- x^{2} - 16 x - 55 = 0,-x^{2}-16x-55=0,1,0,13,2.7512
+quadratic_1470,quadratic,3 x^{2} + 6 x - 144 = 0,3x^{2}+6x-144=0,1,0,13,2.1489
+quadratic_0709,quadratic,3 x^{2} + 33 x + 72 = 0,3x^{2}+3\underline{{{3}}}x+7\underline{{{\sqrt{2}}}}=0,0,39,13,4.7395
+quadratic_0650,quadratic,2 x^{2} - 450 = 0,2x^{2}-450=0,1,0,10,6.142
+quadratic_1374,quadratic,3 x^{2} - 63 x + 270 = 0,3x^{2}-63x+270\underline{{{}}}=0,1,0,14,6.4662
+quadratic_0617,quadratic,2 x^{2} - 20 x = 0,2x^{2}-20x=0,1,0,10,1.9452
+quadratic_0851,quadratic,2 x^{2} + 26 x - 60 = 0,\chi^{2}+\lambda\epsilon\kappa-60\underline{{{-}}},0,42,13,2.7359
+quadratic_0195,quadratic,x^{2} - 100 = 0,x^{2}-100=0,1,0,9,1.906
+quadratic_0963,quadratic,- 4 x^{2} - 68 x - 120 = 0,-4x^{2}-68x-120=0,1,0,15,3.0478
+quadratic_0143,quadratic,- x^{2} - 8 x + 65 = 0,-x^{2}-8x+65=0,1,0,12,2.9348
+quadratic_0034,quadratic,4 x^{2} - 72 x + 324 = 0,4x^{2}-72x+324=0,1,0,14,1.923
+quadratic_1321,quadratic,x^{2} + 11 x - 12 = 0,x^{2}+11x-12=0,1,0,12,3.0804
+quadratic_0691,quadratic,2 x^{2} - 58 x + 420 = 0,2x^{2}-58x+420=0,1,0,14,3.0711
+quadratic_0081,quadratic,- x^{2} - 6 x + 55 = 0,-x^{2}-6x+55=0,1,0,12,2.8533
+quadratic_1081,quadratic,- 3 x^{2} - 42 x - 72 = 0,"-{3}{\chi}^{2}\,\d1-{\frac{\mathrm{d}}{\ldots}}\,\d1_{\mathrm{\bf{X}}}-\biggr1+\mathrm{\Theta}",0,82,14,9.1461
+fraction_0252,fraction,\frac{4 x - 28}{2} = 0,\frac{4x-28}{2}\longrightarrow(2n-2n),0,22,17,2.9435
+fraction_0384,fraction,\frac{10 x - 138}{9} = -2,{\frac{10x-138}{9}}=-2,1,0,20,3.9629
+fraction_0509,fraction,\frac{10 x + 149}{3} = 3,\frac{10x+149}{3}\longrightarrow\Lambda,0,22,19,2.6077
+fraction_0664,fraction,\frac{2 x - 4}{4} = 0,{\frac{2x-4}{4}}=0,1,0,16,2.7324
+fraction_0188,fraction,\frac{8 x - 60}{2} = -6,{\frac{8x-60}{2}}\longrightarrow-\Theta,0,23,18,3.3309
+fraction_0875,fraction,\frac{9 x + 114}{3} = -4,{\frac{9x+114}{3}}=-4,1,0,19,2.7068
+fraction_0993,fraction,\frac{10 x + 176}{8} = 7,\frac{10x+176}{8}\longrightarrow\stackrel{10x+176}{\rightarrow}\longrightarrow,0,60,19,3.6819
+fraction_0842,fraction,\frac{7 x + 38}{2} = -2,{\frac{7x+38}{2}}\ \longrightarrow\ \longrightarrow\ 0,0,33,18,4.4733
+fraction_0211,fraction,\frac{11 x - 13}{3} = -8,{\frac{11x-13}{3}}=-8,1,0,19,2.7092
+fraction_0973,fraction,\frac{11 x - 197}{4} = -8,\frac{1}{\Omega}\frac{\vert\lambda-1\vert\Theta\slash{\rangle}}{\cal A}\longrightarrow\longrightarrow,0,88,20,3.2908
+fraction_0654,fraction,\frac{3 x - 57}{8} = -3,\frac{3x-57}{8}\longrightarrow\frac{}{}-\mu_{\odot}\nonumber,0,44,18,4.6674
+fraction_0299,fraction,\frac{8 x + 128}{8} = 3,{\frac{8x+128}{8}}=3,1,0,18,1.7019
+fraction_0741,fraction,\frac{3 x - 6}{6} = 2,{\frac{3x-6}{6}}=2,1,0,16,2.5243
+fraction_0742,fraction,\frac{3 x - 54}{3} = -4,\frac{3x-54}{3}\ \longrightarrow\ -\ A\protect,0,24,18,2.5745
+fraction_0121,fraction,\frac{6 x - 45}{9} = 1,{\frac{6x-45}{9}}=1,1,0,17,2.5084
+fraction_0178,fraction,\frac{8 x + 61}{5} = 1,{\frac{8x+61}{5}}=1,1,0,17,2.0764
+fraction_0533,fraction,\frac{12 x + 168}{9} = 8,{\frac{12x+168}{9}}=8,1,0,19,1.817
+fraction_0596,fraction,\frac{10 x - 68}{2} = 1,{\frac{10x-68}{2}}=1,1,0,18,1.4655
+fraction_0474,fraction,\frac{6 x - 24}{8} = -6,{\frac{6x-24}{8}}=-6,1,0,18,1.9149
+fraction_0818,fraction,\frac{10 x - 14}{4} = -1,{\frac{10x-14}{4}}=-1,1,0,19,2.4892
+fraction_0210,fraction,\frac{7 x + 78}{4} = 2,\frac{7x+78}{4}\longrightarrow\sum,0,19,17,1.4174
+fraction_0956,fraction,\frac{x + 23}{6} = 5,{\frac{x+23}{6}}=5,1,0,16,1.6153
+fraction_0994,fraction,\frac{x - 21}{5} = -6,{\frac{x-21}{5}}=-6,1,0,17,1.4158
+fraction_0556,fraction,\frac{2 x - 4}{3} = 2,{\frac{2x-4}{3}}=2,1,0,16,1.3594
+fraction_0730,fraction,\frac{3 x + 42}{4} = 3,\frac{3x+42}{4}\longrightarrow\Lambda,0,22,17,2.3288
+fraction_0967,fraction,\frac{8 x - 23}{3} = -5,{\frac{8x-23}{3}}\longrightarrow-9,0,18,18,4.837
+fraction_0703,fraction,\frac{6 x - 80}{5} = 2,{\frac{6x-80}{5}}\longrightarrow\sum,0,21,17,1.7457
+fraction_0704,fraction,\frac{7 x + 39}{8} = 4,\frac{7x+39}{8}\longrightarrow\frac{\alpha}{1},0,31,17,2.268
+fraction_0195,fraction,\frac{8 x - 56}{8} = 4,\frac{8x-56}{8}\underline{{1}}\underline{{1}},0,30,17,2.1759
+fraction_0303,fraction,\frac{12 x + 52}{2} = 2,{\frac{12x+52}{2}}=2,1,0,18,1.9188
+fraction_0887,fraction,\frac{2 x - 8}{2} = -7,{\frac{2x-8}{2}}=-7,1,0,17,1.1764
+fraction_0789,fraction,\frac{2 x - 73}{9} = -9,\frac{\mathcal{L}\mathcal{L}-\overline{{{73}}}}{9}\ \overline{{{-}}}\ \overline{{{-}}}\ \overline{{{-}}},0,84,18,4.0219
+fraction_0822,fraction,\frac{4 x - 49}{7} = -3,\frac{4x-49}{7}\longrightarrow\longrightarrow,0,30,18,1.6585
+fraction_0143,fraction,\frac{2 x + 8}{5} = 6,{\frac{2x+8}{5}}=6,1,0,16,2.729
+fraction_0806,fraction,\frac{7 x + 59}{9} = -2,\frac{7x+59}{9}\ \longrightarrow\ \longrightarrow\ 2,0,30,18,1.584
+fraction_0628,fraction,\frac{2 x + 1}{3} = -3,{\frac{2x+1}{3}}=-3,1,0,17,1.4508
+fraction_0787,fraction,\frac{9 x - 49}{2} = -2,\frac{9x-49}{2}\ \longrightarrow\ 2,0,15,18,1.406
+fraction_0193,fraction,\frac{3 x + 71}{7} = 5,{\frac{3x+71}{7}}\ \longrightarrow\ \Im,0,20,17,1.6559
+fraction_0675,fraction,\frac{x - 29}{5} = -4,\frac{x-29}{5}=-4,1,0,17,1.6442
+fraction_0686,fraction,\frac{7 x - 38}{2} = -5,\frac{7x-38}{2}\ \longrightarrow\ (2\pi)\Big),0,26,18,2.7058
+fraction_0435,fraction,\frac{2 x + 65}{9} = 9,\frac{2x+65}{9}\longrightarrow\L{\mit0},0,24,17,1.7018
+fraction_0613,fraction,\frac{x + 9}{2} = 2,\frac{x+9}{2}\longrightarrow\mathcal{\;},0,25,15,1.2152
+fraction_0271,fraction,\frac{3 x - 19}{4} = 2,{\frac{3x-19}{4}}\longrightarrow\sum,0,21,17,1.7813
+fraction_0286,fraction,\frac{11 x - 138}{9} = -8,{\frac{11x-138}{9}}=-8,1,0,20,2.3167
+fraction_0422,fraction,\frac{4 x - 2}{6} = -7,{\frac{4x-2}{6}}=-7,1,0,17,1.9699
+fraction_0693,fraction,\frac{8 x + 120}{8} = 9,{\frac{8x+120}{8}}=9,1,0,18,1.445
+fraction_0531,fraction,\frac{11 x + 8}{7} = -2,\frac{\mid1.x+8}{7}\longrightarrow\overbrace{-}^{}^{}2,0,38,18,2.4921
+fraction_0344,fraction,\frac{12 x - 174}{3} = -6,\frac{1\mathcal{D}\chi-1\le1\overline{{{\mathcal{D}}}}\lambda}{3}\ \longrightarrow\bigoplus,0,76,20,3.7602
+fraction_0846,fraction,\frac{7 x - 12}{4} = 4,\frac{7x-12}{4}\ \longrightarrow\ 2\nonumber,0,25,17,2.0229
+fraction_0197,fraction,\frac{7 x + 11}{4} = -6,\frac{7x+1}{4}\ \longrightarrow\ [2\underline{{{x_{+}+1}}},0,41,18,1.9713
+fraction_0314,fraction,\frac{10 x - 102}{2} = -6,{\frac{10x-102}{2}}\longrightarrow\L{\Phi},0,25,20,1.5037
+fraction_0357,fraction,\frac{9 x - 75}{6} = 10,"\frac{9x-75}{6}\longrightarrow\,1\Theta",0,21,18,1.4079
+fraction_0196,fraction,\frac{12 x - 143}{5} = -7,\frac{1\mathcal{2}\mathcal{X}-\mid\mathcal{A}\mathcal{>}}{\mathcal{\;}\overline{{{\;}}}}\longrightarrow\frac{\not{p^{-}}}{\not{p,0,111,20,13.4148
+fraction_0975,fraction,\frac{x + 71}{8} = 10,"{\frac{x+71}{8}}=\,10",1,0,17,3.3552
+fraction_0246,fraction,\frac{5 x + 59}{4} = 6,{\frac{5x+59}{4}}\longrightarrow\Theta,0,23,17,2.0634
+fraction_0332,fraction,\frac{12 x - 72}{3} = -4,\frac{12x-72}{3}\longrightarrow\L-\mit A,0,22,19,2.9868
+fraction_0321,fraction,\frac{5 x + 55}{5} = -4,\frac{\Im x+55}{5}\implies\cfrac{\frown}{\longrightarrow}\leftarrow\l,0,54,18,6.278
+fraction_0234,fraction,\frac{11 x + 4}{9} = -2,{\frac{11x+4}{9}}\longrightarrow\longrightarrow\longrightarrow,0,47,18,2.5775
+fraction_0977,fraction,\frac{3 x + 55}{5} = 8,{\frac{3x+55}{5}}=8,1,0,17,2.3558
+fraction_0609,fraction,\frac{11 x + 67}{3} = 4,{\frac{11x+67}{3}}=4,1,0,18,2.3659
+fraction_0296,fraction,\frac{6 x + 64}{4} = 4,\frac{6x+64}{4}\longrightarrow4,0,15,17,1.5889
+fraction_0278,fraction,\frac{3 x + 5}{4} = -1,{\frac{3x+5}{4}}=-1,1,0,17,1.9966
+fraction_0275,fraction,\frac{11 x + 38}{7} = 7,{\frac{11x+38}{7}}=7,1,0,18,1.3735
+fraction_0645,fraction,\frac{6 x - 60}{2} = 3,\frac{6x-60}{2}\longrightarrow\mathcal{V},0,26,17,1.3007
+fraction_0258,fraction,\frac{3 x + 9}{9} = 5,{\frac{3x+9}{9}}=5,1,0,16,1.2408
+fraction_0065,fraction,\frac{11 x + 153}{3} = 7,{\frac{11x+153}{3}}\longrightarrow\n,0,19,19,2.2503
+fraction_0647,fraction,\frac{11 x - 162}{2} = -4,{\frac{11x-162}{2}}=-4,1,0,20,1.565
+fraction_0632,fraction,\frac{2 x + 18}{3} = 10,{\frac{2x+18}{3}}=10,1,0,18,1.2559
+fraction_0530,fraction,\frac{12 x - 168}{6} = -2,{\frac{12x-168}{6}}=-2,1,0,20,1.1611
+fraction_0546,fraction,\frac{6 x + 45}{3} = 3,{\frac{6x+45}{3}}\longrightarrow\longrightarrow,0,32,17,1.2839
+fraction_0351,fraction,\frac{2 x + 17}{5} = 5,\frac{\mathcal{L}\chi\rightarrow1}{\xi}\ \longmapsto\ \mathcal{L},0,52,17,1.5611
+fraction_0502,fraction,\frac{10 x - 140}{5} = -6,"{\frac{\mid0x-1\,400}{5}}\implies\longrightarrow\Upsilon(\bar{\L})",0,48,20,2.1995
+fraction_0709,fraction,\frac{12 x - 128}{7} = 4,\frac{12x-128}{7}\longrightarrow\Omega,0,21,19,1.4364
+fraction_0094,fraction,\frac{6 x + 111}{3} = 9,{\frac{6x+11}{3}}=9,0,1,18,1.2412
+fraction_0346,fraction,\frac{4 x + 28}{5} = 8,{\frac{4x+28}{5}}=8,1,0,17,1.2489
+fraction_0481,fraction,\frac{10 x - 22}{8} = -4,{\frac{10x-22}{8}}=-4,1,0,19,1.4583
+fraction_0141,fraction,\frac{12 x - 82}{7} = -10,{\frac{12x-82}{7}}=-10,1,0,20,1.1797
+fraction_0588,fraction,\frac{2 x + 58}{4} = 7,{\frac{2x+58}{4}}\longrightarrow\overline{{{}}},0,32,17,1.3169
+fraction_0805,fraction,\frac{3 x - 14}{5} = -10,{\frac{3x-14}{5}}=-10,1,0,19,1.3173
+fraction_0677,fraction,\frac{x - 3}{4} = -2,{\frac{x-3}{4}}\underline{{{-}}}-1\underline{{{x}}},0,37,16,5.0999
+fraction_0927,fraction,\frac{11 x + 68}{8} = 3,{\frac{11x+68}{8}}=3,1,0,18,1.6798
+fraction_0897,fraction,\frac{8 x - 98}{6} = -3,{\frac{8x-98}{6}}=-3,1,0,18,1.8708
+fraction_0699,fraction,\frac{5 x - 20}{4} = -10,\frac{5x-20}{4}\Longrightarrow-10,0,15,19,1.7011
+fraction_0574,fraction,\frac{5 x - 125}{5} = -10,{\frac{5x-125}{5}}=-10,1,0,20,2.7106
+fraction_0712,fraction,\frac{8 x + 14}{3} = 10,{\frac{8x+14}{3}}=10,1,0,18,1.7187
+fraction_0604,fraction,\frac{7 x + 77}{9} = 0,\frac{7x+77}{9}\longrightarrow\emptyset,0,24,17,1.313
+fraction_0705,fraction,\frac{8 x + 16}{8} = 1,{\frac{8x+16}{8}}=1,1,0,17,1.1274
+fraction_0969,fraction,\frac{7 x + 65}{2} = 8,\frac{7x+65}{2}\longrightarrow\aleph,0,21,17,1.0849
+fraction_0776,fraction,\frac{12 x - 93}{9} = -5,{\frac{12x-93}{9}}=-5,1,0,19,2.6878
+fraction_0396,fraction,\frac{5 x + 39}{2} = -8,{\frac{5x+39}{2}}=-8,1,0,18,2.9185
+fraction_0500,fraction,\frac{3 x - 19}{7} = -7,{\frac{3x-1\displaystyle\mathrm{G}}{7}}~{\longrightarrow}~\mathrm{{-\frac{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{,0,119,18,4.1836
+fraction_0524,fraction,\frac{2 x + 76}{9} = 8,\frac{2x+76}{9}\longrightarrow\aleph,0,21,17,1.2647
+fraction_0482,fraction,\frac{8 x + 8}{6} = 4,{\frac{\mathrm{a}+\mathrm{a}}{\mathrm{o}}}=4,0,30,16,2.3224
+fraction_0876,fraction,\frac{10 x + 84}{2} = -3,{\frac{10x+84}{2}}=-3,1,0,19,3.028
+fraction_0316,fraction,\frac{6 x - 49}{7} = -1,\frac{6x-49}{7}\longrightarrow\frac{}{}-1,0,24,18,2.6972
+fraction_0335,fraction,\frac{4 x - 29}{5} = -9,\frac{4x-29}{5}\longrightarrow-9,0,15,18,1.5183
+fraction_0620,fraction,\frac{8 x - 32}{4} = -6,\frac{8x-32}{4}\longrightarrow-\Theta,0,21,18,1.8335
+fraction_0549,fraction,\frac{5 x - 131}{9} = -9,{\frac{s x-13!}{9}}=-9,0,2,19,1.7944
+fraction_0945,fraction,\frac{5 x + 40}{5} = 10,{\frac{5x+40}{5}}=10,1,0,18,2.765
+fraction_0311,fraction,\frac{4 x + 14}{6} = -1,{\frac{4x+14}{6}}=-1,1,0,18,1.485
+radical_0307,radical,\sqrt{4 x + 145} = 11,{\sqrt{4x+145}}=11,1,0,16,2.0291
+radical_0369,radical,\sqrt{2 x + 42} = 4,\sqrt{\Sigma x+42}\underline{{{\Lambda}}},0,29,14,2.4792
+radical_0222,radical,\sqrt{4 x - 52} = 2,\sqrt{4\chi-52}\equiv\ 2,0,10,14,2.6904
+radical_0420,radical,\sqrt{x + 62} = 8,{\sqrt{x+62}}=8,1,0,13,1.6144
+radical_0340,radical,\sqrt{4 x - 47} = 1,{\sqrt{4x-47}}=1,1,0,14,1.5618
+radical_0118,radical,\sqrt{x + 6} = 2,{\sqrt{x+6}}=2,1,0,12,1.6531
+radical_0374,radical,\sqrt{x + 27} = 6,{\sqrt{x+27}}=6,1,0,13,2.1688
+radical_0355,radical,\sqrt{x + 129} = 12,\sqrt{x+129}\ =12,1,0,15,3.4012
+radical_0310,radical,\sqrt{x + 59} = 7,\sqrt{x+59}=7,1,0,13,1.2423
+radical_0018,radical,\sqrt{4 x + 89} = 7,"\sqrt{4\chi+\,\aleph\wp}\ =7",0,13,14,2.1087
+radical_0409,radical,\sqrt{4 x + 133} = 9,{\sqrt{4x+133}}=9,1,0,15,1.7452
+radical_0170,radical,\sqrt{2 x + 85} = 9,\sqrt{\frac{2x+\aleph\1}{2x+\G\Im}}\equiv\vartheta,0,40,14,3.2361
+radical_0020,radical,\sqrt{3 x + 61} = 5,\sqrt{{\bf\Psi}^{2}x+\Theta{\bf l}}\rightarrow\zeta,0,39,14,2.6228
+radical_0065,radical,\sqrt{x + 35} = 6,{\sqrt{x+35}}=6,1,0,13,1.5342
+radical_0464,radical,\sqrt{2 x + 6} = 6,"{\sqrt{\,2x+6}}=6",1,0,13,1.7311
+radical_0009,radical,\sqrt{5 x + 34} = 2,{\sqrt{5x+34}}=2,1,0,14,1.7159
+radical_0280,radical,\sqrt{2 x + 104} = 10,{\sqrt{2x+104}}=10,1,0,16,2.536
+radical_0402,radical,\sqrt{3 x + 118} = 10,{\sqrt{3x+118}}=10,1,0,16,2.4236
+radical_0148,radical,\sqrt{4 x + 64} = 2,\sqrt{4x+64}\rightarrow2,0,11,14,2.8425
+radical_0278,radical,\sqrt{x + 59} = 8,{\sqrt{x+59}}=8,1,0,13,2.0303
+radical_0312,radical,\sqrt{2 x + 28} = 4,{\sqrt{2x+28}}=4,1,0,14,3.9147
+radical_0320,radical,\sqrt{5 x + 4} = 3,\sqrt{\Im\chi\ +\ 4}\not=\not=\not=\not=\frac{2}{9},0,37,13,4.6619
+radical_0221,radical,\sqrt{x + 58} = 7,\sqrt{x+59}=7,0,1,13,3.3843
+radical_0490,radical,\sqrt{2 x + 75} = 9,\sqrt{2x+77}\rightarrow9,0,12,14,3.0748
+radical_0138,radical,\sqrt{3 x + 31} = 8,\sqrt{{\bf\bar{3}}{x}+\S\bar{1}}={\bf\bar{8}},0,30,14,2.8246
+radical_0350,radical,\sqrt{3 x + 22} = 7,\sqrt{3x+22}\rightarrow7,0,11,14,1.6949
+radical_0396,radical,\sqrt{4 x + 73} = 11,\sqrt{4x+73}=11,1,0,15,1.6897
+radical_0274,radical,\sqrt{3 x - 17} = 1,{\sqrt{3x-17}}=1,1,0,14,2.1832
+radical_0303,radical,\sqrt{2 x + 152} = 12,{\sqrt{2x+152}}=12,1,0,16,1.4651
+radical_0286,radical,\sqrt{x - 10} = 2,{\sqrt{x-10}}=2,1,0,13,0.983
+radical_0021,radical,\sqrt{3 x + 138} = 12,{\sqrt{3x+138}}=12,1,0,16,1.2795
+radical_0305,radical,\sqrt{x + 31} = 5,\sqrt{\chi\ +\ 3\vert}\;\longrightarrow,0,24,13,1.2206
+radical_0387,radical,\sqrt{4 x - 8} = 2,{\sqrt{4x-8}}=2,1,0,13,1.0868
+radical_0234,radical,\sqrt{5 x + 90} = 5,"{\sqrt{\,5x+90}}=5",1,0,14,1.817
+radical_0204,radical,\sqrt{4 x + 188} = 12,\sqrt{4x+188}=12,1,0,16,2.146
+radical_0291,radical,\sqrt{3 x + 76} = 11,"\sqrt{3x+76}=1\,1",1,0,15,2.1172
+radical_0466,radical,\sqrt{2 x + 57} = 7,\sqrt{2x+5^{\mathcal{D}}}\equiv7,0,20,14,2.1272
+radical_0072,radical,\sqrt{3 x + 40} = 2,{\sqrt{3x+40}}=2,1,0,14,1.1055
+radical_0293,radical,\sqrt{5 x + 94} = 7,\sqrt{5x+\mathrm{O}4}\longrightarrow\aleph,0,31,14,1.8543
+radical_0445,radical,\sqrt{4 x + 12} = 4,\sqrt{4\chi+1\overline{{{1}}}}\underline{{{\mu}}},0,39,14,2.4112
+radical_0090,radical,\sqrt{5 x + 6} = 9,\sqrt{\Im\chi\ +\Theta}\longrightarrow,0,28,13,1.3416
+radical_0395,radical,\sqrt{3 x + 34} = 4,\sqrt{{\bf\bar{3}}{x}+\bar{3}\bar{4}}=4,0,25,14,1.817
+radical_0334,radical,\sqrt{5 x + 170} = 10,{\sqrt{5x+170}}=10,1,0,16,1.3666
+radical_0268,radical,\sqrt{4 x + 137} = 11,{\sqrt{4x+137}}=111,0,1,16,1.2666
+radical_0038,radical,\sqrt{5 x + 109} = 8,{\sqrt{5x+109}}=8,1,0,15,1.2886
+radical_0376,radical,\sqrt{4 x + 152} = 12,{\sqrt{4x+152}}=12,1,0,16,1.7163
+radical_0077,radical,\sqrt{2 x + 53} = 5,\sqrt{\frac{2x+53}{2x+53}}\equiv\check{9},0,28,14,2.0513
+radical_0292,radical,\sqrt{2 x + 60} = 8,{\sqrt{2x+60}}=8,1,0,14,1.1895
+radical_0488,radical,\sqrt{x + 11} = 4,{\sqrt{x+11}}=4,1,0,13,0.9739
+radical_0136,radical,\sqrt{3 x + 139} = 11,{\sqrt{3x+139}}=11,1,0,16,1.4486

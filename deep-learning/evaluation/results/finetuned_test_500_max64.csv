@@ -1,0 +1,501 @@
+id,category,expected,prediction,correct,edit_distance,reference_length,inference_time_s
+linear_1534,linear,4 x - 11 = -71,4x-11=-71,1,0,9,1.1454
+linear_1380,linear,- 9 x - 17 = -134,-9x-17=-134,1,0,11,0.8116
+linear_0818,linear,11 x - 27 = -137,11x-27=-137,1,0,11,0.7142
+linear_0191,linear,10 x + 28 = 38,10x+28=38,1,0,9,0.5891
+linear_0589,linear,18 - 8 x = 50,18-8x=50,1,0,8,0.4872
+linear_0509,linear,9 x + 10 = 172,9x+10=172,1,0,9,0.6412
+linear_0540,linear,11 x - 23 = 142,14-23=142,0,2,10,0.6851
+linear_1705,linear,24 - 9 x = 186,24-9x=186,1,0,9,0.6416
+linear_1436,linear,4 x + 4 = 48,4x+4=48,1,0,7,0.5887
+linear_0020,linear,5 - 10 x = 25,5-10x=25,1,0,8,0.5464
+linear_1098,linear,11 x + 16 = -149,11x+16=-149,1,0,11,0.8521
+linear_1058,linear,23 - 11 x = 199,23-11x=19,0,1,10,0.6098
+linear_1893,linear,12 x + 7 = 139,12x+7=139,1,0,9,0.6647
+linear_0845,linear,x - 27 = -11,x-27=-11,1,0,8,0.5161
+linear_0647,linear,6 x + 13 = 37,6x+13=37,1,0,8,0.4036
+linear_1639,linear,- 8 x - 10 = 62,-8x-10=62,1,0,9,0.4652
+linear_1978,linear,- 7 x = -133,-7x=-133,1,0,8,0.4301
+linear_1437,linear,28 - x = 12,28-x=12,1,0,7,0.4483
+linear_1387,linear,10 - 8 x = -30,10-8x=-30,1,0,9,0.4396
+linear_0452,linear,10 x + 4 = -96,10x+4=-96,1,0,9,0.4689
+linear_1616,linear,x - 6 = -24,x-6=-24,1,0,7,0.465
+linear_1298,linear,18 - 8 x = 122,18-8x=12,0,1,9,0.4592
+linear_0784,linear,7 x - 7 = 56,7x-7=56,1,0,7,0.4603
+linear_0139,linear,11 x - 11 = 198,11x-1=198,0,1,10,0.5787
+linear_0529,linear,- 11 x = -55,-11x=-55,1,0,8,0.4561
+linear_0239,linear,- 10 x - 4 = -64,-10x-4=-63,0,1,10,0.4193
+linear_0988,linear,10 x + 16 = 156,10x+16=156,1,0,10,0.5233
+linear_0057,linear,- 9 x - 12 = -75,-9x-12=-75,1,0,10,0.4925
+linear_1766,linear,18 - 9 x = -36,18-9x=-36,1,0,9,0.4682
+linear_1202,linear,x + 7 = -6,x+7=-6,1,0,6,0.4595
+linear_0944,linear,11 x - 15 = -202,11x-15=-202,1,0,11,0.7087
+linear_1396,linear,- 9 x - 21 = 105,-9x-21=105,1,0,10,0.569
+linear_0940,linear,- 5 x - 2 = 13,-5x-2=13,1,0,8,0.531
+linear_1589,linear,- 3 x - 29 = -41,-3x-29=-41,1,0,10,0.5499
+linear_0696,linear,11 x = 88,11x=88,1,0,6,0.4412
+linear_1552,linear,6 - 8 x = -130,6-8x=-130,1,0,9,0.6183
+linear_0499,linear,2 x + 11 = -17,2x+11=-17,1,0,9,0.6648
+linear_1577,linear,26 - 6 x = 74,26-6x=74,1,0,8,0.4032
+linear_1993,linear,5 x - 30 = -10,5x-30=-10,1,0,9,0.4412
+linear_1154,linear,23 - 3 x = 71,22-3x=71,0,1,8,0.3315
+linear_0773,linear,11 x - 2 = -167,11x-2=-167,1,0,10,0.4194
+linear_0907,linear,10 x + 27 = 157,10x+27=157,1,0,10,0.3852
+linear_1422,linear,2 x + 22 = 32,2x+22=92,0,1,8,0.3206
+linear_0513,linear,7 - 6 x = 49,7-6x=49,1,0,7,0.3318
+linear_1865,linear,10 x - 23 = 117,10x-23=117,1,0,10,0.3912
+linear_1625,linear,12 x + 21 = 201,12x+21=201,1,0,10,0.425
+linear_1666,linear,- 12 x - 16 = 56,-12x-16-56,0,1,10,0.3952
+linear_1102,linear,8 - 2 x = -30,8-2x=-30,1,0,8,0.3515
+linear_1795,linear,- 12 x - 6 = 126,-12x-6=126,1,0,10,0.4484
+linear_0528,linear,- 3 x - 1 = 56,-3x-1=56,1,0,8,0.3652
+linear_1052,linear,18 - 4 x = -26,18-4x=-26,1,0,9,0.3068
+linear_1645,linear,4 x + 20 = -40,4x+30=-40,0,1,9,0.3076
+linear_0240,linear,4 - 2 x = -14,4-2x=-14,1,0,8,0.5676
+linear_0697,linear,8 x - 30 = -150,8x-30=-150,1,0,10,0.5318
+linear_0603,linear,3 x + 23 = 32,3x+22=32,0,1,8,0.29
+linear_1031,linear,- 2 x - 11 = 29,-2x-11=99,0,1,9,0.3175
+linear_0149,linear,27 - 4 x = 95,27=0,0,5,8,0.2371
+linear_1145,linear,- 2 x - 19 = -29,-2x-19=-39,0,1,10,0.5694
+linear_0219,linear,19 - 9 x = -44,19-9x=-44,1,0,9,0.5542
+linear_1037,linear,- 3 x - 6 = -33,-3x-6=-33,1,0,9,0.4507
+linear_0834,linear,4 x + 26 = 22,"4x+26=\,",0,2,8,0.2798
+linear_1926,linear,10 x - 15 = 175,10x-15=175,1,0,10,0.4239
+linear_0535,linear,8 x + 10 = 146,8x+10=146,1,0,9,0.8281
+linear_0010,linear,2 x - 16 = 0,2x-16=0,1,0,7,1.1202
+linear_1178,linear,3 x + 20 = -1,3x+20=-1,1,0,8,1.0873
+linear_0828,linear,- 11 x - 12 = -56,-11x-12=-56,1,0,11,1.9302
+linear_0932,linear,6 - 3 x = 30,6-3x=30,1,0,7,5.2999
+linear_1914,linear,16 - 10 x = 176,16-10x=176,1,0,10,1.2952
+linear_1242,linear,7 x - 8 = 90,7x-8=90,1,0,7,0.8461
+linear_0464,linear,8 x + 17 = 105,8x+17=105,1,0,9,1.1532
+linear_0567,linear,11 x + 18 = 7,11x+18=7,1,0,8,1.0985
+linear_1671,linear,x + 26 = 46,x+26=46,1,0,7,1.0969
+linear_0712,linear,5 x - 7 = -87,5x-7=-87,1,0,8,1.0101
+linear_0713,linear,5 x + 4 = 64,5x+4=64,1,0,7,1.0179
+linear_1194,linear,2 x - 6 = -46,2x-6=-46,1,0,8,1.235
+linear_1874,linear,4 - 7 x = 46,4-7x=46,1,0,7,0.9659
+linear_1995,linear,2 x - 7 = -35,2x-7=-35,1,0,8,1.1295
+linear_1700,linear,3 x - 12 = -24,9x-12=-34,0,2,9,0.9958
+linear_1488,linear,- 6 x - 15 = 81,-6x-15=81,1,0,9,1.148
+linear_0583,linear,2 x - 23 = -27,bf q^{\prime}=m\:2-sqrt{\:q\:q\:q\:q\:q\:]\:,0,25,9,2.032
+linear_1126,linear,12 x + 27 = 207,12x+27=207,1,0,10,1.7105
+linear_0185,linear,- 9 x - 6 = -150,-9x-6=-156,0,1,10,1.1596
+linear_0141,linear,10 x + 22 = 172,10x+22=172,1,0,10,1.5433
+linear_1442,linear,21 - 11 x = -89,21-1x=-89,0,1,10,1.9783
+linear_1510,linear,- 11 x - 5 = -181,-11x-5=-18!,0,1,11,2.6195
+linear_0032,linear,- 7 x - 1 = -29,-7x-1=-3,0,2,9,1.5585
+linear_1061,linear,- 5 x - 26 = 29,-{3x-26}=99,0,4,9,2.0411
+linear_0411,linear,- 8 x - 2 = -114,-8x-3=114,0,2,10,1.1813
+linear_1201,linear,8 x - 6 = 146,8x-6=146,1,0,8,1.272
+linear_0831,linear,7 x + 16 = 16,7x+16=16,1,0,8,0.9657
+linear_0810,linear,- 10 x - 28 = -188,-10x-28=-188,1,0,12,1.7374
+linear_1372,linear,4 x + 19 = -13,12_{!}=-133,0,7,9,0.7534
+linear_0724,linear,10 x - 1 = 99,10x-1=99,1,0,8,1.1239
+linear_0819,linear,3 x - 4 = 26,3x-4=26,1,0,7,0.8426
+linear_1597,linear,8 x + 21 = 13,8x+21=13,1,0,8,0.7799
+linear_0566,linear,- 12 x - 19 = 17,-12x-19=17,1,0,10,0.7678
+linear_0178,linear,x + 13 = 27,x+13=27,1,0,7,0.9596
+linear_0323,linear,- 7 x - 11 = 129,-7{x-1129,0,3,10,0.8026
+linear_0001,linear,9 x - 23 = -194,9x-23=-194,1,0,10,1.0182
+linear_1342,linear,12 x + 26 = -130,12x+26=-130,1,0,11,1.1094
+linear_0490,linear,6 x - 10 = 104,6x-10=104,1,0,9,0.7981
+linear_0737,linear,12 x - 2 = 46,12x-9=46,0,1,8,0.6158
+linear_0074,linear,6 x - 20 = -44,6x-30=-44,0,1,9,0.7019
+linear_1381,linear,- 5 x - 4 = -59,-5x-4=-59,1,0,9,1.1252
+linear_0348,linear,2 x - 2 = 34,2x-2=34,1,0,7,0.7995
+linear_1260,linear,12 x - 25 = 83,22-25=83,0,2,9,1.1257
+linear_0475,linear,- 7 x - 18 = 66,-7x-18=66,1,0,9,0.8361
+linear_1431,linear,4 x - 27 = -87,4x-27=87,0,1,9,0.6673
+linear_1057,linear,9 x - 27 = 90,9x-270,0,2,8,0.8809
+linear_1046,linear,5 - 4 x = -63,5-4x=-63,1,0,8,0.8255
+linear_1228,linear,6 x + 2 = -76,6x+2=-76,1,0,8,0.887
+linear_2000,linear,- 6 x - 4 = -94,-6x-4=-94,1,0,9,0.8971
+linear_0069,linear,- 5 x - 27 = -2,-5x-27=-2,1,0,9,0.7462
+linear_0399,linear,4 x + 29 = 21,4x+29=21,1,0,8,0.735
+linear_0586,linear,- 11 x - 16 = -71,-11x-16=-71,1,0,11,0.8601
+linear_1062,linear,- 12 x - 17 = -161,-12x-17=-161,1,0,12,1.0007
+linear_1647,linear,9 x - 3 = 42,9x-3=42,1,0,7,0.9409
+linear_1937,linear,x = 9,x=9,1,0,3,0.4846
+linear_1346,linear,9 x - 26 = 73,9x-26=73,1,0,8,0.7317
+linear_1742,linear,4 x - 2 = -2,4x-2=-2,1,0,7,0.8958
+linear_0414,linear,x - 1 = -1,x-1=-1,1,0,6,0.5971
+linear_0022,linear,7 x - 18 = -130,7x-18=130,0,1,10,0.785
+linear_0900,linear,29 - x = 21,29--x\aleph1,0,7,7,0.6321
+linear_1013,linear,5 x - 10 = 20,9x-10=20,0,1,8,1.3226
+linear_1312,linear,5 x + 26 = -74,5x+26=74,0,1,9,0.7064
+linear_0359,linear,8 - 3 x = -40,8-3x=-40,1,0,8,0.874
+linear_1680,linear,14 - 6 x = -106,14-6x=-106,1,0,10,0.9324
+linear_1585,linear,8 x - 2 = -74,8x-2=-74,1,0,8,0.6863
+linear_0118,linear,5 x + 28 = 93,5x+28=0,0,2,8,0.5841
+linear_1224,linear,- 3 x - 28 = -19,-3x-28=-19,1,0,10,1.0779
+linear_1458,linear,5 x = -100,5x=-100,1,0,7,0.6669
+linear_0587,linear,8 x - 27 = -187,8x-27=187,0,1,10,0.7637
+linear_1068,linear,3 - 12 x = 39,x-12x=39,0,1,8,0.6843
+linear_1344,linear,3 - 4 x = 67,3-4x=07,0,1,7,0.7385
+linear_1964,linear,5 x - 5 = 85,5x-5=85,1,0,7,0.7239
+linear_1969,linear,- 7 x - 16 = -58,-7{x-16=58,0,2,10,0.7707
+linear_1907,linear,4 x - 1 = 31,4x-1=31,1,0,7,0.8512
+linear_0788,linear,5 x - 4 = 26,5x-4=26,1,0,7,0.7302
+linear_1484,linear,10 - 7 x = 115,10-7x=115,1,0,9,0.8106
+linear_0078,linear,11 x - 11 = 44,11x-11=44,1,0,9,1.3123
+linear_1248,linear,- 11 x - 13 = 119,-1{x-13=13,0,3,11,0.9314
+linear_0164,linear,6 x + 26 = 62,6x+36=63,0,2,8,0.8037
+linear_0760,linear,10 x - 2 = 28,10x-2underline{{Omega}},0,18,8,1.0253
+linear_0455,linear,2 x + 14 = 6,2x+14=6,1,0,7,0.8652
+linear_0539,linear,8 x - 3 = -115,8x-3=-115,1,0,9,0.9329
+linear_0132,linear,- 12 x - 1 = -229,-12x-1-3A,0,4,11,0.8937
+linear_0181,linear,7 - 7 x = 35,7-7x=35,1,0,7,0.6495
+linear_0892,linear,11 x + 15 = 136,11x+15=136,1,0,10,0.9937
+linear_1230,linear,6 x + 22 = 40,6x+32=46,0,2,8,0.8015
+linear_1897,linear,27 - 10 x = 107,27-10x=107,1,0,10,1.0305
+linear_0966,linear,27 - 10 x = -93,27-10x=-93,1,0,10,0.8919
+linear_0298,linear,- 6 x - 8 = 16,-6x-8=16,1,0,8,1.0655
+linear_1687,linear,1 - 9 x = 73,1-9x=73,1,0,7,1.0965
+linear_0187,linear,11 x - 3 = -223,11x-3=-223,1,0,10,0.9656
+linear_1648,linear,2 x = 8,2x=8,1,0,4,0.489
+linear_0011,linear,7 x - 13 = -153,7x-13=,0,4,10,0.6552
+linear_1303,linear,6 x + 8 = 116,6x+8=116,1,0,8,0.6986
+linear_0797,linear,- 7 x - 20 = -20,-7{x-20=-20,0,1,10,0.7276
+linear_0330,linear,4 x - 2 = 2,4x-2=2,1,0,6,0.7155
+linear_0107,linear,4 x - 17 = 3,4x-17=3,1,0,7,0.7051
+linear_1448,linear,29 - x = 38,29-x=38,1,0,7,0.6821
+linear_1402,linear,11 x + 14 = 212,11x+14=212,1,0,10,0.9454
+linear_1428,linear,8 x + 9 = -31,8x+9=-31,1,0,8,0.78
+linear_1258,linear,3 x + 30 = 63,3x+30=63,1,0,8,0.6114
+linear_1128,linear,13 - 7 x = -15,13-7x=-15,1,0,9,0.6856
+linear_1641,linear,9 x - 19 = -19,9x-19=-19,1,0,9,0.7349
+linear_0694,linear,28 - 3 x = -2,28-3x=-2,1,0,8,0.8497
+linear_1610,linear,11 - 4 x = 15,11-4x=15,1,0,8,0.7439
+linear_0821,linear,8 x - 21 = -21,8x-21=-21,1,0,9,0.9287
+linear_1042,linear,28 - 2 x = 42,28-2x=42,1,0,8,0.7021
+linear_0440,linear,- 11 x - 12 = -34,-11x-12=-34,1,0,11,1.1118
+linear_0206,linear,4 x + 20 = -20,4x+20=-30,0,1,9,0.699
+linear_0332,linear,x + 1 = -15,x+1--15,0,1,7,0.6312
+linear_1945,linear,5 x - 14 = 6,5x-14=6,1,0,7,0.7322
+linear_1433,linear,2 x - 18 = 8,2x-18=8,1,0,7,0.7324
+linear_1604,linear,2 - 12 x = -34,2-12x=-34,1,0,9,0.652
+linear_0915,linear,- 3 x - 10 = -4,-3x-10=-4,1,0,9,0.8276
+linear_0471,linear,3 x - 28 = 23,3x-28=9,0,2,8,0.7844
+linear_1532,linear,2 x + 4 = 24,2x+4=24,1,0,7,0.9515
+linear_0244,linear,x = -20,x=-2\!\!\!/,0,1,5,0.9686
+linear_1351,linear,7 x + 13 = -78,7x+13=-78,1,0,9,0.5948
+linear_1770,linear,5 x - 22 = 33,5x-32,0,4,8,0.5355
+linear_1752,linear,5 - 2 x = -33,5-2x=-33,1,0,8,1.0686
+linear_0283,linear,5 x + 11 = 16,9x+11,0,4,8,0.5503
+linear_1507,linear,12 x + 29 = 197,12x+29=197,1,0,10,1.042
+linear_0816,linear,21 - 5 x = -4,21-5x=-4,1,0,8,0.8891
+linear_1445,linear,12 - 5 x = 37,12-5x=37,1,0,8,0.5818
+linear_1586,linear,4 x + 7 = 67,4x+7=67,1,0,7,0.6207
+linear_0706,linear,10 - 12 x = -134,10-12x=-134,1,0,11,0.9516
+linear_1184,linear,24 - 12 x = 12,24-12x=12,1,0,9,0.9142
+linear_0629,linear,8 x + 8 = 104,8x+8=104,1,0,8,0.8107
+linear_0520,linear,7 - 5 x = 7,7-5x=7,1,0,6,0.5986
+linear_0991,linear,- x - 21 = -18,-x-21=-18,1,0,9,0.8971
+linear_1137,linear,3 x - 24 = -60,3x-24=-60,1,0,9,0.663
+linear_1146,linear,- 2 x - 12 = -52,-2x-12=-,0,2,10,0.7182
+linear_0759,linear,8 - 11 x = 129,8-11x=129,1,0,9,0.7612
+linear_0367,linear,- 4 x - 29 = 31,-4x-29=31,1,0,9,0.9444
+linear_0989,linear,2 x + 4 = 12,2x+4=12,1,0,7,0.6295
+linear_1142,linear,9 x + 8 = -100,9x+8=-100,1,0,9,0.9661
+linear_1606,linear,8 x - 12 = -20,8x-12=-w,0,2,9,1.0727
+quadratic_1093,quadratic,3 x^{2} - 33 x + 72 = 0,3x^{2}-33x+73=0,0,1,13,2.4349
+quadratic_0076,quadratic,3 x^{2} + 3 x - 270 = 0,3x^{2}+3x-270=0,1,0,13,1.7322
+quadratic_0825,quadratic,75 - 3 x^{2} = 0,75-3x^{2}\longrightarrow0,0,15,9,2.5056
+quadratic_0269,quadratic,x^{2} - 6 x + 5 = 0,x^{2}-6x+5=0,1,0,10,1.2726
+quadratic_0583,quadratic,3 x^{2} - 54 x + 216 = 0,3x^{2}-54x+216=0,1,0,14,1.5327
+quadratic_0946,quadratic,- 4 x^{2} - 64 x - 60 = 0,-4x^{2}-64x-60=0,1,0,14,1.7327
+quadratic_0010,quadratic,- 3 x^{2} + 42 x = 0,-3x^{2}+42x=0,1,0,11,1.5327
+quadratic_1180,quadratic,x^{2} + 5 x - 14 = 0,x^{2}+5x-14=0,1,0,11,1.5438
+quadratic_1319,quadratic,x^{2} + 5 x = 0,x^{2}+}2x=0,0,2,8,0.9673
+quadratic_0037,quadratic,3 x^{2} + 9 x - 162 = 0,3x^{2}+9x-162=0,1,0,13,1.0659
+quadratic_0584,quadratic,4 x^{2} + 8 x - 96 = 0,4x^{2}+8x-96=0,1,0,12,1.3557
+quadratic_0044,quadratic,- x^{2} - 3 x = 0,-x^{2}-3x=0,1,0,9,0.8308
+quadratic_1181,quadratic,- 3 x^{2} - 3 x + 546 = 0,-3x^{2}-3x+546=0,1,0,14,1.1829
+quadratic_0485,quadratic,- 3 x^{2} - 24 x + 315 = 0,-3x^{2}-24x+315=0,1,0,15,1.2513
+quadratic_1446,quadratic,3 x^{2} + 12 x - 495 = 0,3x^{2}+12x-495=0,1,0,14,1.2034
+quadratic_1211,quadratic,- x^{2} - 7 x + 120 = 0,-x^{2}-7x+120=0,1,0,13,1.5387
+quadratic_0670,quadratic,- 3 x^{2} - 18 x + 336 = 0,-3x^{2}-18x+336=0,1,0,15,1.2356
+quadratic_1232,quadratic,x^{2} + 14 x + 24 = 0,x^{2}+14x+24=0,1,0,12,1.3399
+quadratic_0351,quadratic,4 x^{2} - 36 x - 40 = 0,4x^{2}-36x-40=0,1,0,13,1.1757
+quadratic_0928,quadratic,x^{2} + 6 x - 27 = 0,x^{2}+6x-27=0,1,0,11,1.0484
+quadratic_0255,quadratic,x^{2} - 20 x + 75 = 0,x^{2}-20x+75=0,1,0,12,1.7622
+quadratic_0245,quadratic,2 x^{2} - 2 x - 364 = 0,2x^{2}-364=0,0,3,13,0.9594
+quadratic_0863,quadratic,- 2 x^{2} + 2 x + 180 = 0,-2x^{2}\l_{+}^{2}+\l{array}{array}{2x+186}=0\nonumber,0,36,14,2.127
+quadratic_0563,quadratic,x^{2} - 3 x - 88 = 0,x^{2}-3x-88=0,1,0,11,1.0166
+quadratic_0096,quadratic,4 x^{2} + 40 x = 0,4x^{2}+40x=0,1,0,10,1.0517
+quadratic_1022,quadratic,x^{2} - 8 x + 15 = 0,x^{2}-8x+15=0,1,0,11,0.979
+quadratic_1012,quadratic,3 x^{2} + 6 x - 297 = 0,3x^{2}+6x-297,0,2,13,1.0451
+quadratic_0102,quadratic,- 4 x^{2} + 64 x - 112 = 0,-4x^{2}+64x-112=0,1,0,15,1.3997
+quadratic_0404,quadratic,- 2 x^{2} - 4 x + 390 = 0,-2x^{2}-4x+390=0,1,0,14,1.099
+quadratic_1466,quadratic,4 x^{2} - 48 x - 112 = 0,4x^{2}-48x-112=0,1,0,14,1.0882
+quadratic_0656,quadratic,- 2 x^{2} + 32 x - 78 = 0,-2x^{2}+32x-78,0,2,14,1.0405
+quadratic_0651,quadratic,- 4 x^{2} + 68 x - 280 = 0,-4x^{2}+68x-280=0,1,0,15,1.3357
+quadratic_0892,quadratic,2 x^{2} + 26 x + 84 = 0,x^{2}+26x+84=0,0,1,13,1.0138
+quadratic_0864,quadratic,- x^{2} - x + 6 = 0,-x^{2}-x+6=0,1,0,10,1.1451
+quadratic_1324,quadratic,3 x^{2} + 42 x + 99 = 0,3x^{2}+492+99=0,0,2,13,1.0766
+quadratic_1176,quadratic,- 2 x^{2} + 44 x - 240 = 0,-2x^{2}+44x-240=0,1,0,15,1.6493
+quadratic_0154,quadratic,x^{2} - 22 x + 105 = 0,x^{2}--105\underline{{{}},0,19,13,1.4626
+quadratic_1375,quadratic,4 x^{2} - 36 x + 56 = 0,4x^{2}+36x+96=0,0,2,13,1.3662
+quadratic_1245,quadratic,- 4 x^{2} - 20 x - 24 = 0,-4x^{2}-20x-24\longrightarrow0,0,15,14,1.4626
+quadratic_0570,quadratic,- 3 x^{2} + 30 x - 27 = 0,-3x^{2}+30x-27=0,1,0,14,1.6939
+quadratic_1149,quadratic,- 4 x^{2} - 100 x - 624 = 0,-4x^{2}-100x-624=0,1,0,16,1.4955
+quadratic_1462,quadratic,3 x^{2} + 36 x = 0,3x^{2}+36x=0,1,0,10,0.8329
+quadratic_0446,quadratic,- x^{2} + 8 x + 105 = 0,-x^{2}+8x+105=0,1,0,13,1.0999
+quadratic_1080,quadratic,- 2 x^{2} + 48 x - 270 = 0,-2x^{2}+48x-270=0,1,0,15,1.2964
+quadratic_0435,quadratic,- 3 x^{2} + 57 x - 270 = 0,-3x^{2}+57x-270=0,1,0,15,1.3603
+quadratic_1233,quadratic,- 2 x^{2} + 8 x + 90 = 0,-2x^{2}+8x+90=0,1,0,13,1.0882
+quadratic_0581,quadratic,- 3 x^{2} - 75 x - 450 = 0,-3x^{2}-75x-450=0,1,0,15,1.2185
+quadratic_0790,quadratic,- 2 x^{2} + 14 x + 196 = 0,-2x^{2}+14x+196=0,1,0,15,1.6345
+quadratic_0136,quadratic,- 4 x^{2} - 4 x + 8 = 0,-4x^{2}-4x+8=0,1,0,12,1.3419
+quadratic_1151,quadratic,- 2 x^{2} + 26 x + 60 = 0,"-2x^{2}\l2\,\F6x\!+60=0",0,4,14,1.4675
+quadratic_0477,quadratic,2 x^{2} - 8 x - 120 = 0,2x^{2}-8x-120=0,1,0,13,1.0827
+quadratic_0659,quadratic,x^{2} - 16 x + 64 = 0,x^{2}-16x+64=0,1,0,12,1.1246
+quadratic_1163,quadratic,- 3 x^{2} + 24 x + 315 = 0,-3x^{2}+24x+315=0,1,0,15,1.2535
+quadratic_0954,quadratic,3 x^{2} + 69 x + 390 = 0,3x^{2}+69a+390=0,0,1,14,1.3079
+quadratic_0438,quadratic,- x^{2} + 12 x + 28 = 0,-x^{2}+12x+28=0,1,0,13,1.5378
+quadratic_0674,quadratic,- x^{2} + 18 x - 80 = 0,-x^{2}+18x-80=0,1,0,13,1.2715
+quadratic_0023,quadratic,2 x^{2} - 20 x - 78 = 0,2x^{2}+20x-78,0,3,13,1.5763
+quadratic_1450,quadratic,4 x^{2} - 28 x - 240 = 0,4x^{2}-28x-240=0,1,0,14,1.161
+quadratic_0020,quadratic,- 2 x^{2} + 20 x - 50 = 0,-2x^{2}\l20x-50=0,0,2,14,1.0191
+quadratic_0251,quadratic,3 x^{2} + 12 x - 36 = 0,3x^{2}+12x-36=0,1,0,13,0.9541
+quadratic_0644,quadratic,2 x^{2} - 32 x + 126 = 0,2x^{2}-32x+126=0,1,0,14,1.0203
+quadratic_0298,quadratic,x^{2} + 27 x + 182 = 0,x^{2}+272,0,6,13,0.7424
+quadratic_1414,quadratic,x^{2} + x - 12 = 0,x^{2}+x-12=0,1,0,10,1.011
+quadratic_0762,quadratic,- 2 x^{2} + 20 x - 32 = 0,-2x^{2}+30x-32,0,3,14,0.9524
+quadratic_1346,quadratic,- x^{2} - 5 x - 6 = 0,-x^{2}-5x-6=0,1,0,11,1.0029
+quadratic_0441,quadratic,4 x^{2} + 36 x + 56 = 0,4x^{2}+36x+56=0,1,0,13,1.0695
+quadratic_0149,quadratic,3 x^{2} - 300 = 0,3x^{2}-300=0,1,0,10,0.9439
+quadratic_0503,quadratic,x^{2} + 25 x + 156 = 0,x^{2}+25x+196=0,0,1,13,1.0859
+quadratic_0733,quadratic,3 x^{2} + 12 x - 180 = 0,3x^{2}+12x-180=0,1,0,14,1.1761
+quadratic_0381,quadratic,- 4 x^{2} - 12 x + 40 = 0,-4x^{2}-120\longrightarrow0,0,16,14,1.1807
+quadratic_1445,quadratic,3 x^{2} - 30 x - 168 = 0,3x^{2}-30x-168=0,1,0,14,1.1672
+quadratic_0661,quadratic,- 4 x^{2} + 16 x + 308 = 0,-4x^{2}+16x+308=0,1,0,15,1.2168
+quadratic_0369,quadratic,3 x^{2} - 30 x + 72 = 0,3x^{2}-30x+73=0,0,1,13,1.1688
+quadratic_0235,quadratic,2 x^{2} + 42 x + 180 = 0,2x^{2}+42x+180=0,1,0,14,1.3969
+quadratic_0062,quadratic,- 2 x^{2} + 28 x - 66 = 0,-2{2{x^{2}+28x-66=0,0,3,14,1.3761
+quadratic_0816,quadratic,- 3 x^{2} - 3 x + 330 = 0,-3x^{2}-3x+330=0,1,0,14,1.2442
+quadratic_0722,quadratic,x^{2} - x - 90 = 0,x^{2}-x-90=0,1,0,10,1.4216
+quadratic_1087,quadratic,3 x^{2} - 63 x + 294 = 0,3x^{2}-63x+294=0,1,0,14,1.3001
+quadratic_1322,quadratic,3 x^{2} + 78 x + 495 = 0,3x^{2}+78x+495=0,1,0,14,1.0896
+quadratic_1237,quadratic,- 4 x^{2} + 60 x - 216 = 0,-4x^{2}+60x-216=0,1,0,15,1.3081
+quadratic_0602,quadratic,3 x^{2} - 30 x - 72 = 0,3x^{2}-30x-73=0,0,1,13,0.9823
+quadratic_0840,quadratic,2 x^{2} + 6 x - 108 = 0,2x^{2}+6x-108=0,1,0,13,1.011
+quadratic_1202,quadratic,2 x^{2} - 128 = 0,2x^{2}-128=0,1,0,10,1.0965
+quadratic_0519,quadratic,- 2 x^{2} + 28 x - 48 = 0,-2x^{2}+28x-48=0,1,0,14,1.3999
+quadratic_1048,quadratic,- 3 x^{2} - 45 x - 108 = 0,-3x^{2}-45x-18=0,0,1,15,1.1933
+quadratic_0070,quadratic,- 2 x^{2} - 36 x - 130 = 0,-2x^{2}-36x-130=0,1,0,15,1.0853
+quadratic_0343,quadratic,x^{2} = 0,x^{2}=0,1,0,5,0.5659
+quadratic_0921,quadratic,- 3 x^{2} - 45 x - 42 = 0,-3x^{2}-45x-42=0,1,0,14,1.5272
+quadratic_0132,quadratic,3 x^{2} + 15 x - 72 = 0,3x^{2}+192x-71=0,0,3,13,1.7178
+quadratic_1296,quadratic,- x^{2} + 10 x + 11 = 0,-x^{2}+10x+1=0,0,1,13,1.9722
+quadratic_0766,quadratic,4 x^{2} + 60 x + 224 = 0,4x^{2}+60x+224=0,1,0,14,1.5716
+quadratic_0723,quadratic,- x^{2} + 18 x - 77 = 0,-x^{2}+18x-77=0,1,0,13,1.349
+quadratic_1162,quadratic,- 2 x^{2} - 8 x - 6 = 0,-2x^{2}-8x-6=0,1,0,12,1.4948
+quadratic_0410,quadratic,x^{2} - 10 x - 24 = 0,x^{2}-10x-24=0,1,0,12,5.8413
+quadratic_0880,quadratic,2 x^{2} + 10 x - 28 = 0,2x^{2}+10x-28=0,1,0,13,2.6003
+quadratic_0785,quadratic,3 x^{2} - 432 = 0,3x^{2}-432=0,1,0,10,2.0705
+quadratic_1244,quadratic,- x^{2} - x + 156 = 0,-x^{2}-x+156=0,1,0,12,2.4971
+quadratic_0221,quadratic,- 4 x^{2} - 20 x + 264 = 0,-4x^{2}-20x+264=0,1,0,15,2.2871
+quadratic_1276,quadratic,- 3 x^{2} - 33 x - 30 = 0,-3x^{2}-33x-30=0,1,0,14,2.3512
+quadratic_0653,quadratic,2 x^{2} - 12 x - 54 = 0,2x^{2}-12x-94=0,0,1,13,2.0906
+quadratic_0557,quadratic,- x^{2} + 11 x - 30 = 0,-x^{2}+11x-30=0,1,0,13,2.1643
+quadratic_1222,quadratic,3 x^{2} + 30 x + 72 = 0,3x^{2}+30x+73=0,0,1,13,1.7035
+quadratic_0868,quadratic,x^{2} + x - 110 = 0,x^{2}+x-110=0,1,0,11,1.2828
+quadratic_0914,quadratic,3 x^{2} + 27 x = 0,3x^{2}+27x=0,1,0,10,1.0535
+quadratic_0888,quadratic,- 3 x^{2} + 15 x + 198 = 0,-3x^{2}+15x+198=0,1,0,15,1.3112
+quadratic_1000,quadratic,4 x^{2} - 8 x - 780 = 0,4x^{2}-8x-780=0,1,0,13,2.3839
+quadratic_0422,quadratic,x^{2} - 20 x + 100 = 0,x^{2}--108,0,7,13,0.7808
+quadratic_0340,quadratic,3 x^{2} - 3 x = 0,3x^{2}-3x=0,1,0,9,0.8638
+quadratic_0639,quadratic,288 - 2 x^{2} = 0,28-2x^{2}=0,0,1,10,0.8309
+quadratic_1204,quadratic,- x^{2} - 23 x - 130 = 0,-x^{2}-23x-130=0,1,0,14,1.0627
+quadratic_1196,quadratic,4 x^{2} - 88 x + 480 = 0,4x^{2}-88x+480=0,1,0,14,1.3258
+quadratic_0211,quadratic,- 4 x^{2} + 44 x + 168 = 0,-4x^{2}+44x+168=0,1,0,15,1.314
+quadratic_0805,quadratic,- x^{2} - 19 x - 90 = 0,-x^{2}-19x-90=0,1,0,13,1.1735
+quadratic_0576,quadratic,x^{2} - 10 x - 75 = 0,x^{2}-10x-75=0,1,0,12,1.1657
+quadratic_1408,quadratic,2 x^{2} - 32 x + 96 = 0,2x^{2}-32x+96=0,1,0,13,1.0133
+quadratic_0406,quadratic,- x^{2} + 21 x - 90 = 0,-x^{2}+21x-90=0,1,0,13,1.8174
+quadratic_0355,quadratic,- 4 x^{2} + 44 x + 104 = 0,-4x^{2}+44x+104=0,1,0,15,3.1953
+quadratic_0513,quadratic,- 2 x^{2} + 24 x = 0,-2x^{2}+24x=0,1,0,11,1.7183
+quadratic_0396,quadratic,- 3 x^{2} + 57 x - 252 = 0,-3x^{2}+57x-252=0,1,0,15,2.032
+quadratic_0820,quadratic,- 4 x^{2} - 48 x + 112 = 0,-4x^{2}-48x+112=0,1,0,15,2.2452
+quadratic_1050,quadratic,- 4 x^{2} - 20 x + 96 = 0,-4x^{2}-20x+96\pm0,0,3,14,1.6841
+quadratic_0894,quadratic,- 2 x^{2} + 42 x - 216 = 0,-2x^{2}+42x-216=0,1,0,15,2.0683
+quadratic_1016,quadratic,- 2 x^{2} - 20 x - 42 = 0,-2x^{2}-30x-42\longrightarrow0,0,16,14,1.7688
+quadratic_0957,quadratic,- 2 x^{2} - 4 x + 126 = 0,-2x^{2}+4x+126=0,0,1,14,1.8543
+quadratic_0603,quadratic,4 x^{2} - 44 x + 96 = 0,4x+96=0,0,6,13,1.6466
+quadratic_1336,quadratic,4 x^{2} - 8 x - 96 = 0,"4x^{2}\,\mathrm{-\,8}\,\chi\,\mathrm{-\,0}6\,\mathrm{\!-\,0}",0,33,12,2.5011
+quadratic_1130,quadratic,- 2 x^{2} + 26 x - 80 = 0,-2x^{2}+26x-80=0,1,0,14,1.4624
+quadratic_1451,quadratic,3 x^{2} + 18 x - 21 = 0,3x^{2}+18x-21=0,1,0,13,1.928
+quadratic_0714,quadratic,- 4 x^{2} + 32 x - 60 = 0,-4x^{2}+32x-60\cfrac0,0,6,14,1.7193
+quadratic_0189,quadratic,- x^{2} + 26 x - 165 = 0,-x^{2}+26x-165=0,1,0,14,1.4889
+quadratic_0409,quadratic,- x^{2} - 3 x + 88 = 0,-x^{2}-3x+88=0,1,0,12,1.4832
+quadratic_0987,quadratic,- 3 x^{2} - 75 x - 462 = 0,-3x^{2}-75x-462=0,1,0,15,1.1643
+quadratic_0561,quadratic,4 x^{2} + 68 x + 264 = 0,4x^{2}+68x+264=0,1,0,14,1.8428
+quadratic_0549,quadratic,- 2 x^{2} + 4 x + 48 = 0,-2x^{2}+4x+48=0,1,0,13,2.5337
+quadratic_0260,quadratic,3 x^{2} - 15 x - 252 = 0,3x^{2}-15x-252=0,1,0,14,1.2603
+quadratic_1417,quadratic,2 x^{2} + 34 x + 104 = 0,2x^{2}+34x+104=0,1,0,14,1.1856
+quadratic_0171,quadratic,- 3 x^{2} - 24 x - 48 = 0,-3x^{2}-44\!\9\!\!\ 0,0,5,14,1.1767
+quadratic_0451,quadratic,- x^{2} - 5 x + 14 = 0,-x^{2}-5x+14=0,1,0,12,1.5019
+quadratic_0284,quadratic,- 3 x^{2} - 3 x + 396 = 0,-3x^{2}-3x+396=0,1,0,14,1.1895
+quadratic_0671,quadratic,2 x^{2} + 4 x - 70 = 0,2x^{2}\+4x-70,0,3,12,2.0011
+quadratic_0061,quadratic,- 3 x^{2} + 9 x + 12 = 0,-3x^{2}+9x+12=0,1,0,13,2.0351
+quadratic_0445,quadratic,3 x^{2} - 18 x = 0,3x^{2}-18x=0,1,0,10,1.6322
+quadratic_0236,quadratic,2 x^{2} + 20 x + 48 = 0,x^{2}+20x+48=0,0,1,13,1.8638
+quadratic_0748,quadratic,- 2 x^{2} - 6 x + 36 = 0,-2x^{2}-6x+36=0,1,0,13,1.9527
+quadratic_0443,quadratic,2 x^{2} - 44 x + 210 = 0,2x^{2}-44x+210=0,1,0,14,1.6316
+quadratic_0313,quadratic,- 3 x^{2} + 3 x + 330 = 0,-3x^{2}+3x+330=0,1,0,14,1.1448
+quadratic_1049,quadratic,x^{2} + 18 x + 65 = 0,x^{2}+18x+65=0,1,0,12,1.008
+quadratic_1061,quadratic,2 x^{2} + 4 x - 240 = 0,x^{2}+4x-240=0,0,1,13,0.9443
+quadratic_0048,quadratic,- 4 x^{2} - 76 x - 280 = 0,-4x^{2}-76x-280=0,1,0,15,1.0996
+quadratic_1098,quadratic,- x^{2} - 15 x - 36 = 0,-x^{2}-15x-36=0,1,0,13,1.3518
+fraction_0350,fraction,\frac{8 x - 12}{3} = -4,\frac{8x-12}{3}=-4,1,0,18,0.8515
+fraction_0827,fraction,\frac{10 x - 125}{5} = -3,\frac{10x-125}{5}=-3,1,0,20,0.89
+fraction_0666,fraction,\frac{5 x + 78}{6} = 8,\frac{5x+78}{6}=8,1,0,17,0.8127
+fraction_0476,fraction,\frac{11 x - 118}{2} = -4,{\frac{11x-13}{2}}=-4,0,2,20,1.0823
+fraction_0288,fraction,\frac{11 x + 26}{8} = 6,{\frac{11x+26}{8}}=6,1,0,18,1.007
+fraction_0403,fraction,\frac{8 x - 76}{2} = 6,{\frac{8x-76}{2}}\longrightarrow6,0,17,17,0.9658
+fraction_0285,fraction,\frac{6 x + 100}{5} = 8,{\frac{6x+100}{5}}=8,1,0,18,1.0842
+fraction_0379,fraction,\frac{6 x - 2}{4} = -2,\frac{6x-2}{4}=-2,1,0,17,1.4037
+fraction_0041,fraction,\frac{6 x - 16}{7} = -4,\frac{6x-16}{7}{-4\4,0,3,18,1.1329
+fraction_0657,fraction,\frac{7 x + 123}{6} = 10,{\frac{7x+123}{6}}=10,1,0,19,1.4826
+fraction_0923,fraction,\frac{12 x + 100}{4} = 10,\frac{12x+100}{4}=10,1,0,20,1.2826
+fraction_0987,fraction,\frac{11 x + 14}{7} = 2,{\frac{11x+14}{7}}=2,1,0,18,1.1776
+fraction_0796,fraction,\frac{12 x + 136}{5} = 8,\frac{12x+136},0,5,19,4.0579
+fraction_0722,fraction,\frac{6 x - 50}{2} = -7,{\frac{6x-50}{2}}\longrightarrow\longrightarrow,0,32,18,1.158
+fraction_0087,fraction,\frac{12 x + 51}{7} = 9,{\frac{12x+51}{7}}=9,1,0,18,1.0225
+fraction_0576,fraction,\frac{7 x - 11}{5} = -5,\frac{7x-11}{5}=-5,1,0,18,1.1551
+fraction_0068,fraction,\frac{7 x + 65}{9} = 8,\frac{7x+65}{9}=8,1,0,17,0.8855
+fraction_0428,fraction,\frac{4 x + 18}{7} = -6,\frac{4x+18}{7},0,3,18,1.1002
+fraction_0032,fraction,\frac{7 x - 46}{5} = -5,\frac{7x-46}{5}=-5,1,0,18,1.0003
+fraction_0615,fraction,\frac{10 x - 176}{7} = -8,\frac{10x-176}{7}=-8,1,0,20,0.9536
+fraction_0444,fraction,\frac{x + 52}{6} = 10,{\frac{x+52}{6}}=10,1,0,17,0.9753
+fraction_0077,fraction,\frac{7 x + 3}{3} = -6,\frac{7x+3}{3}=-6,1,0,17,0.85
+fraction_0792,fraction,\frac{6 x - 24}{3} = -2,\frac{6x-24}{3}{.longrightarrow0},0,18,18,0.9638
+fraction_0510,fraction,\frac{3 x - 20}{4} = -5,\frac{3x-20}{4}\longrightarrow-9,0,16,18,1.0129
+fraction_0295,fraction,\frac{8 x - 53}{3} = 9,{\frac{8x-53}{3}}=9,1,0,17,0.9354
+fraction_0534,fraction,\frac{8 x - 9}{5} = 3,{\frac{8x-9}{5}}=3,1,0,16,0.9659
+fraction_0614,fraction,\frac{5 x - 34}{2} = 8,{\frac{z x-34}{2}}=8,0,1,17,1.1443
+fraction_0248,fraction,\frac{3 x - 39}{6} = -10,\frac{3}{6}=-10,0,4,19,1.2297
+fraction_0162,fraction,\frac{11 x + 186}{4} = 8,{\frac{11x+186}{4}}=8,1,0,19,1.4628
+fraction_0651,fraction,\frac{10 x + 144}{2} = 2,\frac{10x+144},0,5,19,1.2288
+fraction_0774,fraction,\frac{7 x + 7}{7} = 6,\frac{7x+7{7}{7}{-6=0,0,6,16,1.0189
+fraction_0893,fraction,\frac{4 x - 48}{4} = 0,{\frac{4x-48}{4}}=0,1,0,17,1.2766
+fraction_0662,fraction,\frac{3 x + 89}{5} = 10,{\frac{3x+89}{5}}=10,1,0,18,1.1102
+fraction_0962,fraction,\frac{2 x + 6}{9} = 0,{\frac{2x+6}{9}}=0,1,0,16,1.8158
+fraction_0911,fraction,\frac{12 x + 102}{9} = -6,\frac{12x+102}{9}=-6,1,0,20,1.8038
+fraction_0522,fraction,\frac{8 x + 104}{4} = 0,\frac{8x+104}{4}=0,1,0,18,1.7913
+fraction_0810,fraction,\frac{10 x + 47}{9} = 3,\frac{10x+47}=3,0,3,18,1.4098
+fraction_0630,fraction,\frac{4 x + 64}{8} = 1,{\frac{4x+64}{8}}=1,1,0,17,1.3525
+fraction_0999,fraction,\frac{6 x - 47}{5} = 5,\frac{6x-47}{5}\ \longrightarrow\,0,16,17,0.9509
+fraction_0985,fraction,\frac{5 x + 14}{8} = 3,"{\frac{\,5x+14\,}{8}}\,\longrightarrow\,3",0,17,17,1.2302
+fraction_0930,fraction,\frac{8 x - 140}{4} = -9,{\frac{8x-140}{4}}=-9,1,0,19,1.1227
+fraction_0767,fraction,\frac{10 x + 134}{3} = 8,\frac{10x+134}=8,0,3,19,0.9368
+fraction_0965,fraction,\frac{7 x + 87}{3} = -6,\frac{7x+87}{3}=-6,1,0,18,1.1822
+fraction_0888,fraction,\frac{12 x + 148}{5} = 8,{\frac{12x+148}{5}}=8,1,0,19,1.638
+fraction_0857,fraction,\frac{10 x - 118}{2} = 6,{\frac{10x-118}{2}}=6,1,0,19,1.3489
+fraction_0621,fraction,\frac{8 x - 50}{2} = -9,frac{8x-50}{2}{\mathbb{Z}},0,13,18,1.0271
+fraction_0461,fraction,\frac{8 x + 79}{9} = 7,\frac{8x+79}{9}=7,1,0,17,0.7629
+fraction_0401,fraction,\frac{5 x + 41}{2} = -7,"{\frac{5x+41}{2}}\,\longrightarrow\,-7",0,17,18,1.1313
+fraction_0383,fraction,\frac{9 x - 110}{5} = -4,{\frac{9x-10}{5}}=-4,0,1,19,1.4799
+fraction_0744,fraction,\frac{6 x + 171}{9} = 9,{\frac{6x+171}{9}}=9,1,0,18,1.0792
+fraction_0688,fraction,\frac{3 x - 27}{3} = -3,\frac{3x-27}{3}{3}{},0,5,18,0.9764
+fraction_0198,fraction,\frac{7 x - 98}{7} = -1,7x-98=-1,0,10,18,0.7346
+fraction_0029,fraction,\frac{7 x - 23}{8} = -9,\frac{7x-23}{8}=-9,1,0,18,1.3948
+fraction_0405,fraction,\frac{7 x - 93}{2} = 6,-x-93}=6,0,10,17,0.7297
+fraction_0800,fraction,\frac{8 x + 96}{4} = 2,{\frac{8x+96}{4}}=2,1,0,17,1.0267
+fraction_0329,fraction,\frac{7 x - 58}{2} = -8,7x-58=-8,0,10,18,0.6793
+fraction_0892,fraction,\frac{4 x + 4}{2} = -10,{\frac{4x+4}{2}}=-10,1,0,18,1.2319
+fraction_0044,fraction,\frac{2 x + 20}{8} = 5,\frac{2x+20}{8}{8},0,3,17,0.8623
+fraction_0443,fraction,\frac{11 x - 103}{8} = 5,\frac{11x-103}=5,0,3,19,1.0308
+fraction_0771,fraction,\frac{3 x - 45}{3} = -8,{\frac{3x-45}{3}}=-8,1,0,18,1.1304
+fraction_0062,fraction,\frac{10 x + 24}{2} = -3,{\frac{10x+24}{2}}=-3,1,0,19,1.4603
+fraction_0417,fraction,\frac{7 x + 99}{2} = -3,\frac{7x+99}{2}=-3,1,0,18,0.9021
+fraction_0269,fraction,\frac{2 x - 6}{3} = -4,-3x-6}=4,0,11,17,1.1953
+fraction_0848,fraction,\frac{8 x + 126}{6} = 9,{\frac{8x+126}{6}}=9,1,0,18,2.809
+fraction_0231,fraction,\frac{10 x + 13}{3} = -9,{\frac{10x+13}{3}}=-9,1,0,19,1.6458
+fraction_0961,fraction,\frac{2 x + 46}{3} = 10,\frac{2x+46}{3}=10,1,0,18,1.3376
+fraction_0371,fraction,\frac{3 x - 32}{4} = -5,\frac{3x-32}{4},0,3,18,1.2476
+fraction_0641,fraction,\frac{4 x + 48}{3} = 8,{\frac{4x+48}{3}}=8,1,0,17,1.669
+fraction_0860,fraction,\frac{9 x - 147}{4} = -3,\frac{9x-147}=-3,0,3,19,1.4052
+fraction_0424,fraction,\frac{9 x - 191}{7} = -8,\frac{9x-91}{7}\=-8,0,2,19,1.4001
+fraction_0772,fraction,\frac{x - 34}{8} = -3,\frac{x-34}{8}=-3,1,0,17,1.1992
+fraction_0642,fraction,\frac{12 x - 60}{4} = 0,{\frac{12x-60}{4}}=0,1,0,18,1.3533
+fraction_0253,fraction,\frac{4 x - 19}{3} = -1,{\frac{4x-19}{3}}=-1,1,0,18,1.3724
+fraction_0169,fraction,\frac{9 x - 24}{4} = -6,\frac{9x-24}{4}\longrightarrow-6,0,15,18,1.4148
+fraction_0580,fraction,\frac{4 x - 1}{7} = 1,\frac{4cfrac17},0,8,16,1.0063
+fraction_0075,fraction,\frac{4 x + 39}{7} = 5,\frac{4x+39}{7}\longrightarrow\9,0,17,17,1.2503
+fraction_0526,fraction,\frac{4 x + 79}{3} = 9,\frac{4x+79}{3}=9,1,0,17,1.2665
+fraction_1000,fraction,\frac{4 x + 1}{5} = 5,{\frac{4x+1}{5}}=5,1,0,16,1.332
+fraction_0070,fraction,\frac{5 x + 30}{8} = 0,\frac{5x+30}{8}\longrightarrow0,0,15,17,1.5698
+fraction_0779,fraction,\frac{x - 2}{3} = -4,\frac{x-2}{3},0,3,16,1.3868
+fraction_0882,fraction,\frac{6 x + 28}{8} = -4,\frac{6x+28}{8}=-4,1,0,18,4.7154
+fraction_0149,fraction,\frac{2 x - 52}{3} = -8,\frac{2x-52}{3}{.}=-8,0,3,18,7.7033
+fraction_0523,fraction,\frac{5 x + 11}{2} = -2,\frac{5x+11}{2}\longrightarrow-2,0,15,18,2.2579
+fraction_0879,fraction,\frac{9 x + 11}{4} = -4,\frac{9x+11}{4}\longrightarrow-4,0,15,18,3.6002
+fraction_0131,fraction,\frac{12 x + 42}{9} = 10,{\frac{12x+42}{9}}=10,1,0,19,2.4784
+fraction_0684,fraction,\frac{5 x + 83}{4} = 7,\frac{5x+83}{4}=7,1,0,17,1.5801
+fraction_0150,fraction,\frac{3 x + 30}{3} = 0,{\frac{3x+30}{3}}\longrightarrow0,0,17,17,1.2517
+fraction_0073,fraction,\frac{5 x - 10}{5} = 7,\frac{5x-0}{5}\longrightarrow7,0,16,17,0.5622
+fraction_0824,fraction,\frac{9 x - 27}{7} = 0,\frac{9x-27}{7}=0,1,0,17,0.4657
+fraction_0880,fraction,\frac{3 x - 22}{2} = 10,{\frac{3x-22}{2}}=10,1,0,18,0.9972
+fraction_0555,fraction,\frac{9 x + 40}{5} = -1,fracx+40}=-1,0,6,18,0.4718
+fraction_0643,fraction,\frac{12 x - 44}{2} = -10,{\frac{12x-44}{2}}=-10,1,0,20,1.7413
+fraction_0649,fraction,\frac{4 x + 24}{7} = -4,\frac{4x+24}{7}{-4}{7},0,5,18,1.1418
+fraction_0567,fraction,\frac{7 x - 90}{4} = 2,\frac{7x-90}{4}=2,1,0,17,0.3931
+fraction_0398,fraction,\frac{8 x + 80}{5} = 0,\frac{8x+80}{5},0,2,17,0.4135
+fraction_0177,fraction,\frac{8 x - 48}{8} = 2,\frac{8x-48}{8}=2,1,0,17,0.5708
+fraction_0102,fraction,\frac{5 x + 67}{4} = 8,x+67=8,0,11,17,0.3147
+fraction_0220,fraction,\frac{6 x - 75}{3} = -5,\frac{6x-75}{3}{},0,3,18,0.4142
+fraction_0491,fraction,\frac{2 x - 7}{3} = -1,\frac{2}{3}{3},0,6,17,0.4029
+fraction_0490,fraction,\frac{3 x + 36}{3} = 4,{\frac{3x+36}{3}}\longrightarrow4,0,17,17,0.5843
+radical_0352,radical,\sqrt{3 x + 121} = 11,{\sqrt{3x+121}}=11,1,0,16,0.5328
+radical_0054,radical,\sqrt{5 x + 76} = 9,"{\sqrt{\,5x+76\,}}=9",1,0,14,0.593
+radical_0230,radical,\sqrt{2 x + 17} = 1,\sqrt{2x+17}=1,1,0,14,0.4674
+radical_0476,radical,\sqrt{x + 108} = 11,{\sqrt{x+108}}=11,1,0,15,0.4869
+radical_0172,radical,\sqrt{2 x + 51} = 7,\sqrt{2x+51},0,2,14,0.3808
+radical_0398,radical,\sqrt{3 x + 132} = 12,{\sqrt{3x+132}}=12,1,0,16,0.6591
+radical_0492,radical,\sqrt{5 x + 21} = 4,\sqrt{5x+21},0,2,14,0.4257
+radical_0188,radical,\sqrt{2 x + 29} = 7,\sqrt{2x+29},0,2,14,0.3898
+radical_0473,radical,\sqrt{4 x + 92} = 10,\sqrt{4x+92}=10,1,0,15,0.4506
+radical_0448,radical,\sqrt{x + 127} = 11,\sqrt{x+127},0,3,15,0.3913
+radical_0348,radical,\sqrt{2 x - 21} = 1,{\sqrt{2x-21}}=1,1,0,14,0.481
+radical_0202,radical,\sqrt{2 x + 129} = 11,\sqrt{2x+129}=11,1,0,16,0.5141
+radical_0045,radical,\sqrt{x + 8} = 4,\sqrt{x+8}-4,0,1,12,0.3772
+radical_0082,radical,\sqrt{3 x + 85} = 7,\sqrt{3x+85}\rightarrow7,0,11,14,0.4251
+radical_0346,radical,\sqrt{5 x + 41} = 9,\sqrt{5x+41},0,2,14,0.3928
+radical_0168,radical,\sqrt{3 x + 16} = 4,\sqrt{3x+16}\L4,0,2,14,0.4449
+radical_0179,radical,\sqrt{3 x + 85} = 10,\sqrt{3x+85},0,3,15,0.427
+radical_0323,radical,\sqrt{x + 138} = 12,\sqrt{x+138}=12,1,0,15,0.4487
+radical_0115,radical,\sqrt{4 x + 60} = 4,{\sqrt{4x+60}}=4,1,0,14,0.5095
+radical_0093,radical,\sqrt{5 x - 31} = 2,"{\sqrt{\,5x-3\,1}}=2",1,0,14,0.5153
+radical_0088,radical,\sqrt{3 x + 90} = 9,"{\sqrt{\,3x+90\,}}=9",1,0,14,0.5274
+radical_0431,radical,\sqrt{3 x + 115} = 11,\sqrt{3x+115}=11,1,0,16,0.6365
+radical_0338,radical,\sqrt{2 x + 127} = 11,{\sqrt{2x+127}}=11,1,0,16,0.5424
+radical_0044,radical,\sqrt{4 x + 64} = 10,\sqrt{4x+64}=10,1,0,15,0.5108
+radical_0074,radical,\sqrt{3 x - 35} = 2,\sqrt{3x-35}\L42,0,3,14,0.4461
+radical_0277,radical,\sqrt{x + 142} = 12,\sqrt{x+142}=12,1,0,15,0.5109
+radical_0193,radical,\sqrt{5 x - 26} = 3,\sqrt{5x-26},0,2,14,0.4902
+radical_0002,radical,\sqrt{x + 3} = 1,\sqrt{x+3}-1,0,1,12,0.386
+radical_0392,radical,\sqrt{x + 33} = 5,\sqrt{x+33{}},0,3,13,0.3588
+radical_0187,radical,\sqrt{x + 50} = 8,{\sqrt{x+50}}=8,1,0,13,0.4379
+radical_0008,radical,\sqrt{2 x + 117} = 11,{\sqrt{2x+117}}=11,1,0,16,0.5886
+radical_0406,radical,\sqrt{5 x + 101} = 11,{\sqrt{5x+101}}=11,1,0,16,0.6008
+radical_0493,radical,\sqrt{4 x - 32} = 4,\sqrt{4x-32}4,0,1,14,0.4315
+radical_0076,radical,\sqrt{5 x - 46} = 2,"{\sqrt{\,5x-46\,}}=2",1,0,14,0.4914
+radical_0414,radical,\sqrt{3 x + 91} = 10,\sqrt{3x+91},0,3,15,0.3927
+radical_0400,radical,\sqrt{3 x + 147} = 12,\sqrt{3x+147}=12,1,0,16,0.5534
+radical_0266,radical,\sqrt{5 x + 71} = 1,{\sqrt{5x+71}}=1,1,0,14,0.5321
+radical_0208,radical,\sqrt{5 x + 171} = 11,\sqrt{5x+171}=11,1,0,16,0.5069
+radical_0461,radical,\sqrt{x + 110} = 10,\sqrt{x+110}=10,1,0,15,0.4216
+radical_0121,radical,\sqrt{3 x + 55} = 7,\sqrt{3x+55}-7,0,1,14,0.4269
+radical_0255,radical,\sqrt{4 x - 20} = 2,{\sqrt{4x-20}}=2,1,0,14,0.5104
+radical_0481,radical,\sqrt{x - 7} = 2,\sqrt{x-7}-2,0,1,12,0.3867
+radical_0441,radical,\sqrt{3 x + 45} = 9,"\sqrt{3x+45}\L6\,9",0,3,14,0.4722
+radical_0207,radical,\sqrt{2 x + 9} = 1,\sqrt{2x+9}=1,1,0,13,0.4008
+radical_0032,radical,\sqrt{3 x + 79} = 7,\sqrt{3x+79}\L6x\longrightarrow7,0,19,14,0.6442
+radical_0359,radical,\sqrt{3 x + 34} = 1,\sqrt{3x+34}=1,1,0,14,0.5153
+radical_0245,radical,\sqrt{x + 15} = 1,\sqrt{x+19}=1,0,1,13,0.3803
+radical_0233,radical,\sqrt{x + 86} = 9,\sqrt{x+86}-9,0,1,13,0.3954
+radical_0061,radical,\sqrt{x + 10} = 5,\sqrt{x+10},0,2,13,0.3233
+radical_0475,radical,\sqrt{2 x + 82} = 8,\sqrt{2x+82}=8,1,0,14,0.4209

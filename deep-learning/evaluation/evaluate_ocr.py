@@ -174,7 +174,7 @@ def load_dataset(split, per_category):
 # Evaluation
 # =========================
 
-def evaluate(samples, checkpoint=None):
+def evaluate(samples, checkpoint=None, max_tokens=None):
 
     torch.manual_seed(SEED)
 
@@ -199,6 +199,28 @@ def evaluate(samples, checkpoint=None):
 
         model.model.load_state_dict(weights)
         model.model.eval()
+
+    if max_tokens is not None:
+
+        training_samples = load_dataset("train", 0)
+
+        longest_label = max(
+            len(model.tokenizer.encode(
+                sample["latex"],
+                add_special_tokens=False
+            ))
+            for sample in training_samples
+        )
+
+        print("Longest training label:", longest_label, "tokens")
+
+        assert max_tokens > longest_label, (
+            "Generation limit is too small"
+        )
+
+        model.model.args.max_seq_len = max_tokens
+
+        print("Maximum generation tokens:", max_tokens)
 
     print(f"Device: {model.args.device}")
     print(f"Loading time: {perf_counter() - start:.2f}s")
@@ -327,6 +349,12 @@ if __name__ == "__main__":
         default=None
     )
 
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=None
+    )
+
     args = parser.parse_args()
 
     samples = load_dataset(
@@ -343,7 +371,8 @@ if __name__ == "__main__":
 
     results = evaluate(
         samples,
-        args.checkpoint
+        args.checkpoint,
+        args.max_tokens
     )
 
     print("\n========== EVALUATION SUMMARY ==========")
@@ -360,8 +389,13 @@ if __name__ == "__main__":
         if group:
             print_metrics(group, category.upper())
 
+    suffix = (
+        f"_max{args.max_tokens}"
+        if args.max_tokens else ""
+    )
+
     output = RESULTS_DIR / (
-        f"{model_name}_{args.split}_{len(results)}.csv"
+        f"{model_name}_{args.split}_{len(results)}{suffix}.csv"
     )
 
     save_results(results, output)
