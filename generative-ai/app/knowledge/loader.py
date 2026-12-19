@@ -1,6 +1,14 @@
+import unicodedata
+from pathlib import Path
 
 import pymupdf
-from pathlib import Path
+
+
+def normalize_text(text: str) -> str:
+    """Normalize PDF text while keeping its line structure."""
+
+    normalized = unicodedata.normalize("NFKC", text)
+    return normalized.replace("\u00a0", " ").strip()
 
 
 def load_pdf(pdf_path: str) -> list[dict]:
@@ -14,22 +22,23 @@ def load_pdf(pdf_path: str) -> list[dict]:
 
     pages = []
 
-    for page_number, page in enumerate(document, start=1):
+    try:
+        for page_number, page in enumerate(document, start=1):
 
-        text = page.get_text("text").strip()
+            text = normalize_text(page.get_text("text"))
 
-        if not text:
-            continue
+            if not text:
+                continue
 
-        pages.append({
-            "text": text,
-            "metadata": {
-                "source": path.name,
-                "page": page_number,
-                "file_path": str(path)
-            }
-        })
-
-    document.close()
+            pages.append({
+                "text": text,
+                "metadata": {
+                    "source": path.name,
+                    "page": page_number,
+                    "file_path": str(path)
+                }
+            })
+    finally:
+        document.close()
 
     return pages

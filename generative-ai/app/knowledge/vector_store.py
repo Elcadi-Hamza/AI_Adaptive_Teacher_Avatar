@@ -1,41 +1,94 @@
 from pathlib import Path
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient, models
 
 from app.config.settings import settings
-from app.knowledge.embeddings import EmbeddingService
+from app.knowledge.embeddings import EmbeddingService, get_embedding_service
 
 
 class VectorStore:
 
-    def __init__(self):
+    def __init__(
+        self,
+        qdrant_path: str | Path | None = None,
+        collection: str | None = None,
+        embedding_service: EmbeddingService | None = None,
+    ):
 
-        Path(settings.qdrant_path).parent.mkdir(
+        self.path = Path(qdrant_path or settings.qdrant_path)
+        self.path.mkdir(
             parents=True,
             exist_ok=True
         )
 
         self.client = QdrantClient(
-            path=settings.qdrant_path
+            path=str(self.path)
         )
 
-        self.embedding_service = EmbeddingService()
+        self.embedding_service = (
+            embedding_service or get_embedding_service()
+        )
 
-        self.collection = settings.qdrant_collection
+        self.collection = collection or settings.qdrant_collection
 
         if not self.client.collection_exists(self.collection):
+            self._create_collection()
 
-            self.client.create_collection(
-                collection_name=self.collection,
-                vectors_config=models.VectorParams(
-                    size=384,
-                    distance=models.Distance.COSINE
-                )
+    def _create_collection(self):
+        self.client.create_collection(
+            collection_name=self.collection,
+            vectors_config=models.VectorParams(
+                size=384,
+                distance=models.Distance.COSINE
             )
+        )
 
     def close(self):
         self.client.close()
+
+    def reset_collection(self):
+        if not self.client.collection_exists(self.collection):
+            self._create_collection()
+            return
+        self.client.delete(
+            collection_name=self.collection,
+            points_selector=models.FilterSelector(
+                filter=models.Filter(must=[])
+            )
+        )
+
+    def count_points(self) -> int:
+        return self.client.count(
+            collection_name=self.collection,
+            exact=True
+        ).count
+
+    def delete_by_source(self, source: str):
+        self.client.delete(
+            collection_name=self.collection,
+            points_selector=models.FilterSelector(
+                filter=models.Filter(
+                    must=[
+                        models.FieldCondition(
+                            key="source",
+                            match=models.MatchValue(value=source)
+                        )
+                    ]
+                )
+            )
+        )
+
+    @staticmethod
+    def _chunk_point_id(chunk: dict, position: int) -> str:
+        metadata = chunk.get("metadata", {})
+        key = "|".join([
+            str(metadata.get("source", "")),
+            str(metadata.get("page", "")),
+            str(metadata.get("chunk_index", position)),
+            chunk["text"]
+        ])
+        return str(uuid5(NAMESPACE_URL, key))
 
     def add_chunks(self, chunks: list[dict]):
 
@@ -48,15 +101,21 @@ class VectorStore:
 
         points = []
 
-        for chunk, vector in zip(chunks, vectors):
+        for position, (chunk, vector) in enumerate(zip(chunks, vectors)):
+
+            vector_list = (
+                vector.tolist()
+                if hasattr(vector, "tolist")
+                else list(vector)
+            )
 
             points.append(
                 models.PointStruct(
-                    id=str(uuid4()),
-                    vector=vector.tolist(),
+                    id=self._chunk_point_id(chunk, position),
+                    vector=vector_list,
                     payload={
                         "text": chunk["text"],
-                        **chunk["metadata"]
+                        **chunk.get("metadata", {})
                     }
                 )
             )

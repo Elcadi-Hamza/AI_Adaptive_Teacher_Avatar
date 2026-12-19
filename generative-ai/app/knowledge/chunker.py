@@ -16,20 +16,34 @@ def chunk_pages(
 
     for page in pages:
 
-        words = page["text"].split()
+        words = page.get("text", "").split()
 
-        for start in range(0, len(words), step):
+        if not words:
+            continue
 
-            content = " ".join(
-                words[start:start + chunk_size]
-            )
+        base_metadata = page.get("metadata", {})
+        chunk_index = 0
+        start = 0
 
-            if not content.strip():
-                continue
+        while start < len(words):
 
-            chunks.append({
-                "text": content,
-                "metadata": page["metadata"].copy()
-            })
+            end = min(start + chunk_size, len(words))
+            content = " ".join(words[start:end])
+
+            if content.strip():
+
+                metadata = base_metadata.copy()
+                metadata["chunk_index"] = chunk_index
+
+                chunks.append({
+                    "text": content,
+                    "metadata": metadata
+                })
+                chunk_index += 1
+
+            if end >= len(words):
+                break
+
+            start += step
 
     return chunks

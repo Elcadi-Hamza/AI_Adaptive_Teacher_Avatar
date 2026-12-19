@@ -320,3 +320,100 @@ RAG backend.
 **End-to-end workflow test result:**
 
 ![End-to-end LangGraph workflow tests](../docs/anass/test_workflow_end_to_end.png)
+
+
+## RAG improvement and handoff to LangGraph
+
+The RAG module has been hardened so it can be injected into the LangGraph
+workflow without changing the workflow code.
+
+### What was improved
+
+- **Configuration and paths**: project paths are resolved from
+  `generative-ai/` (`PROJECT_ROOT`), so ingestion and retrieval no longer
+  depend on the current working directory.
+- **Shared embedding model**: `get_embedding_service()` loads
+  `intfloat/multilingual-e5-small` once and shares it between `VectorStore`
+  and `KnowledgeRetriever`.
+- **PDF text normalization**: Unicode mathematical letters extracted from PDFs
+  (for example `𝑥`) are normalized with NFKC (`x`).
+- **Robust chunking**: fixed the duplicated final sliding-window chunk and
+  added a deterministic `chunk_index` metadata field to every chunk.
+- **Idempotent ingestion**: point IDs are deterministic (UUID5) and chunks are
+  replaced per source, so re-running ingestion does not create duplicates.
+  Course metadata (`title`, `concept`, `level`, `language`) comes from
+  `data/courses/metadata/sources.json`.
+- **Relevance filtering**: retrieval applies a configurable score threshold
+  (`RAG_SCORE_THRESHOLD`, default `0.81`), removes duplicate chunk texts,
+  ignores blank questions and returns clean `found=false` responses when no
+  source is relevant.
+- **Stable contract**: `KnowledgeAgent.retrieve_knowledge(question)` always
+  returns a dictionary compatible with `KnowledgeDocument`:
+
+```json
+{
+  "found": true,
+  "documents": [
+    {
+      "text": "...",
+      "source": "equations_first_degree.pdf",
+      "page": 1,
+      "score": 0.8752
+    }
+  ],
+  "message": ""
+}
+```
+
+### Commands (run from `generative-ai/`)
+
+Rebuild the local Qdrant collection from the course PDFs:
+
+```powershell
+python -m app.knowledge.ingestion --reset
+```
+
+Evaluate retrieval on the French question set:
+
+```powershell
+python -m app.knowledge.evaluation
+```
+
+Run the RAG test suite:
+
+```powershell
+python -m pytest tests/test_rag_foundation.py tests/test_rag_chunking.py tests/test_rag_ingestion.py tests/test_rag_retrieval.py tests/test_rag_evaluation.py -q
+```
+
+If the Hugging Face model is already cached and the machine is offline, set
+`HF_HUB_OFFLINE=1` before running the commands above.
+
+### Current local results
+
+- Indexed corpus: 3 PDF documents, 16 pages, 18 chunks.
+- Golden set: 11 French questions (9 answerable, 2 out-of-domain).
+- Hit rate: `1.0`, MRR: `1.0`, false positive rate: `0.0`.
+
+### Integration guide for the LangGraph workflow
+
+No change is required in `app/graph/workflow.py`. Inject the RAG agent once
+at application startup:
+
+```python
+from app.agents.knowledge_agent import KnowledgeAgent
+from app.graph.workflow import configure_knowledge_agent
+
+knowledge_agent = KnowledgeAgent()
+configure_knowledge_agent(knowledge_agent)
+```
+
+Notes:
+
+- Call `configure_knowledge_agent` once during startup, not for every request,
+  because it holds the embedding model and Qdrant local client.
+- The workflow calls `retrieve_knowledge(question)` with a single string
+  argument.
+- Errors during retrieval are raised to the workflow, which already converts
+  them into a structured `knowledge_agent_failed` error state.
+- At shutdown, close the local Qdrant client with
+  `knowledge_agent.retriever.store.close()`.
