@@ -1,0 +1,63 @@
+{
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'une équation du premier degré ?",
+      "expected_sources": ["equations_first_degree.pdf"]
+    },
+    {
+      "question": "Comment isoler l'inconnue en ajoutant un nombre aux deux membres ?",
+      "expected_sources": ["equations_first_degree.pdf"]
+    },
+    {
+      "question": "Qu'est-ce qu'une équation produit nul ?",
+      "expected_sources": [
+        "equations_first_degree.pdf",
+        "equations_examples.pdf"
+      ]
+    },
+    {
+      "question": "Quelles sont les solutions de l'équation x² = a ?",
+      "expected_sources": [
+        "equations_first_degree.pdf",
+        "equations_examples.pdf"
+      ]
+    },
+    {
+      "question": "Comment résoudre une inéquation du premier degré ?",
+      "expected_sources": ["equations_first_degree.pdf"]
+    },
+    {
+      "question": "Qu'est-ce qu'une inconnue en mathématiques ?",
+      "expected_sources": [
+        "equations_examples.pdf",
+        "equations_first_degree.pdf"
+      ]
+    },
+    {
+      "question": "Exercices de résolution d'équations du premier degré",
+      "expected_sources": ["equations_exercises.pdf"]
+    },
+    {
+      "question": "Comment résoudre un problème en le mettant en équation ?",
+      "expected_sources": [
+        "equations_exercises.pdf",
+        "equations_first_degree.pdf"
+      ]
+    },
+    {
+      "question": "Quelle est la méthode pour résoudre une équation plus complexe ?",
+      "expected_sources": [
+        "equations_first_degree.pdf",
+        "equations_examples.pdf"
+      ]
+    },
+    {
+      "question": "Quelle est la recette de cuisine au chocolat ?",
+      "expected_sources": []
+    },
+    {
+      "question": "Qui a gagné la finale de la coupe du monde de football ?",
+      "expected_sources": []
+    }
+  ]
+}
