@@ -109,3 +109,40 @@ With the API server running:
 ```powershell
 python deep-learning/tests/smoke_test.py
 ```
+
+
+## Sprint 2 — Pix2Tex Fine-tuning
+
+A synthetic dataset of 5,000 mathematical equations was
+generated and expanded to 9,000 images through training-only
+data augmentation.
+
+The Pix2Tex decoder was fine-tuned on Google Colab GPU,
+while the encoder remained frozen.
+
+### Final Test Results
+
+| Metric | Baseline | Fine-tuned |
+|---|---:|---:|
+| Exact Match | 59.60% | 67.80% |
+| CER | 156.34% | 13.92% |
+| CPU Inference | 1.602 s | 1.071 s |
+
+### OCR Model Configuration
+
+The pretrained model is used by default.
+
+To enable the fine-tuned model:
+
+```powershell
+$env:OCR_CHECKPOINT = (Resolve-Path "deep-learning/models/pix2tex/pix2tex_finetuned_best.pth").Path
+$env:OCR_MAX_TOKENS = "64"
+```
+
+Restart the P1 API after changing the configuration.
+
+### Limitations
+
+Evaluation was primarily performed on synthetic equations.
+Further testing on handwritten and photographed equations
+is required before general deployment.
