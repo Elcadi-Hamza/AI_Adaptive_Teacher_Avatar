@@ -12,6 +12,7 @@ pymupdf
 # Validation
 pydantic
 pydantic-settings
+sympy
 
 # Utilities
 python-dotenv
