@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from sentence_transformers import SentenceTransformer
 
 from app.config.settings import settings
@@ -29,3 +31,10 @@ class EmbeddingService:
             [f"query: {query}"],
             normalize_embeddings=True
         )[0]
+
+
+@lru_cache(maxsize=1)
+def get_embedding_service() -> EmbeddingService:
+    """Load the embedding model once and share it across RAG components."""
+
+    return EmbeddingService()

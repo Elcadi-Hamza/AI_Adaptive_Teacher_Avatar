@@ -1,4 +1,10 @@
+from pathlib import Path
+
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -8,8 +14,13 @@ class Settings(BaseSettings):
 
     embedding_model: str = "intfloat/multilingual-e5-small"
 
-    qdrant_path: str = "./data/processed/qdrant"
+    qdrant_path: str = str(PROJECT_ROOT / "data" / "processed" / "qdrant")
     qdrant_collection: str = "teacher_knowledge"
+
+    courses_path: str = str(PROJECT_ROOT / "data" / "courses")
+    metadata_path: str = str(
+        PROJECT_ROOT / "data" / "courses" / "metadata" / "sources.json"
+    )
 
     top_k: int = 5
 
@@ -17,9 +28,23 @@ class Settings(BaseSettings):
     chunk_overlap: int = 80
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
         extra="ignore"
     )
+
+    @field_validator(
+        "qdrant_path",
+        "courses_path",
+        "metadata_path",
+        mode="after"
+    )
+    @classmethod
+    def resolve_path(cls, value: str) -> str:
+        path = Path(value)
+        if not path.is_absolute():
+            path = PROJECT_ROOT / path
+        return str(path)
 
 
 settings = Settings()

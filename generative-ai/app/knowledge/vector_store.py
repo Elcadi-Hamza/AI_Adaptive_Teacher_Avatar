@@ -4,25 +4,33 @@ from uuid import uuid4
 from qdrant_client import QdrantClient, models
 
 from app.config.settings import settings
-from app.knowledge.embeddings import EmbeddingService
+from app.knowledge.embeddings import EmbeddingService, get_embedding_service
 
 
 class VectorStore:
 
-    def __init__(self):
+    def __init__(
+        self,
+        qdrant_path: str | Path | None = None,
+        collection: str | None = None,
+        embedding_service: EmbeddingService | None = None,
+    ):
 
-        Path(settings.qdrant_path).parent.mkdir(
+        self.path = Path(qdrant_path or settings.qdrant_path)
+        self.path.mkdir(
             parents=True,
             exist_ok=True
         )
 
         self.client = QdrantClient(
-            path=settings.qdrant_path
+            path=str(self.path)
         )
 
-        self.embedding_service = EmbeddingService()
+        self.embedding_service = (
+            embedding_service or get_embedding_service()
+        )
 
-        self.collection = settings.qdrant_collection
+        self.collection = collection or settings.qdrant_collection
 
         if not self.client.collection_exists(self.collection):
 
@@ -50,10 +58,16 @@ class VectorStore:
 
         for chunk, vector in zip(chunks, vectors):
 
+            vector_list = (
+                vector.tolist()
+                if hasattr(vector, "tolist")
+                else list(vector)
+            )
+
             points.append(
                 models.PointStruct(
                     id=str(uuid4()),
-                    vector=vector.tolist(),
+                    vector=vector_list,
                     payload={
                         "text": chunk["text"],
                         **chunk["metadata"]
