@@ -1,0 +1,41 @@
+id,category,expected,prediction,correct,edit_distance,reference_length,inference_time_s
+linear_1359,linear,2 x + 28 = 28,2x+28=28,1,0,8,0.4052
+linear_1850,linear,- 9 x - 20 = -146,-9x-20=-140,0,1,11,0.4095
+linear_1587,linear,- x - 8 = 2,-x-8=2,1,0,6,0.258
+linear_0552,linear,7 x + 5 = 110,7x+5=116,0,1,8,0.2417
+linear_0402,linear,4 x - 15 = 21,4x-15=21,1,0,8,0.241
+linear_0362,linear,11 x - 5 = -38,11x-3=-38,0,1,9,0.2649
+linear_1059,linear,10 x - 27 = -227,10x-27=-227,1,0,11,0.316
+linear_1525,linear,23 - 5 x = 38,2x-5=38,0,2,8,0.2853
+linear_0375,linear,- 10 x = -20,-10x=-20,1,0,8,0.2389
+linear_0041,linear,9 x - 1 = -100,9x-11=-100,0,1,9,0.4918
+quadratic_1374,quadratic,3 x^{2} - 63 x + 270 = 0,3x^{2}-63x+270=0,1,0,14,0.4993
+quadratic_0220,quadratic,- 3 x^{2} + 24 x = 0,-3x^{2}+24x=0,1,0,11,0.3839
+quadratic_0756,quadratic,4 x^{2} + 12 x - 112 = 0,4x^{2}+12x-112=0,1,0,14,0.4454
+quadratic_1128,quadratic,- 2 x^{2} + 2 x + 420 = 0,-2x^{2}+2x+420=0,1,0,14,0.4291
+quadratic_0173,quadratic,- 3 x^{2} + 21 x = 0,-3x^{2}+21x=0,1,0,11,0.3708
+quadratic_0945,quadratic,- 3 x^{2} - 51 x - 156 = 0,-3x^{2}-51x-156=0,1,0,15,0.5119
+quadratic_0789,quadratic,- 2 x^{2} - 10 x + 208 = 0,-2x^{2}-10x+208=0,1,0,15,0.4903
+quadratic_0436,quadratic,2 x^{2} - 12 x - 110 = 0,2x^{2}-12x-110=0,1,0,14,0.4256
+quadratic_0806,quadratic,2 x^{2} + 38 x + 156 = 0,2x^{2}+38x+156=0,1,0,14,0.4372
+quadratic_0726,quadratic,- 4 x^{2} - 28 x - 40 = 0,-4x^{2}-28x-40=0,1,0,14,0.4923
+fraction_0502,fraction,\frac{10 x - 140}{5} = -6,\frac{10x-140}{5}=-6,1,0,20,0.4454
+fraction_0967,fraction,\frac{8 x - 23}{3} = -5,\frac{8x-23}{3}=-5,1,0,18,0.4281
+fraction_0524,fraction,\frac{2 x + 76}{9} = 8,\frac{2x+76}{9}=8,1,0,17,0.4324
+fraction_0574,fraction,\frac{5 x - 125}{5} = -10,\frac{5x-125}{5}=-10,1,0,20,0.4588
+fraction_0396,fraction,\frac{5 x + 39}{2} = -8,\frac{5x+39}{2}=-8,1,0,18,0.3599
+fraction_0546,fraction,\frac{6 x + 45}{3} = 3,\frac{6x+45}{3}=3,1,0,17,0.3382
+fraction_0975,fraction,\frac{x + 71}{8} = 10,\frac{x+71}{8}=10,1,0,17,0.3611
+fraction_0195,fraction,\frac{8 x - 56}{8} = 4,\frac{8x-56}{8}=4,1,0,17,0.3497
+fraction_0234,fraction,\frac{11 x + 4}{9} = -2,\frac{11x+4}{9}=-2,1,0,18,0.3635
+fraction_0481,fraction,\frac{10 x - 22}{8} = -4,\frac{10x-22}{8}=-4,1,0,19,0.4168
+radical_0402,radical,\sqrt{3 x + 118} = 10,\sqrt{3x+118}=10,1,0,16,0.3759
+radical_0307,radical,\sqrt{4 x + 145} = 11,\sqrt{4x+145}=11,1,0,16,0.3631
+radical_0409,radical,\sqrt{4 x + 133} = 9,\sqrt{4x+133}=9,1,0,15,0.3332
+radical_0038,radical,\sqrt{5 x + 109} = 8,\sqrt{5x+109}=8,1,0,15,0.3828
+radical_0274,radical,\sqrt{3 x - 17} = 1,\sqrt{3x-17}=1,1,0,14,0.3357
+radical_0320,radical,\sqrt{5 x + 4} = 3,\sqrt{5x+4}=3,1,0,13,0.3023
+radical_0136,radical,\sqrt{3 x + 139} = 11,\sqrt{3x+139}=11,1,0,16,0.5019
+radical_0018,radical,\sqrt{4 x + 89} = 7,\sqrt{4x+89}=7,1,0,14,0.3421
+radical_0065,radical,\sqrt{x + 35} = 6,\sqrt{x+35}=6,1,0,13,0.3519
+radical_0077,radical,\sqrt{2 x + 53} = 5,\sqrt{2x+53}=5,1,0,14,0.3534

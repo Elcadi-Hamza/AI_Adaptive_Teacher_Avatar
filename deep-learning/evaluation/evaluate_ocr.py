@@ -225,7 +225,13 @@ def predict_training_preprocessing(model, image):
         pix2tex_cli.token2str(tokens, model.tokenizer)[0]
     )
 
-def evaluate(samples, checkpoint=None, max_tokens=None, preprocess="standard"):
+def evaluate(
+    samples,
+    checkpoint=None,
+    max_tokens=None,
+    preprocess="standard",
+    temperature=None
+):
 
     torch.manual_seed(SEED)
 
@@ -238,6 +244,16 @@ def evaluate(samples, checkpoint=None, max_tokens=None, preprocess="standard"):
     start = perf_counter()
 
     model = pix2tex_cli.LatexOCR()
+
+    if temperature is not None:
+        if temperature <= 0:
+            raise ValueError("Temperature must be positive")
+        model.args.temperature = temperature
+
+    print(
+        "Generation temperature:",
+        model.args.get("temperature", 0.25)
+    )
 
     # Optional fine-tuned checkpoint
     if checkpoint:
@@ -416,6 +432,13 @@ if __name__ == "__main__":
         choices=["standard", "training"],
         default="standard"
     )
+
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None
+    )
+
     args = parser.parse_args()
 
     samples = load_dataset(
@@ -434,7 +457,8 @@ if __name__ == "__main__":
         samples,
         args.checkpoint,
         args.max_tokens,
-        args.preprocess
+        args.preprocess,
+        args.temperature
     )
 
     print("\n========== EVALUATION SUMMARY ==========")
@@ -457,6 +481,10 @@ if __name__ == "__main__":
     )
     if args.preprocess == "training":
         suffix += "_trainprep"
+
+    if args.temperature is not None:
+        temp = str(args.temperature).replace(".", "p")
+        suffix += f"_temp{temp}"
 
     output = RESULTS_DIR / (
         f"{model_name}_{args.split}_{len(results)}{suffix}.csv"
