@@ -10,6 +10,10 @@ import torch
 
 from pathlib import Path
 
+from p1_api.services.ocr_preprocessing import (
+    predict_training_preprocessing
+)
+
 
 class InvalidImageError(ValueError):
     pass
@@ -22,6 +26,7 @@ class OCRService:
     def __init__(self):
         self.model = None
         self.lock = Lock()
+        self.preprocess = "standard"
 
     def recognize(self, image_bytes: bytes) -> dict:
 
@@ -46,7 +51,17 @@ class OCRService:
 
             start = perf_counter()
 
-            latex = self.model(image)
+            with torch.inference_mode():
+
+                if self.preprocess == "training":
+
+                    latex = predict_training_preprocessing(
+                        self.model, image
+                    )
+
+                else:
+
+                    latex = self.model(image)
 
             inference_time = perf_counter() - start
 
@@ -60,6 +75,17 @@ class OCRService:
         checkpoint = os.getenv("OCR_CHECKPOINT")
 
         try:
+            preprocess = os.getenv(
+                "OCR_PREPROCESS", "standard"
+            ).strip().lower()
+
+            if preprocess not in {"standard", "training"}:
+                raise ValueError("Invalid OCR preprocessing mode")
+
+            if preprocess == "training" and not checkpoint:
+                raise ValueError(
+                    "Training-aligned preprocessing requires a checkpoint"
+                )
 
             model = LatexOCR()
 
@@ -98,6 +124,9 @@ class OCRService:
                 raise ValueError("Invalid OCR token limit")
 
             model.model.args.max_seq_len = max_tokens
+            self.preprocess = preprocess
+
+            print(f"OCR preprocessing: {self.preprocess}")
 
             return model
 
