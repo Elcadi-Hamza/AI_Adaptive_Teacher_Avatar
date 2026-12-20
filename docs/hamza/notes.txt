@@ -1,0 +1,7 @@
+to run the backend
+afer running the env 
+.\venv\Scripts\Activate.ps1
+then
+uvicorn app.main:app --reload
+then go to
+http://127.0.0.1:8000/docs
