@@ -182,3 +182,72 @@ git lfs pull
 ```
 
 The pretrained Pix2Tex model remains the default OCR model. The fine-tuned checkpoint can be enabled through the `OCR_CHECKPOINT` environment variable.
+
+
+
+## Sprint 3 — Performance Optimization & Multimodal Validation
+
+### OCR Error Analysis
+
+An evaluation of 500 validation images identified 146 incorrect predictions with the fine-tuned model using standard preprocessing.
+
+The main error patterns were digit substitutions, missing equality signs, unexpected LaTeX commands and incomplete equations.
+
+### OCR Preprocessing Optimization
+
+The inference preprocessing was aligned with the image preparation used during training.
+
+| Metric | Baseline | Fine-tuned | Optimized |
+|---|---:|---:|---:|
+| Exact Match | 62.40% | 70.80% | 84.60% |
+| CER | 147.87% | 15.61% | 1.88% |
+| CPU Inference | 1.735 s | 1.333 s | 0.497 s |
+
+Results obtained on 500 synthetic validation images.
+
+The pretrained OCR model remains the default because the optimized configuration still shows limitations on the independent POC images.
+
+### Experimental OCR Configuration
+
+```powershell
+$env:OCR_CHECKPOINT = (Resolve-Path "deep-learning/models/pix2tex/pix2tex_finetuned_best.pth").Path
+$env:OCR_PREPROCESS = "training"
+$env:OCR_MAX_TOKENS = "64"
+```
+
+### Speech Performance
+
+Faster-Whisper was evaluated with different beam sizes using repeated benchmarks.
+
+| Configuration | Warm STT Latency |
+|---|---:|
+| Beam size 5 — Initial | 3.485 s |
+| Beam size 1 | 2.663 s |
+| Beam size 5 — Repeated | 2.703 s |
+
+Beam size 5 remains the default because the measured advantage of beam size 1 was not conclusively established.
+
+The beam size can be configured through `STT_BEAM_SIZE`.
+
+Piper achieved a mean warm latency of 0.677 s in the final benchmark.
+
+### Multimodal Validation
+
+The complete P1 perception and speech pipeline was successfully tested using an equation image, a spoken student question and a simulated teacher response.
+
+| Metric | First Run | Warm Run |
+|---|---:|---:|
+| OCR | 5.947 s | 3.322 s |
+| STT | 10.662 s | 10.349 s |
+| TTS | 3.720 s | 3.478 s |
+| Total latency | 30.190 s | 17.615 s |
+
+All functional checks passed. The teacher response was predefined, and real agentic integration remains to be validated. Further investigation of multimodal latency and generalization to real-world images is required.
+
+### Reproduce the Tests
+
+```powershell
+python deep-learning/tests/smoke_test.py
+python deep-learning/tests/test_multimodal.py
+python deep-learning/evaluation/benchmark_speech.py --runs 5 --label baseline
+```
