@@ -12,6 +12,11 @@ import pix2tex.cli as pix2tex_cli
 from PIL import Image
 from tqdm import tqdm
 
+import math
+import numpy as np
+
+from pix2tex.dataset.transforms import test_transform
+
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
@@ -170,11 +175,57 @@ def load_dataset(split, per_category):
     return samples
 
 
+
 # =========================
 # Evaluation
 # =========================
 
-def evaluate(samples, checkpoint=None, max_tokens=None):
+def predict_training_preprocessing(model, image):
+
+    image = image.convert("RGB").copy()
+
+    # Same dimensions as prepare_pix2tex.py
+    image.thumbnail(
+        (672, 192),
+        Image.Resampling.LANCZOS
+    )
+
+    width, height = image.size
+
+    padded_width = math.ceil(width / 32) * 32
+    padded_height = math.ceil(height / 32) * 32
+
+    canvas = Image.new(
+        "RGB",
+        (padded_width, padded_height),
+        "white"
+    )
+
+    canvas.paste(
+        image,
+        (
+            (padded_width - width) // 2,
+            (padded_height - height) // 2
+        )
+    )
+
+    # Same normalization as the training notebook
+    tensor = test_transform(
+        image=np.array(canvas)
+    )["image"][:1].float().unsqueeze(0)
+
+    tensor = tensor.to(model.args.device)
+
+    tokens = model.model.generate(
+        tensor,
+        temperature=model.args.get("temperature", 0.25)
+    )
+
+    return pix2tex_cli.post_process(
+        pix2tex_cli.token2str(tokens, model.tokenizer)[0]
+    )
+
+def evaluate(samples, checkpoint=None, max_tokens=None, preprocess="standard"):
 
     torch.manual_seed(SEED)
 
@@ -247,7 +298,12 @@ def evaluate(samples, checkpoint=None, max_tokens=None):
 
             with torch.inference_mode():
 
-                prediction = model(image)
+                if preprocess == "training":
+                    prediction = predict_training_preprocessing(
+                        model, image
+                    )
+                else:
+                    prediction = model(image)
 
             elapsed = perf_counter() - start
 
@@ -355,6 +411,11 @@ if __name__ == "__main__":
         default=None
     )
 
+    parser.add_argument(
+        "--preprocess",
+        choices=["standard", "training"],
+        default="standard"
+    )
     args = parser.parse_args()
 
     samples = load_dataset(
@@ -372,7 +433,8 @@ if __name__ == "__main__":
     results = evaluate(
         samples,
         args.checkpoint,
-        args.max_tokens
+        args.max_tokens,
+        args.preprocess
     )
 
     print("\n========== EVALUATION SUMMARY ==========")
@@ -393,6 +455,8 @@ if __name__ == "__main__":
         f"_max{args.max_tokens}"
         if args.max_tokens else ""
     )
+    if args.preprocess == "training":
+        suffix += "_trainprep"
 
     output = RESULTS_DIR / (
         f"{model_name}_{args.split}_{len(results)}{suffix}.csv"
