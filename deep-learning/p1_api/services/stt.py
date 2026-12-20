@@ -6,6 +6,8 @@ from faster_whisper import WhisperModel
 from faster_whisper.audio import decode_audio
 from av.error import FFmpegError
 
+import os
+
 
 class InvalidAudioError(ValueError):
     pass
@@ -16,6 +18,11 @@ class STTService:
     def __init__(self):
         self.model = None
         self.lock = Lock()
+        self.beam_size = int(
+            os.getenv("STT_BEAM_SIZE", "5")
+        )
+        if not 1 <= self.beam_size <= 10:
+            raise ValueError("Invalid STT beam size")
 
     def transcribe(self, audio_bytes: bytes) -> dict:
 
@@ -51,7 +58,7 @@ class STTService:
             segments, info = self.model.transcribe(
                 audio,
                 language="fr",
-                beam_size=5,
+                beam_size=self.beam_size,
                 vad_filter=True
             )
 
