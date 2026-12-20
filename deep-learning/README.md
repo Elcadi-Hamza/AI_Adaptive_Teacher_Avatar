@@ -146,3 +146,39 @@ Restart the P1 API after changing the configuration.
 Evaluation was primarily performed on synthetic equations.
 Further testing on handwritten and photographed equations
 is required before general deployment.
+
+
+
+## Sprint 3 — Model Publication & Reproducibility
+
+The fine-tuned Pix2Tex checkpoint is versioned using Git LFS.
+
+### Training Reproduction
+
+- Notebook: [P1_Pix2Tex_Fine_Tuning.ipynb](training/P1_Pix2Tex_Fine_Tuning.ipynb)
+- Environment: Google Colab with NVIDIA Tesla T4
+- Dataset: 8,000 training, 500 validation and 500 test images
+- Training: decoder fine-tuning with frozen encoder
+- Epochs: 2
+- Batch size: 8
+- Learning rate: 5e-5
+- Best validation loss: 0.0569
+
+To reproduce the training:
+
+1. Generate, render, augment and prepare the dataset using the scripts in `dataset/`.
+2. Compress the `dataset/pix2tex_ready` directory into `pix2tex_ready.zip`, preserving the root directory.
+3. Upload the archive to `MyDrive/AI_Adaptive_Teacher_Avatar/`.
+4. Open the training notebook in Google Colab.
+5. Enable a GPU runtime and execute all cells in order.
+
+The notebook saves the trained checkpoints, training history and learning curves to Google Drive.
+
+To retrieve the published model:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+The pretrained Pix2Tex model remains the default OCR model. The fine-tuned checkpoint can be enabled through the `OCR_CHECKPOINT` environment variable.
