@@ -140,6 +140,40 @@ adaptive decision, progress record and Teacher explanation.
 
 ![Complete agentic evaluation workflow](../docs/anass/test_evaluation_workflow_runs_all_agentic_nodes.png)
 
+### RAG and P2/P3 integration validation
+
+These captures show the RAG chunking test run and the manual progression from
+the P2 workflow API to the P3-integrated API and frontend. The API captures are
+manual integration evidence; they are distinct from the automated test results.
+
+#### Targeted workflow and RAG tests
+
+The captured run reports 30 passing tests across the workflow API, routing,
+end-to-end workflow and RAG chunking suites.
+
+![Targeted workflow and RAG tests](../docs/anass/test_rag_chunking.png)
+
+#### P2 workflow API with RAG
+
+The direct `POST /workflow/run` call returns the workflow state, including
+retrieved course documents and the Teacher response.
+
+![P2 workflow API with RAG](../docs/anass/test_integration_end-to-end_P2.png)
+
+#### P3 API integrated with P2 and RAG
+
+The `POST /api/chat` response demonstrates the P3-to-P2 integration and
+includes the answer steps and RAG source.
+
+![P3 API integrated with P2 and RAG](../docs/anass/test_integration_end-to-end_P2_P3_RAG_API.png)
+
+#### Frontend chat response
+
+The Angular capture shows the integrated chat displaying the P2-backed answer
+steps.
+
+![Frontend chat with P2 response](../docs/anass/test_integration_end-to-end_P2_P3.png)
+
 
 ## Agentic AI - Assessment increment
 
