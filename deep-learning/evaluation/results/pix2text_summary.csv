@@ -1,0 +1,17 @@
+configuration,group_type,group,samples,correct,exact_match_pct,cer_pct,mean_inference_s
+pix2text_original,global,all,24,19,79.1667,6.0317,1.449932
+pix2text_original,modality,digital,8,8,100.0,0.0,1.610233
+pix2text_original,modality,photographed,8,8,100.0,0.0,1.527273
+pix2text_original,modality,handwritten,8,3,37.5,18.0952,1.21229
+pix2text_original,category,linear,6,5,83.3333,1.7544,1.292882
+pix2text_original,category,quadratic,6,4,66.6667,13.0435,1.514692
+pix2text_original,category,fraction,6,6,100.0,0.0,1.667804
+pix2text_original,category,radical,6,4,66.6667,10.3448,1.324349
+pix2text_cleaned_v2,global,all,24,17,70.8333,10.1587,1.176667
+pix2text_cleaned_v2,modality,digital,8,7,87.5,8.5714,1.529792
+pix2text_cleaned_v2,modality,photographed,8,7,87.5,4.7619,1.070166
+pix2text_cleaned_v2,modality,handwritten,8,3,37.5,17.1429,0.930042
+pix2text_cleaned_v2,category,linear,6,5,83.3333,1.7544,0.811771
+pix2text_cleaned_v2,category,quadratic,6,4,66.6667,10.1449,1.36613
+pix2text_cleaned_v2,category,fraction,6,6,100.0,0.0,1.425368
+pix2text_cleaned_v2,category,radical,6,2,33.3333,27.5862,1.103398

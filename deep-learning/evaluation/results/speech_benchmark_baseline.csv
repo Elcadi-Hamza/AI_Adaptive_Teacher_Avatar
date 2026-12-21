@@ -1,0 +1,13 @@
+service,latency_s,inference_s,audio_duration_s,rtf,text,phase,run
+STT,6.572,3.421,6.848,0.5,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",cold,0
+STT,3.011,3.002,6.848,0.438,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",warm,1
+STT,3.622,3.613,6.848,0.528,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",warm,2
+STT,3.482,3.474,6.848,0.507,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",warm,3
+STT,3.517,3.51,6.848,0.513,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",warm,4
+STT,3.793,3.785,6.848,0.553,"Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",warm,5
+TTS,6.699,3.363,6.676,0.504,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",cold,0
+TTS,1.64,1.633,6.85,0.238,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",warm,1
+TTS,1.779,1.768,6.943,0.255,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",warm,2
+TTS,1.801,1.794,6.838,0.262,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",warm,3
+TTS,1.58,1.572,6.769,0.232,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",warm,4
+TTS,1.13,1.122,6.78,0.165,"Bonjour ! Pour résoudre cette équation, commençons par isoler l'inconnue. Ensuite, nous allons vérifier la solution.",warm,5

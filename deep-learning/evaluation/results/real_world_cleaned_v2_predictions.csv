@@ -1,0 +1,73 @@
+configuration,id,category,modality,image,expected,prediction,correct,edit_distance,reference_length,inference_time_s,temperature,max_tokens,image_variant
+baseline_standard,linear_01,linear,digital,linear_01.png,17x-23=79,\ _{1}7X_{1}-\left(23\right)=79\qquad\qquad\qquad,0,10,9,1.355645,0.25,64,cleaned_v2
+baseline_standard,linear_02,linear,digital,linear_02.png,-7x+34=-15,-7x+34=-15,1,0,10,0.764587,0.25,64,cleaned_v2
+baseline_standard,quadratic_01,quadratic,digital,quadratic_01.png,2x^{2}+x-15=0,2X^{2}+X-15=0,0,2,11,0.844019,0.25,64,cleaned_v2
+baseline_standard,quadratic_02,quadratic,digital,quadratic_02.png,3x^{2}-14x+8=0,\exists X^{2}-\lfloor4X+8=0,0,15,12,0.982342,0.25,64,cleaned_v2
+baseline_standard,fraction_01,fraction,digital,fraction_01.png,\frac{7x-4}{5}=3,\frac{7X-4}{\mathrm{E}}\ \longrightarrow\ \ \/,0,28,16,0.981212,0.25,64,cleaned_v2
+baseline_standard,fraction_02,fraction,digital,fraction_02.png,\frac{3x+2}{4}-1=5,{\frac{3x+2}{4}}-1=5,1,0,18,1.31527,0.25,64,cleaned_v2
+baseline_standard,radical_01,radical,digital,radical_01.png,\sqrt{5x+11}=6,\downarrow\sqrt{\mathrm{~\stackrel{[\infty]}{~}\times\sqrt{\langle\pm\langle\frac{~\pi}{\theta\prod}\overset{~\pi}{\theta\to\overset{~\pi}{,0,132,14,4.277817,0.25,64,cleaned_v2
+baseline_standard,radical_02,radical,digital,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{\mathcal{D}\chi-1}\underline{{{1}}},0,32,15,1.608051,0.25,64,cleaned_v2
+baseline_standard,linear_01,linear,photographed,linear_01.png,17x-23=79,\ _{1}7X-23=79,0,4,9,1.168629,0.25,64,cleaned_v2
+baseline_standard,linear_02,linear,photographed,linear_02.png,-7x+34=-15,-7x+34=-15,1,0,10,1.081503,0.25,64,cleaned_v2
+baseline_standard,quadratic_01,quadratic,photographed,quadratic_01.png,2x^{2}+x-15=0,2X^{2}+X-15=0,0,2,11,1.053768,0.25,64,cleaned_v2
+baseline_standard,quadratic_02,quadratic,photographed,quadratic_02.png,3x^{2}-14x+8=0,\exists{\chi^{2}}-\lfloor4{\chi}{\chi}+8=0,0,31,12,1.446128,0.25,64,cleaned_v2
+baseline_standard,fraction_01,fraction,photographed,fraction_01.png,\frac{7x-4}{5}=3,\frac{7X-4}{5}\implies\n,0,11,16,1.673431,0.25,64,cleaned_v2
+baseline_standard,fraction_02,fraction,photographed,fraction_02.png,\frac{3x+2}{4}-1=5,{\frac{3x+2}{4}}-1=5,1,0,18,1.693993,0.25,64,cleaned_v2
+baseline_standard,radical_01,radical,photographed,radical_01.png,\sqrt{5x+11}=6,\sqrt{\stackrel{\Gamma}{\to}\!\mathcal{X}\stackrel{\leftarrow}{\to}\!\begin{array}{\stackrel{\leftarrow}{\to}\!\underline{{{\Sigma}}}}\longrightarrow\;\stackrel{,0,146,14,3.54643,0.25,64,cleaned_v2
+baseline_standard,radical_02,radical,photographed,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{\stackrel{\rightharpoonup}{\doublebarwedge}\!\mathcal{W}\!\begin{array}{l}{\downarrow}\\ {\downarrow}\end{array}}\stackrel{\rightharpoonup}{\longrightarrow}\stackrel{\rightharpoonup}{\Rightarrow}\,0,189,15,2.917807,0.25,64,cleaned_v2
+baseline_standard,linear_01,linear,handwritten,linear_01.png,17x-23=79,\Lambda_{>}^{\sim}\chi\times\:-\:\chi\partial_{_5}\ \Xi^{\bf\sim}\L^{\infty}),0,70,9,1.94718,0.25,64,cleaned_v2
+baseline_standard,linear_02,linear,handwritten,linear_02.png,-7x+34=-15,"<~^{<}\setminus~\star~^{'}>\bigcup~-~{\cal~}\Lambda\subseteq~~~,~~\Lambda\subseteq",0,81,10,1.790716,0.25,64,cleaned_v2
+baseline_standard,quadratic_01,quadratic,handwritten,quadratic_01.png,2x^{2}+x-15=0,\mathcal{L}\S\Lambda^{\dot{2}}\downarrow\times\n\cap\mathsf{J}\subsetneq\mathsf{C D},0,81,11,1.721083,0.25,64,cleaned_v2
+baseline_standard,quadratic_02,quadratic,handwritten,quadratic_02.png,3x^{2}-14x+8=0,\zeta_{>}\sqrt{\d z^{2}}d\S_{+}\sqrt{\lbrace{\bf z}\rbrace}\stackrel{\_}{\sim}\bigoplus_{i},0,84,12,2.127959,0.25,64,cleaned_v2
+baseline_standard,fraction_01,fraction,handwritten,fraction_01.png,\frac{7x-4}{5}=3,\begin{array}{c c}{{\mp\times-\downarrow_{\ \/}}}&{{\downarrow}}\\ {{\mp\m}}&{{\mp\uparrow}}&{{\downarrow}}\end{array},0,104,16,2.505852,0.25,64,cleaned_v2
+baseline_standard,fraction_02,fraction,handwritten,fraction_02.png,\frac{3x+2}{4}-1=5,\frac{\sum\mathrm{~}\forall\mathrm{~}\forall\mathrm{~}+\mathcal{N}}{\binom{\mathrm{~}}{\downarrow}}\mathrm{~}\mathrm{~}\nabla\mathrm{~}\,0,126,18,2.974963,0.25,64,cleaned_v2
+baseline_standard,radical_01,radical,handwritten,radical_01.png,\sqrt{5x+11}=6,\begin{array}{r l}{\nabla\ {\underline{{\gamma}}}\sum\sum}&{{}z^{*}}&{{}\k}\end{array},0,79,14,2.105998,0.25,64,cleaned_v2
+baseline_standard,radical_02,radical,handwritten,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{\mathcal{E}\left.\times\right.\left.-\phantom{\mathcal{D}}_{-}\right.}\star\stackrel{\mathcal{D}}{\sim},0,79,15,2.467791,0.25,64,cleaned_v2
+finetuned_standard,linear_01,linear,digital,linear_01.png,17x-23=79,17x-23=79,1,0,9,0.741145,0.25,64,cleaned_v2
+finetuned_standard,linear_02,linear,digital,linear_02.png,-7x+34=-15,-7{x+34=-15,0,1,10,0.803885,0.25,64,cleaned_v2
+finetuned_standard,quadratic_01,quadratic,digital,quadratic_01.png,2x^{2}+x-15=0,2x^{2}+x-15=0,1,0,11,0.827141,0.25,64,cleaned_v2
+finetuned_standard,quadratic_02,quadratic,digital,quadratic_02.png,3x^{2}-14x+8=0,3x^{2}-14x+8=0,1,0,12,0.918722,0.25,64,cleaned_v2
+finetuned_standard,fraction_01,fraction,digital,fraction_01.png,\frac{7x-4}{5}=3,\frac{7x-4}{5}{5}=\;\;\lnot,0,8,16,0.879673,0.25,64,cleaned_v2
+finetuned_standard,fraction_02,fraction,digital,fraction_02.png,\frac{3x+2}{4}-1=5,{\frac{3x+2}{4}}-1=5,1,0,18,1.198793,0.25,64,cleaned_v2
+finetuned_standard,radical_01,radical,digital,radical_01.png,\sqrt{5x+11}=6,\sqrt{5x-12}=6,0,2,14,0.666139,0.25,64,cleaned_v2
+finetuned_standard,radical_02,radical,digital,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{2x-1},0,4,15,0.980437,0.25,64,cleaned_v2
+finetuned_standard,linear_01,linear,photographed,linear_01.png,17x-23=79,17x-23=79,1,0,9,1.003298,0.25,64,cleaned_v2
+finetuned_standard,linear_02,linear,photographed,linear_02.png,-7x+34=-15,-7{x+34=-15,0,1,10,0.950159,0.25,64,cleaned_v2
+finetuned_standard,quadratic_01,quadratic,photographed,quadratic_01.png,2x^{2}+x-15=0,2x^{2}+x-15=0,1,0,11,0.764961,0.25,64,cleaned_v2
+finetuned_standard,quadratic_02,quadratic,photographed,quadratic_02.png,3x^{2}-14x+8=0,3_{X}=1467X+8=0,0,8,12,0.909371,0.25,64,cleaned_v2
+finetuned_standard,fraction_01,fraction,photographed,fraction_01.png,\frac{7x-4}{5}=3,\frac{7x-4}{5}{5}=3,0,3,16,1.344514,0.25,64,cleaned_v2
+finetuned_standard,fraction_02,fraction,photographed,fraction_02.png,\frac{3x+2}{4}-1=5,{\frac{3x+2}{4}}-1=5,1,0,18,1.416089,0.25,64,cleaned_v2
+finetuned_standard,radical_01,radical,photographed,radical_01.png,\sqrt{5x+11}=6,\sqrt{5x+11}=6,1,0,14,1.00599,0.25,64,cleaned_v2
+finetuned_standard,radical_02,radical,photographed,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{2x-1{2}=4,0,4,15,0.890301,0.25,64,cleaned_v2
+finetuned_standard,linear_01,linear,handwritten,linear_01.png,17x-23=79,3x+x9,0,7,9,0.755456,0.25,64,cleaned_v2
+finetuned_standard,linear_02,linear,handwritten,linear_02.png,-7x+34=-15,-12x-31{array}{27=div9,0,18,10,1.113629,0.25,64,cleaned_v2
+finetuned_standard,quadratic_01,quadratic,handwritten,quadratic_01.png,2x^{2}+x-15=0,cx^{2}x+15=9,0,4,11,1.344398,0.25,64,cleaned_v2
+finetuned_standard,quadratic_02,quadratic,handwritten,quadratic_02.png,3x^{2}-14x+8=0,9{2x^{2}x481}=9,0,9,12,1.203518,0.25,64,cleaned_v2
+finetuned_standard,fraction_01,fraction,handwritten,fraction_01.png,\frac{7x-4}{5}=3,\frac{2x-1{}{5}=0,0,4,16,1.051776,0.25,64,cleaned_v2
+finetuned_standard,fraction_02,fraction,handwritten,fraction_02.png,\frac{3x+2}{4}-1=5,\frac{2x+3}{\}=9,0,6,18,1.262355,0.25,64,cleaned_v2
+finetuned_standard,radical_01,radical,handwritten,radical_01.png,\sqrt{5x+11}=6,\sqrt{x+^{array}{2}=6,0,11,14,1.030497,0.25,64,cleaned_v2
+finetuned_standard,radical_02,radical,handwritten,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{x}=5,0,6,15,1.006913,0.25,64,cleaned_v2
+finetuned_trainprep,linear_01,linear,digital,linear_01.png,17x-23=79,-11x-7=-7,0,6,9,0.407852,0.25,64,cleaned_v2
+finetuned_trainprep,linear_02,linear,digital,linear_02.png,-7x+34=-15,-7x=-7,0,5,10,0.342004,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_01,quadratic,digital,quadratic_01.png,2x^{2}+x-15=0,4x^{2}+11x-30=0,0,5,11,0.669279,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_02,quadratic,digital,quadratic_02.png,3x^{2}-14x+8=0,-7x^{2}=0,0,8,12,0.532821,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_01,fraction,digital,fraction_01.png,\frac{7x-4}{5}=3,\frac{7x-4}{5}=-,0,1,16,0.483672,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_02,fraction,digital,fraction_02.png,\frac{3x+2}{4}-1=5,\frac{3x+3}{4}=-1,0,4,18,0.617107,0.25,64,cleaned_v2
+finetuned_trainprep,radical_01,radical,digital,radical_01.png,\sqrt{5x+11}=6,\sqrt{5x-13}=7,0,3,14,0.496224,0.25,64,cleaned_v2
+finetuned_trainprep,radical_02,radical,digital,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{xx-5}=4,0,5,15,0.567133,0.25,64,cleaned_v2
+finetuned_trainprep,linear_01,linear,photographed,linear_01.png,17x-23=79,\frac{4x-67}{{}-4}=67,0,18,9,1.032449,0.25,64,cleaned_v2
+finetuned_trainprep,linear_02,linear,photographed,linear_02.png,-7x+34=-15,\frac{5x-6}{6}=6,0,15,10,0.758302,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_01,quadratic,photographed,quadratic_01.png,2x^{2}+x-15=0,\frac{x-x}{6}=8,0,12,11,0.692831,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_02,quadratic,photographed,quadratic_02.png,3x^{2}-14x+8=0,-6x-8=67,0,9,12,0.602313,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_01,fraction,photographed,fraction_01.png,\frac{7x-4}{5}=3,\frac{4x-6}{6}=4,0,4,16,0.899524,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_02,fraction,photographed,fraction_02.png,\frac{3x+2}{4}-1=5,\frac{6x-6}{6}=-7,0,8,18,1.098203,0.25,64,cleaned_v2
+finetuned_trainprep,radical_01,radical,photographed,radical_01.png,\sqrt{5x+11}=6,\frac{4-10-676}{6}=-1,0,17,14,1.19513,0.25,64,cleaned_v2
+finetuned_trainprep,radical_02,radical,photographed,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{6x-67}=4,0,6,15,0.877481,0.25,64,cleaned_v2
+finetuned_trainprep,linear_01,linear,handwritten,linear_01.png,17x-23=79,6--x^{2}=3,0,7,9,0.586948,0.25,64,cleaned_v2
+finetuned_trainprep,linear_02,linear,handwritten,linear_02.png,-7x+34=-15,-x^{2}-11x+11=-11,0,9,10,1.891786,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_01,quadratic,handwritten,quadratic_01.png,2x^{2}+x-15=0,7x+11=175,0,9,11,0.770101,0.25,64,cleaned_v2
+finetuned_trainprep,quadratic_02,quadratic,handwritten,quadratic_02.png,3x^{2}-14x+8=0,\sqrt{5x+x}=1,0,10,12,0.744755,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_01,fraction,handwritten,fraction_01.png,\frac{7x-4}{5}=3,-1x^{2}-11x-11=7,0,14,16,1.088955,0.25,64,cleaned_v2
+finetuned_trainprep,fraction_02,fraction,handwritten,fraction_02.png,\frac{3x+2}{4}-1=5,\frac{x}{1}=1,0,7,18,0.965576,0.25,64,cleaned_v2
+finetuned_trainprep,radical_01,radical,handwritten,radical_01.png,\sqrt{5x+11}=6,10-7x=71,0,12,14,0.880403,0.25,64,cleaned_v2
+finetuned_trainprep,radical_02,radical,handwritten,radical_02.png,\sqrt{2x-1}+2=9,\sqrt{x}=18,0,7,15,0.980611,0.25,64,cleaned_v2
