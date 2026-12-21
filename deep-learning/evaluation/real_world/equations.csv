@@ -1,0 +1,9 @@
+id,category,latex
+linear_01,linear,17x-23=79
+linear_02,linear,-7x+34=-15
+quadratic_01,quadratic,2x^{2}+x-15=0
+quadratic_02,quadratic,3x^{2}-14x+8=0
+fraction_01,fraction,\frac{7x-4}{5}=3
+fraction_02,fraction,\frac{3x+2}{4}-1=5
+radical_01,radical,\sqrt{5x+11}=6
+radical_02,radical,\sqrt{2x-1}+2=9
