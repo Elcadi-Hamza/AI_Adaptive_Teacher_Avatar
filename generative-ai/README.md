@@ -396,24 +396,39 @@ If the Hugging Face model is already cached and the machine is offline, set
 
 ### Integration guide for the LangGraph workflow
 
-No change is required in `app/graph/workflow.py`. Inject the RAG agent once
-at application startup:
+The workflow API configures the RAG agent once during application startup;
+the LangGraph definition does not instantiate Qdrant or the embedding model.
+Run the API from `generative-ai/`:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+```
+
+The `POST /workflow/run` endpoint accepts the LangGraph state as JSON and
+returns the final state. This matches the P3 HTTP client defaults
+(`P2_BASE_URL=http://127.0.0.1:8002`,
+`P2_WORKFLOW_PATH=/workflow/run`). Index the course PDFs first with
+`python -m app.knowledge.ingestion` when the local Qdrant collection is empty.
+
+The lifecycle closes the local Qdrant client when the API shuts down. The
+embedding model is loaded once and shared by the retriever and vector store.
+
+The RAG agent still uses the `configure_knowledge_agent(agent)` boundary, which
+keeps retrieval independent from the graph:
 
 ```python
 from app.agents.knowledge_agent import KnowledgeAgent
 from app.graph.workflow import configure_knowledge_agent
 
-knowledge_agent = KnowledgeAgent()
-configure_knowledge_agent(knowledge_agent)
+configure_knowledge_agent(KnowledgeAgent())
 ```
 
 Notes:
 
-- Call `configure_knowledge_agent` once during startup, not for every request,
-  because it holds the embedding model and Qdrant local client.
+- Configure the agent once during startup, not for every request, because it
+  holds the embedding model and Qdrant local client.
 - The workflow calls `retrieve_knowledge(question)` with a single string
   argument.
 - Errors during retrieval are raised to the workflow, which already converts
   them into a structured `knowledge_agent_failed` error state.
-- At shutdown, close the local Qdrant client with
-  `knowledge_agent.retriever.store.close()`.
+- Requests must include a non-empty `question`.
