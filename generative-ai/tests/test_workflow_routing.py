@@ -1,5 +1,6 @@
 from app.agents.state import TeacherState
 from app.core.schemas import GeneratedExercise
+from app.exercises.generator import ExerciseValidationError
 import app.graph.workflow as workflow
 from app.graph.workflow import (
     adaptive_learning_node,
@@ -249,6 +250,26 @@ def test_exercise_node_calls_generator(monkeypatch):
 
     assert result["exercise"]["concept"] == "isolate_variable"
     assert result["exercise"]["difficulty"] == "intermediate"
+
+
+def test_exercise_node_exposes_validation_failure_reason(monkeypatch):
+    class InvalidGenerator:
+        def generate(self, _request):
+            raise ExerciseValidationError(
+                "The generated concept does not match the requested concept."
+            )
+
+    monkeypatch.setattr(workflow, "exercise_generator", InvalidGenerator())
+    result = workflow.exercise_node({
+        "concept": "equations du premier degré",
+        "difficulty": "beginner",
+    })
+
+    assert result["error_code"] == "exercise_generation_failed"
+    assert result["error_details"] == {
+        "type": "ExerciseValidationError",
+        "message": "The generated concept does not match the requested concept.",
+    }
 
 
 def test_progress_node_emits_p3_compatible_record():
