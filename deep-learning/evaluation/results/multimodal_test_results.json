@@ -7,10 +7,10 @@
         "language": "fr"
     },
     "teacher_response": "Pour résoudre cette équation du second degré, calculons le discriminant. Le discriminant vaut quarante-neuf. Nous obtenons deux solutions : moins trois et un demi.",
-    "ocr_time_s": 3.322,
-    "stt_time_s": 10.349,
-    "tts_time_s": 3.478,
-    "output_audio_duration_s": 8.754,
-    "total_latency_s": 17.615,
+    "ocr_time_s": 1.126,
+    "stt_time_s": 2.73,
+    "tts_time_s": 1.558,
+    "output_audio_duration_s": 8.858,
+    "total_latency_s": 5.462,
     "status": "PASS"
 }

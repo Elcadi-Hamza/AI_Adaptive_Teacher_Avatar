@@ -1,0 +1,17 @@
+configuration,group_type,group,samples,correct,exact_match_pct,cer_pct,mean_inference_s
+ppformulanet_original,global,all,24,9,37.5,53.0159,1.121266
+ppformulanet_original,modality,digital,8,8,100.0,0.0,1.197195
+ppformulanet_original,modality,photographed,8,0,0.0,136.1905,1.220754
+ppformulanet_original,modality,handwritten,8,1,12.5,22.8571,0.94585
+ppformulanet_original,category,linear,6,2,33.3333,28.0702,1.323331
+ppformulanet_original,category,quadratic,6,2,33.3333,14.4928,1.04758
+ppformulanet_original,category,fraction,6,3,50.0,87.2549,1.087027
+ppformulanet_original,category,radical,6,2,33.3333,59.7701,1.027127
+ppformulanet_cleaned_v2,global,all,24,17,70.8333,4.7619,0.966674
+ppformulanet_cleaned_v2,modality,digital,8,8,100.0,0.0,0.958892
+ppformulanet_cleaned_v2,modality,photographed,8,8,100.0,0.0,0.948134
+ppformulanet_cleaned_v2,modality,handwritten,8,1,12.5,14.2857,0.992995
+ppformulanet_cleaned_v2,category,linear,6,4,66.6667,10.5263,0.980501
+ppformulanet_cleaned_v2,category,quadratic,6,4,66.6667,4.3478,0.987692
+ppformulanet_cleaned_v2,category,fraction,6,5,83.3333,0.9804,0.973534
+ppformulanet_cleaned_v2,category,radical,6,4,66.6667,5.7471,0.924968

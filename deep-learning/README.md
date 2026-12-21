@@ -251,3 +251,77 @@ python deep-learning/tests/smoke_test.py
 python deep-learning/tests/test_multimodal.py
 python deep-learning/evaluation/benchmark_speech.py --runs 5 --label baseline
 ```
+
+
+## Sprint 4 — Final OCR Benchmark & MVP Integration
+
+Three OCR models were evaluated on an external dataset
+containing 24 images: 8 digital, 8 photographed and
+8 handwritten equations.
+
+### External Benchmark Results
+
+| Configuration | Exact Match | CER | CPU Inference |
+|---|---:|---:|---:|
+| Pix2Tex Baseline | 8.33% | 577.46% | 4.210 s |
+| Pix2Tex Fine-tuned | 16.67% | 72.38% | 2.256 s |
+| Pix2Tex Fine-tuned + Cleaning V2 | 33.33% | 30.48% | 1.003 s |
+| PP-FormulaNet Original | 37.50% | 53.02% | 1.121 s |
+| PP-FormulaNet Cleaned V2 | 70.83% | 4.76% | 0.967 s |
+| Pix2Text Cleaned V2 | 70.83% | 10.16% | 1.177 s |
+| Pix2Text Original | 79.17% | 6.03% | 1.450 s |
+
+Pix2Text-MFR 1.5 was selected for the MVP because it
+achieved the highest exact equation recognition rate.
+
+### OCR Engine Configuration
+
+The API supports two configurable OCR engines:
+
+- `pix2tex`: pretrained or fine-tuned model.
+- `pix2text`: recommended MVP model using ONNX CPU.
+
+Pix2Tex remains the default for backward compatibility.
+
+### Pix2Text Installation
+
+Create a separate Python 3.11 environment:
+
+```powershell
+py -3.11 -m venv "$env:LOCALAPPDATA\venvs\ai_teacher_ocr_alt"
+
+$altPython = "$env:LOCALAPPDATA\venvs\ai_teacher_ocr_alt\Scripts\python.exe"
+
+& $altPython -m pip install -r deep-learning/requirements-pix2text.txt --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+### Run the MVP API with Pix2Text
+
+```powershell
+$env:OCR_ENGINE = "pix2text"
+$env:OCR_MAX_TOKENS = "64"
+
+& $altPython -m uvicorn p1_api.main:app --app-dir deep-learning --port 8001
+```
+
+All existing API endpoints remain unchanged.
+
+### Multimodal Validation
+
+| Component | Processing Time |
+|---|---:|
+| OCR | 1.126 s |
+| STT | 2.730 s |
+| TTS | 1.558 s |
+| Total latency | 5.462 s |
+
+Smoke tests passed with both OCR engines.
+Multimodal validation passed with Pix2Text using a
+simulated teacher response.
+
+### Limitations
+
+The external dataset contains only eight distinct equations
+across three image modalities. Handwritten recognition
+remains limited to 37.5% exact match with Pix2Text.
+Further validation is required on larger unseen datasets.
