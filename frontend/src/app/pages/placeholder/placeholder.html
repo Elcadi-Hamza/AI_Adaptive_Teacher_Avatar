@@ -1,0 +1,17 @@
+<mat-card appearance="outlined" class="card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar fontSet="material-symbols-outlined">{{ icon }}</mat-icon>
+    <mat-card-title>{{ title }}</mat-card-title>
+    <mat-card-subtitle>Cette page arrive à la prochaine étape.</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @if (session.student(); as student) {
+      <p>
+        Connecté en tant que <strong>{{ student.username }}</strong>
+        @if (session.session(); as s) {
+          — séance n° <strong>{{ s.session_id }}</strong>
+        }
+      </p>
+    }
+  </mat-card-content>
+</mat-card>

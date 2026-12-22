@@ -1,3 +1,35 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { sessionGuard } from './core/guards/session.guard';
+
+export const routes: Routes = [
+  {
+    path: 'students',
+    loadComponent: () => import('./pages/students/students').then((m) => m.Students),
+  },
+  {
+    // Everything below needs a student with an open session.
+    path: '',
+    canActivate: [sessionGuard],
+    loadComponent: () => import('./shell/shell').then((m) => m.Shell),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'learn' },
+      {
+        path: 'learn',
+        data: { title: 'Salle de classe', icon: 'school' },
+        loadComponent: () => import('./pages/classroom/classroom').then((m) => m.Classroom),
+      },
+      {
+        path: 'quiz',
+        data: { title: 'Exercices', icon: 'quiz' },
+        loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.Placeholder),
+      },
+      {
+        path: 'progress',
+        data: { title: 'Ma progression', icon: 'monitoring' },
+        loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.Placeholder),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

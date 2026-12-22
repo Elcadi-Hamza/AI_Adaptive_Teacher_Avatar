@@ -435,6 +435,8 @@ async def handle_chat(db: Session, inp: ChatInput) -> ChatResponse:
     ctx = await run_in_threadpool(_prepare, db, inp, message, equation)
     warnings = list(ctx.warnings)
 
+    await run_in_threadpool(db.commit)
+
     p2_result = None
     if ctx.intent != "invalid_equation":
         try:
