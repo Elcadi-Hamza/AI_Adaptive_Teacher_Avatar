@@ -81,3 +81,24 @@ def test_validate_exercise_rejects_wrong_difficulty():
         ExerciseGenerator().validate_exercise(
             _request(), _exercise(difficulty="advanced")
         )
+
+
+def test_validate_exercise_accepts_concept_with_different_accents():
+    request = ExerciseRequest(
+        concept="equations du premier degré",
+        difficulty="beginner",
+    )
+
+    exercise = ExerciseGenerator().validate_exercise(
+        request,
+        _exercise(concept="équations du premier degré"),
+    )
+
+    assert exercise.concept == "équations du premier degré"
+
+
+def test_validate_exercise_rejects_different_concept():
+    with pytest.raises(ExerciseValidationError, match="concept"):
+        ExerciseGenerator().validate_exercise(
+            _request(), _exercise(concept="fractions")
+        )

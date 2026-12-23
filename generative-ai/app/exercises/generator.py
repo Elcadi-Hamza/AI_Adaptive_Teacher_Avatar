@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import unicodedata
 
 import ollama
 
@@ -69,7 +70,7 @@ class ExerciseGenerator:
             raise ExerciseValidationError(
                 "The generated difficulty does not match the requested difficulty."
             )
-        if exercise.concept.strip().casefold() != request.concept.strip().casefold():
+        if self._normalize_concept(exercise.concept) != self._normalize_concept(request.concept):
             raise ExerciseValidationError(
                 "The generated concept does not match the requested concept."
             )
@@ -98,6 +99,11 @@ class ExerciseGenerator:
                 )
 
         return exercise
+
+    @staticmethod
+    def _normalize_concept(concept: str) -> str:
+        normalized = unicodedata.normalize("NFD", concept.strip().casefold())
+        return "".join(char for char in normalized if not unicodedata.combining(char))
 
     @staticmethod
     def _latex_to_sympy(equation: str) -> str:

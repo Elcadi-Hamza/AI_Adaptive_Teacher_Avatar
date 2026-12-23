@@ -15,7 +15,7 @@ from app.core.schemas import (
     SkillHistory,
 )
 from app.exercises.adaptation import recommend_skill_difficulty
-from app.exercises.generator import ExerciseGenerator
+from app.exercises.generator import ExerciseGenerator, ExerciseValidationError
 
 supervisor = SupervisorAgent()
 teacher = TeacherAgent()
@@ -298,13 +298,16 @@ def exercise_node(state: TeacherState):
     try:
         exercise = exercise_generator.generate(request)
     except Exception as exc:
+        error_details = {"type": type(exc).__name__}
+        if isinstance(exc, ExerciseValidationError):
+            error_details["message"] = str(exc)
         return {
             "exercise": {
                 "status": "error",
                 "message": "Exercise generation failed",
             },
             "error_code": "exercise_generation_failed",
-            "error_details": {"type": type(exc).__name__},
+            "error_details": error_details,
         }
 
     return {

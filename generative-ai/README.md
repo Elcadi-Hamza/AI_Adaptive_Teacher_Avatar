@@ -140,6 +140,40 @@ adaptive decision, progress record and Teacher explanation.
 
 ![Complete agentic evaluation workflow](../docs/anass/test_evaluation_workflow_runs_all_agentic_nodes.png)
 
+### RAG and P2/P3 integration validation
+
+These captures show the RAG chunking test run and the manual progression from
+the P2 workflow API to the P3-integrated API and frontend. The API captures are
+manual integration evidence; they are distinct from the automated test results.
+
+#### Targeted workflow and RAG tests
+
+The captured run reports 30 passing tests across the workflow API, routing,
+end-to-end workflow and RAG chunking suites.
+
+![Targeted workflow and RAG tests](../docs/anass/test_rag_chunking.png)
+
+#### P2 workflow API with RAG
+
+The direct `POST /workflow/run` call returns the workflow state, including
+retrieved course documents and the Teacher response.
+
+![P2 workflow API with RAG](../docs/anass/test_integration_end-to-end_P2.png)
+
+#### P3 API integrated with P2 and RAG
+
+The `POST /api/chat` response demonstrates the P3-to-P2 integration and
+includes the answer steps and RAG source.
+
+![P3 API integrated with P2 and RAG](../docs/anass/test_integration_end-to-end_P2_P3_RAG_API.png)
+
+#### Frontend chat response
+
+The Angular capture shows the integrated chat displaying the P2-backed answer
+steps.
+
+![Frontend chat with P2 response](../docs/anass/test_integration_end-to-end_P2_P3.png)
+
 
 ## Agentic AI - Assessment increment
 
@@ -396,24 +430,39 @@ If the Hugging Face model is already cached and the machine is offline, set
 
 ### Integration guide for the LangGraph workflow
 
-No change is required in `app/graph/workflow.py`. Inject the RAG agent once
-at application startup:
+The workflow API configures the RAG agent once during application startup;
+the LangGraph definition does not instantiate Qdrant or the embedding model.
+Run the API from `generative-ai/`:
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+```
+
+The `POST /workflow/run` endpoint accepts the LangGraph state as JSON and
+returns the final state. This matches the P3 HTTP client defaults
+(`P2_BASE_URL=http://127.0.0.1:8002`,
+`P2_WORKFLOW_PATH=/workflow/run`). Index the course PDFs first with
+`python -m app.knowledge.ingestion` when the local Qdrant collection is empty.
+
+The lifecycle closes the local Qdrant client when the API shuts down. The
+embedding model is loaded once and shared by the retriever and vector store.
+
+The RAG agent still uses the `configure_knowledge_agent(agent)` boundary, which
+keeps retrieval independent from the graph:
 
 ```python
 from app.agents.knowledge_agent import KnowledgeAgent
 from app.graph.workflow import configure_knowledge_agent
 
-knowledge_agent = KnowledgeAgent()
-configure_knowledge_agent(knowledge_agent)
+configure_knowledge_agent(KnowledgeAgent())
 ```
 
 Notes:
 
-- Call `configure_knowledge_agent` once during startup, not for every request,
-  because it holds the embedding model and Qdrant local client.
+- Configure the agent once during startup, not for every request, because it
+  holds the embedding model and Qdrant local client.
 - The workflow calls `retrieve_knowledge(question)` with a single string
   argument.
 - Errors during retrieval are raised to the workflow, which already converts
   them into a structured `knowledge_agent_failed` error state.
-- At shutdown, close the local Qdrant client with
-  `knowledge_agent.retriever.store.close()`.
+- Requests must include a non-empty `question`.
