@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { App } from './app';
+import { AVATAR_CONFIG } from './avatar/avatar.config';
 import { FirebaseAuthService } from './core/services/auth';
 
 describe('App', () => {
@@ -54,6 +55,37 @@ describe('App', () => {
     expect(compiled.querySelector('#student-id')).toBeTruthy();
     expect(compiled.querySelector('textarea')).toBeTruthy();
     expect(compiled.querySelector('app-board')).toBeTruthy();
+  });
+
+  it('renders development buttons for each configured gesture and mood', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const app = fixture.componentInstance;
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(app.devMode).toBe(true);
+    expect(
+      Array.from(compiled.querySelectorAll('.avatar-debug-group:first-of-type button'))
+        .map((button) => button.textContent?.trim()),
+    ).toEqual(Object.keys(AVATAR_CONFIG.gestures));
+    expect(
+      Array.from(compiled.querySelectorAll('.avatar-debug-group:last-of-type button'))
+        .map((button) => button.textContent?.trim()),
+    ).toEqual(app.debugMoods);
+  });
+
+  it('forwards avatar gesture and mood tests to the avatar host', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const tested: string[] = [];
+    Reflect.set(app, 'avatar', () => ({
+      testGesture: (gesture: string) => tested.push(`gesture:${gesture}`),
+      testMood: (mood: string) => tested.push(`mood:${mood}`),
+    }));
+
+    app.testAvatarGesture('point_board');
+    app.testAvatarMood('happy');
+
+    expect(tested).toEqual(['gesture:point_board', 'mood:happy']);
   });
 
   it('should render the Firebase email and password form', async () => {

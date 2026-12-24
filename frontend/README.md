@@ -78,6 +78,8 @@ uses `public/avatars/prof.glb` with its original MPFB settings.
 All avatar, voice and mapping settings are in
 `src/app/avatar/avatar.config.ts`. Avatar speech uses the authenticated
 `POST /api/tts` proxy and requires a signed-in Firebase user.
+In development mode, the lesson page also shows buttons to preview each
+configured gesture and mood; these controls are hidden in production builds.
 
 The existing `POST /api/speech/tts` route returns WAV audio. The avatar's
 separate `POST /api/tts` proxy verifies the Firebase ID token and uses the

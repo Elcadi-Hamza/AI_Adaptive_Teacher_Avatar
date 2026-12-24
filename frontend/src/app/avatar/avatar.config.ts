@@ -27,6 +27,12 @@ const MPFB_FALLBACK_MODEL = {
   baseline: null,
 } as const;
 
+const AVATAR_GESTURES: Record<string, { name: string; mirror: boolean }> = {
+  point_board: { name: 'index', mirror: false },
+  explain: { name: 'side', mirror: false },
+  nod: { name: 'yes', mirror: false },
+};
+
 export const AVATAR_CONFIG = {
   model: AVATURN_MODEL,
   fallbackModel: MPFB_FALLBACK_MODEL,
@@ -36,6 +42,12 @@ export const AVATAR_CONFIG = {
   rate: 1.0,
   pitch: 0,
   muted: false,
+  speakWithHands: false,
+  modelMovementFactor: 0.6,
+  avatarSpeakingHeadMove: 0.3,
+  avatarSpeakingEyeContact: 0.8,
+  avatarIdleEyeContact: 0.5,
+  gestureDurationSeconds: 2.5,
   defaultMood: 'neutral',
 
   // P3 values are converted only through this mapping.
@@ -47,9 +59,5 @@ export const AVATAR_CONFIG = {
     concerned: 'sad',
   } as Record<string, string>,
 
-  gestures: {
-    point_board: 'index',
-    explain: 'side',
-    nod: 'yes',
-  } as Record<string, string>,
+  gestures: AVATAR_GESTURES,
 } as const;

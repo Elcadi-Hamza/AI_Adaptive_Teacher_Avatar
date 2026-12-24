@@ -62,7 +62,12 @@ export class AvatarComponent implements OnDestroy {
         jwtGet: () => this.auth.getIdToken(),
         lipsyncModules: [],
         cameraView: cfg.view,
+        modelMovementFactor: cfg.modelMovementFactor,
+        avatarSpeakingHeadMove: cfg.avatarSpeakingHeadMove,
+        avatarSpeakingEyeContact: cfg.avatarSpeakingEyeContact,
+        avatarIdleEyeContact: cfg.avatarIdleEyeContact,
       });
+      if (!cfg.speakWithHands) this.head.speakWithHands = () => {};
       this.head.lipsync['fr'] = new LipsyncFr();
       await loadAvatarWithFallback((model) =>
         this.head.showAvatar({
@@ -104,9 +109,7 @@ export class AvatarComponent implements OnDestroy {
         this.head.setMood(mood);
         this.head.lookAtCamera(500);
         this.head.speakWithHands();
-
-        const gesture = cfg.gestures[step.gesture ?? ''];
-        if (gesture) this.head.playGesture(gesture, 3);
+        this.playConfiguredGesture(step.gesture ?? '');
         if (step.board_action) {
           this.zone.run(() => this.boardAction.emit(step.board_action));
         }
@@ -144,6 +147,14 @@ export class AvatarComponent implements OnDestroy {
     }
   }
 
+  testGesture(gestureKey: string): void {
+    this.playConfiguredGesture(gestureKey);
+  }
+
+  testMood(mood: string): void {
+    if (this.head) this.head.setMood(mood);
+  }
+
   stop(): void {
     this.activePlayback?.abort();
     this.activePlayback = undefined;
@@ -154,6 +165,16 @@ export class AvatarComponent implements OnDestroy {
     this.destroyed = true;
     this.stop();
     this.head?.dispose();
+  }
+
+  private playConfiguredGesture(gestureKey: string): void {
+    const gesture = cfg.gestures[gestureKey];
+    if (!this.head || !gesture) return;
+    this.head.playGesture(
+      gesture.name,
+      cfg.gestureDurationSeconds,
+      gesture.mirror,
+    );
   }
 
   private playPreparedSpeech(speech: SpeechAudio, signal: AbortSignal): Promise<void> {

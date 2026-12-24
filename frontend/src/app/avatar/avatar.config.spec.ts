@@ -10,10 +10,19 @@ describe('AVATAR_CONFIG', () => {
       concerned: 'sad',
     });
     expect(AVATAR_CONFIG.gestures).toEqual({
-      point_board: 'index',
-      explain: 'side',
-      nod: 'yes',
+      point_board: { name: 'index', mirror: false },
+      explain: { name: 'side', mirror: false },
+      nod: { name: 'yes', mirror: false },
     });
+    expect(AVATAR_CONFIG.gestureDurationSeconds).toBe(2.5);
+  });
+
+  it('configures avatar movement and disables random speaking gestures', () => {
+    expect(AVATAR_CONFIG.speakWithHands).toBe(false);
+    expect(AVATAR_CONFIG.modelMovementFactor).toBe(0.6);
+    expect(AVATAR_CONFIG.avatarSpeakingHeadMove).toBe(0.3);
+    expect(AVATAR_CONFIG.avatarSpeakingEyeContact).toBe(0.8);
+    expect(AVATAR_CONFIG.avatarIdleEyeContact).toBe(0.5);
   });
 
   it('configures the Avaturn T2 model with its retarget and baseline', () => {

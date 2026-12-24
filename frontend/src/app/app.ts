@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { AvatarStep } from './avatar/avatar.component';
+import { AVATAR_CONFIG } from './avatar/avatar.config';
 import { AvatarHostComponent } from './avatar/avatar-host.component';
 import { BoardAction, BoardComponent, BoardLine, formatBoardMath } from './board/board.component';
 import { FirebaseAuthService } from './core/services/auth';
@@ -25,6 +26,14 @@ export class App {
   readonly authBusy = signal(false);
   readonly avatarReady = signal<boolean | null>(null);
   readonly boardLines = signal<BoardLine[]>([]);
+  readonly devMode = isDevMode();
+  readonly debugGestures = Object.keys(AVATAR_CONFIG.gestures);
+  readonly debugMoods = [
+    ...new Set([
+      AVATAR_CONFIG.defaultMood,
+      ...Object.values(AVATAR_CONFIG.emotions),
+    ]),
+  ];
   private readonly avatar = viewChild(AvatarHostComponent);
   private playbackId = 0;
   playing = false;
@@ -94,6 +103,14 @@ export class App {
     this.avatar()?.stop();
     this.playing = false;
     this.state.set('Arrêté');
+  }
+
+  testAvatarGesture(gestureKey: string): void {
+    this.avatar()?.testGesture(gestureKey);
+  }
+
+  testAvatarMood(mood: string): void {
+    this.avatar()?.testMood(mood);
   }
 
   applyBoardAction(action: BoardAction | null | undefined): void {

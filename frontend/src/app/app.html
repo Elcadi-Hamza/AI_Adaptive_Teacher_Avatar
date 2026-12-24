@@ -93,6 +93,40 @@
       [lines]="boardLines()"
     />
 
+    @if (devMode) {
+      <section class="avatar-debug-panel" aria-label="Tests de l’avatar">
+        <h2>Tests de l’avatar</h2>
+        <div class="avatar-debug-group">
+          <strong>Gestes</strong>
+          <div class="actions">
+            @for (gesture of debugGestures; track gesture) {
+              <button
+                type="button"
+                [disabled]="avatarReady() !== true"
+                (click)="testAvatarGesture(gesture)"
+              >
+                {{ gesture }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="avatar-debug-group">
+          <strong>Humeurs</strong>
+          <div class="actions">
+            @for (mood of debugMoods; track mood) {
+              <button
+                type="button"
+                [disabled]="avatarReady() !== true"
+                (click)="testAvatarMood(mood)"
+              >
+                {{ mood }}
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
     <div class="chat">
       @for (reply of replies(); track $index) {
         <p>{{ reply }}</p>
