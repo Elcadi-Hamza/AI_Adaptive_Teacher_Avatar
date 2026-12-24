@@ -24,3 +24,4 @@ backend/.venv
 
 # Local Firebase web configuration
 frontend/public/firebase-config.json
+frontend/public/avatars/avaturn.glb

@@ -61,9 +61,19 @@ For more information on using the Angular CLI, including detailed command refere
 ## 3D teacher avatar (P4)
 
 The interface loads TalkingHead and Three.js lazily through `app-avatar-host`.
-The current placeholder is `public/avatars/prof.glb`, supplied as an MPFB
-female avatar. It does not use Avaturn-specific `retarget` or `baseline`
-settings.
+The primary model is the Avaturn T2 GLB export at
+`public/avatars/avaturn.glb`, configured for body `F` with its Avaturn retarget
+and baseline settings. The file is not committed; `.gitignore` excludes it.
+Download/export the model from the official [Avaturn](https://avaturn.me/)
+service for non-commercial use only. From the repository root, after saving
+the export as `avaturn.glb` in your Downloads folder, copy it into place with:
+
+```powershell
+Copy-Item "$HOME\Downloads\avaturn.glb" ".\frontend\public\avatars\avaturn.glb"
+```
+
+If the Avaturn file is missing, is not a binary GLB, or fails to load, the app
+uses `public/avatars/prof.glb` with its original MPFB settings.
 
 All avatar, voice and mapping settings are in
 `src/app/avatar/avatar.config.ts`. Avatar speech uses the authenticated

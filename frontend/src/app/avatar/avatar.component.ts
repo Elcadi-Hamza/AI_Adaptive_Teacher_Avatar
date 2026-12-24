@@ -12,6 +12,7 @@ import { TalkingHead } from '@met4citizen/talkinghead';
 import { LipsyncFr } from '@met4citizen/talkinghead/modules/lipsync-fr.mjs';
 import { FirebaseAuthService } from '../core/services/auth';
 import { AVATAR_CONFIG as cfg } from './avatar.config';
+import { loadAvatarWithFallback } from './avatar-model-loader';
 import { SpeechPlayback, type SpeechAudio } from './speech-playback';
 import { splitSpeechIntoPhrases } from './speech-phrases';
 import { synthesizeSpeechPhrase } from './speech-tts';
@@ -63,16 +64,17 @@ export class AvatarComponent implements OnDestroy {
         cameraView: cfg.view,
       });
       this.head.lipsync['fr'] = new LipsyncFr();
-      await this.head.showAvatar({
-        url: cfg.modelUrl,
-        body: cfg.body,
-        avatarMood: cfg.defaultMood,
-        lipsyncLang: 'fr',
-        ttsLang: 'fr-FR',
-        ttsVoice: cfg.voice,
-        ttsRate: cfg.rate,
-        ttsPitch: cfg.pitch,
-      });
+      await loadAvatarWithFallback((model) =>
+        this.head.showAvatar({
+          ...model,
+          avatarMood: cfg.defaultMood,
+          lipsyncLang: 'fr',
+          ttsLang: 'fr-FR',
+          ttsVoice: cfg.voice,
+          ttsRate: cfg.rate,
+          ttsPitch: cfg.pitch,
+        }),
+      );
       if (this.destroyed) {
         this.head.dispose();
         return;

@@ -16,11 +16,37 @@ describe('AVATAR_CONFIG', () => {
     });
   });
 
-  it('uses the supplied MPFB model with voice enabled and no Avaturn adjustments', () => {
-    expect(AVATAR_CONFIG.modelUrl).toBe('/avatars/prof.glb');
+  it('configures the Avaturn T2 model with its retarget and baseline', () => {
+    expect(AVATAR_CONFIG.model).toEqual({
+      url: '/avatars/avaturn.glb',
+      body: 'F',
+      retarget: {
+        Hips: { y: 0.03 },
+        Spine: { y: 0.02 },
+        Spine1: { y: 0.02, z: 0.01 },
+        Spine2: { y: 0.02, z: 0.01 },
+        Neck: { z: 0.02, y: 0.01 },
+        Head: { z: 0.02 },
+        LeftShoulder: { rx: -0.5 },
+        RightShoulder: { rx: -0.5 },
+        scaleToHipsLevel: 1.0,
+      },
+      baseline: {
+        headRotateX: -0.05,
+        eyeBlinkLeft: 0.15,
+        eyeBlinkRight: 0.15,
+      },
+    });
+  });
+
+  it('keeps the MPFB fallback model with its original settings', () => {
+    expect(AVATAR_CONFIG.fallbackModel).toEqual({
+      url: '/avatars/prof.glb',
+      body: 'F',
+      retarget: null,
+      baseline: null,
+    });
     expect(AVATAR_CONFIG.voice).toBe('fr-FR-YvetteNeural');
     expect(AVATAR_CONFIG.muted).toBe(false);
-    expect(AVATAR_CONFIG.retarget).toBeNull();
-    expect(AVATAR_CONFIG.baseline).toBeNull();
   });
 });
