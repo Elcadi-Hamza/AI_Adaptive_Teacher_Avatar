@@ -7,9 +7,9 @@ import { AvatarHostComponent } from './avatar/avatar-host.component';
 import { BoardTextReveal } from './board/board-text-reveal';
 import { BoardAction, BoardComponent, BoardLine, formatBoardMath } from './board/board.component';
 import { FirebaseAuthService } from './core/services/auth';
-
+import { RouterOutlet } from '@angular/router';
 @Component({
-  imports: [FormsModule, AvatarHostComponent, BoardComponent],
+  imports: [FormsModule, AvatarHostComponent, BoardComponent,RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
