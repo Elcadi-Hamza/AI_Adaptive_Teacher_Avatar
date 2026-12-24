@@ -1,9 +1,17 @@
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from app.database.session import get_db
+from app.api.routes.auth import router as auth_router
+from app.api.routes.avatar_tts import (
+    router as avatar_tts_router,
+    warn_if_local_tts_auth_bypass_enabled,
+)
 from app.api.routes.students import router as students_router
 from app.api.routes.progress import router as progress_router 
 from app.api.routes.quizzes import router as quiz_router
@@ -14,11 +22,16 @@ from app.api.routes.ws import router as ws_router
 from app.api.routes.mathematics import router as math_router
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    warn_if_local_tts_auth_bypass_enabled()
+    yield
 
 app = FastAPI(
     title="AI Adaptive Teacher API",
     description="Backend API for the AI Adaptive Teacher Avatar project",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 
@@ -45,6 +58,8 @@ app.include_router(
 )
 
 app.include_router(progress_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(avatar_tts_router, prefix="/api")
 app.include_router(quiz_router, prefix="/api")
 app.include_router(perception_router, prefix="/api")
 app.include_router(speech_router, prefix="/api")

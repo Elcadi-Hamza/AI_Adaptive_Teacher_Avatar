@@ -21,3 +21,6 @@ generative-ai/.venv/
 #backend
 backend/.env
 backend/.venv
+
+# Local Firebase web configuration
+frontend/public/firebase-config.json

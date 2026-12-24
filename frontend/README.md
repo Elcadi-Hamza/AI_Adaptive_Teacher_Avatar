@@ -57,3 +57,56 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## 3D teacher avatar (P4)
+
+The interface loads TalkingHead and Three.js lazily through `app-avatar-host`.
+The current placeholder is `public/avatars/prof.glb`, supplied as an MPFB
+female avatar. It does not use Avaturn-specific `retarget` or `baseline`
+settings.
+
+All avatar, voice and mapping settings are in
+`src/app/avatar/avatar.config.ts`. Avatar speech uses the authenticated
+`POST /api/tts` proxy and requires a signed-in Firebase user.
+
+The existing `POST /api/speech/tts` route returns WAV audio. The avatar's
+separate `POST /api/tts` proxy verifies the Firebase ID token and uses the
+`edge-tts` Python package to call Microsoft Edge's online TTS service. It
+returns MP3 audio and word-boundary timepoints for TalkingHead. This service
+does not require a Google Cloud billing account or API key, but it does require
+Internet access, may be rate-limited or unavailable, and receives the text
+being spoken. The avatar preloads at most two short speech segments in parallel
+and plays them in order using the returned word timings. When Edge TTS omits
+word boundaries, the backend aligns available timings and estimates missing
+ones rather than failing the audio response. `edge-tts` is LGPL-3.0 for most of
+its code; review its license terms before distributing the application.
+
+## Firebase email/password authentication
+
+Enable **Authentication → Sign-in method → Email/Password** in Firebase
+Console. Copy `public/firebase-config.example.json` to
+`public/firebase-config.json` and fill in `apiKey`, `authDomain`, `projectId`,
+and `appId` from the Firebase Web app configuration. The actual config file is
+ignored by Git. Firebase Web configuration is public client configuration; do
+not put service-account credentials or Google TTS secrets in it.
+
+The Angular client can create accounts, sign in/out, and retrieve a Firebase ID
+token. The backend verification endpoint is `GET /api/auth/me`; set
+`FIREBASE_PROJECT_ID` to the same Firebase project ID and provide Google
+Application Default Credentials to the backend (for local development,
+`GOOGLE_APPLICATION_CREDENTIALS` may point to a service-account JSON file).
+Never commit that private file or share its contents.
+
+Only `/api/auth/me` and the avatar's `/api/tts` require a verified token.
+Existing backend endpoints, including `/api/chat`, remain unchanged and are
+not protected by Firebase in this increment.
+
+Board `write` actions are kept as successive lines so equation walkthroughs
+remain visible; `highlight` marks the final line or appends a distinct final
+expression, and `clear` resets the board.
+
+TalkingHead and Avaturn model licensing is separate from the application
+license. TalkingHead and Three.js are MIT licensed. Avaturn avatars are free for non-commercial use under the author's stated
+conditions. For commercial use, notify Avaturn and obtain the applicable
+terms before distribution. The current MPFB placeholder has its own asset
+license, which must be checked before redistribution.
