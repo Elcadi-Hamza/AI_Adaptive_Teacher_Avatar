@@ -9,7 +9,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import type { AvatarStep } from './avatar.component';
+import type { AvatarStep, SpeechPhraseTiming } from './avatar.component';
 
 @Component({
   selector: 'app-avatar-host',
@@ -33,6 +33,7 @@ export class AvatarHostComponent implements OnDestroy {
 
   readonly boardAction = output<AvatarStep['board_action']>();
   readonly readyChange = output<boolean>();
+  readonly speechPhraseTiming = output<SpeechPhraseTiming>();
 
   constructor() {
     afterNextRender(() => this.loadAvatar());
@@ -51,6 +52,9 @@ export class AvatarHostComponent implements OnDestroy {
       );
       ref.instance.readyChange.subscribe((ready) =>
         this.zone.run(() => this.readyChange.emit(ready)),
+      );
+      ref.instance.speechPhraseTiming.subscribe((timing) =>
+        this.zone.run(() => this.speechPhraseTiming.emit(timing)),
       );
     } catch (error) {
       console.error('Avatar unavailable:', error);

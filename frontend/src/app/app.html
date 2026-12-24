@@ -4,6 +4,7 @@
       <app-avatar-host
         (boardAction)="applyBoardAction($event)"
         (readyChange)="avatarReady.set($event)"
+        (speechPhraseTiming)="onSpeechPhraseTiming($event)"
       />
     } @placeholder {
       <p>Chargement du professeur...</p>

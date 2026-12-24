@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, isDevMode, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { AvatarStep } from './avatar/avatar.component';
+import type { AvatarStep, SpeechPhraseTiming } from './avatar/avatar.component';
 import { AVATAR_CONFIG } from './avatar/avatar.config';
 import { AvatarHostComponent } from './avatar/avatar-host.component';
+import { BoardTextReveal } from './board/board-text-reveal';
 import { BoardAction, BoardComponent, BoardLine, formatBoardMath } from './board/board.component';
 import { FirebaseAuthService } from './core/services/auth';
 
@@ -35,6 +36,11 @@ export class App {
     ]),
   ];
   private readonly avatar = viewChild(AvatarHostComponent);
+  private readonly boardTextReveal = new BoardTextReveal();
+  private progressiveBoardLineIndex: number | null = null;
+  private activeStepSpeechWordCount = 0;
+  private activeWriteAction: BoardAction | null = null;
+  private activeWriteActionApplied = false;
   private playbackId = 0;
   playing = false;
 
@@ -99,10 +105,16 @@ export class App {
   }
 
   stop(): void {
+    this.finishCurrentBoardStep();
     this.playbackId += 1;
     this.avatar()?.stop();
     this.playing = false;
     this.state.set('Arrêté');
+  }
+
+  onSpeechPhraseTiming(timing: SpeechPhraseTiming): void {
+    if (this.progressiveBoardLineIndex === null) return;
+    this.boardTextReveal.revealPhrase(timing.durationMs, timing.wordCount);
   }
 
   testAvatarGesture(gestureKey: string): void {
@@ -115,17 +127,27 @@ export class App {
 
   applyBoardAction(action: BoardAction | null | undefined): void {
     if (!action) return;
+    if (action.type !== 'write') this.finishProgressiveBoardWrite();
     switch (action.type) {
       case 'clear':
         this.boardLines.set([]);
         break;
       case 'write': {
+        this.finishProgressiveBoardWrite();
+        if (this.activeWriteAction) this.activeWriteActionApplied = true;
         const latex = action.latex;
         if (latex) {
           this.boardLines.update((lines) => [
             ...lines,
             { latex, highlighted: false },
           ]);
+          const lineIndex = this.boardLines().length - 1;
+          const isProgressive = this.boardTextReveal.start(
+            latex,
+            this.activeStepSpeechWordCount,
+            (visibleText) => this.updateBoardLine(lineIndex, visibleText),
+          );
+          this.progressiveBoardLineIndex = isProgressive ? lineIndex : null;
         }
         break;
       }
@@ -157,7 +179,15 @@ export class App {
     try {
       for (const step of steps) {
         if (!this.playing || playbackId !== this.playbackId) break;
-        await this.avatar()?.play(step);
+        this.activeStepSpeechWordCount = countWords(step.speech);
+        this.activeWriteAction =
+          step.board_action?.type === 'write' ? step.board_action : null;
+        this.activeWriteActionApplied = false;
+        try {
+          await this.avatar()?.play(step);
+        } finally {
+          this.finishCurrentBoardStep();
+        }
       }
       if (playbackId === this.playbackId) {
         this.state.set('Terminé');
@@ -169,6 +199,29 @@ export class App {
         this.playing = false;
       }
     }
+  }
+
+  private finishCurrentBoardStep(): void {
+    if (this.activeWriteAction && !this.activeWriteActionApplied) {
+      this.applyBoardAction(this.activeWriteAction);
+    }
+    this.finishProgressiveBoardWrite();
+    this.activeStepSpeechWordCount = 0;
+    this.activeWriteAction = null;
+    this.activeWriteActionApplied = false;
+  }
+
+  private finishProgressiveBoardWrite(): void {
+    this.boardTextReveal.complete();
+    this.progressiveBoardLineIndex = null;
+  }
+
+  private updateBoardLine(index: number, latex: string): void {
+    this.boardLines.update((lines) =>
+      lines.map((line, lineIndex) =>
+        lineIndex === index ? { ...line, latex } : line,
+      ),
+    );
   }
 
   private async runAuthAction(
@@ -197,4 +250,9 @@ export class App {
       this.authBusy.set(false);
     }
   }
+
+}
+
+function countWords(text: string): number {
+  return text.trim().split(/\s+/u).filter(Boolean).length;
 }

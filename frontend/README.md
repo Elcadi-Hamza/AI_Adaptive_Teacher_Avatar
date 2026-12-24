@@ -114,8 +114,10 @@ Existing backend endpoints, including `/api/chat`, remain unchanged and are
 not protected by Firebase in this increment.
 
 Board `write` actions are kept as successive lines so equation walkthroughs
-remain visible; `highlight` marks the final line or appends a distinct final
-expression, and `clear` resets the board.
+remain visible. Plain-text writes reveal word by word over the speech audio
+duration, while LaTeX formulas appear as a single block. Stopping or a speech
+failure completes any in-progress write; `highlight` and `clear` remain
+immediate.
 
 TalkingHead and Avaturn model licensing is separate from the application
 license. TalkingHead and Three.js are MIT licensed. Avaturn avatars are free for non-commercial use under the author's stated

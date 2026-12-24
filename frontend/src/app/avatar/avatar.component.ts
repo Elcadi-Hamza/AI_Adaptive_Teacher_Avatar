@@ -27,6 +27,11 @@ export interface AvatarStep {
   } | null;
 }
 
+export interface SpeechPhraseTiming {
+  durationMs: number;
+  wordCount: number;
+}
+
 @Component({
   selector: 'app-avatar',
   template: '<div #host class="avatar-host"></div>',
@@ -50,6 +55,7 @@ export class AvatarComponent implements OnDestroy {
 
   readonly boardAction = output<AvatarStep['board_action']>();
   readonly readyChange = output<boolean>();
+  readonly speechPhraseTiming = output<SpeechPhraseTiming>();
 
   constructor() {
     afterNextRender(() => this.zone.runOutsideAngular(() => void this.init()));
@@ -133,7 +139,15 @@ export class AvatarComponent implements OnDestroy {
             () => this.auth.getIdToken(),
             this.head.audioCtx,
           ),
-        (speech, signal) => this.playPreparedSpeech(speech, signal),
+        (speech, signal) => {
+          this.zone.run(() =>
+            this.speechPhraseTiming.emit({
+              durationMs: speech.audio.duration * 1000,
+              wordCount: speech.words.length,
+            }),
+          );
+          return this.playPreparedSpeech(speech, signal);
+        },
         onFirstPhrase,
       );
     } catch (error) {

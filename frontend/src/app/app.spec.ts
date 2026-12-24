@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { App } from './app';
+import type { AvatarStep } from './avatar/avatar.component';
 import { AVATAR_CONFIG } from './avatar/avatar.config';
 import { FirebaseAuthService } from './core/services/auth';
 
@@ -161,22 +162,58 @@ describe('App', () => {
     ]);
   });
 
+  it('shows the complete write when stopped during progressive reveal', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const latex = 'alpha beta gamma delta';
+    Reflect.set(app, 'activeStepSpeechWordCount', 4);
+
+    app.applyBoardAction({ type: 'write', latex });
+    app.onSpeechPhraseTiming({ durationMs: 10_000, wordCount: 2 });
+    app.stop();
+
+    expect(app.boardLines()).toEqual([{ latex, highlighted: false }]);
+  });
+
+  it('shows a formula write as one complete block', () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const latex = 'x = \\frac{1}{2}';
+    Reflect.set(app, 'activeStepSpeechWordCount', 5);
+
+    app.applyBoardAction({ type: 'write', latex });
+    app.onSpeechPhraseTiming({ durationMs: 10_000, wordCount: 2 });
+
+    expect(app.boardLines()).toEqual([{ latex, highlighted: false }]);
+  });
+
   it('should show a voice error instead of completion when playback fails', async () => {
     const app = TestBed.createComponent(App).componentInstance;
     app.playing = true;
+    const latex = 'alpha beta gamma delta';
     Reflect.set(app, 'avatar', () => ({
-      play: async () => {
+      play: async (step: AvatarStep) => {
+        app.applyBoardAction(step.board_action);
+        app.onSpeechPhraseTiming({ durationMs: 10_000, wordCount: 2 });
         throw new Error('TTS unavailable');
       },
     }));
 
     const playSteps = Reflect.get(app, 'playSteps') as (
-      steps: { speech: string }[],
+      steps: AvatarStep[],
       playbackId: number,
     ) => Promise<void>;
-    await playSteps.call(app, [{ speech: 'Bonjour.' }], 0);
+    await playSteps.call(
+      app,
+      [
+        {
+          speech: 'un deux trois quatre',
+          board_action: { type: 'write', latex },
+        },
+      ],
+      0,
+    );
 
     expect(app.state()).toBe('La synthèse vocale a échoué.');
     expect(app.playing).toBe(false);
+    expect(app.boardLines()).toEqual([{ latex, highlighted: false }]);
   });
 });
