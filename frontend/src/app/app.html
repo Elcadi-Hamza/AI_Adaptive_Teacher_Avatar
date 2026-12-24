@@ -1,1 +1,164 @@
+<main class="lesson-layout">
+  <section class="avatar-panel" aria-label="Professeur avatar">
+    @defer (on immediate) {
+      <app-avatar-host
+        (boardAction)="applyBoardAction($event)"
+        (readyChange)="avatarReady.set($event)"
+        (speechPhraseTiming)="onSpeechPhraseTiming($event)"
+      />
+    } @placeholder {
+      <p>Chargement du professeur...</p>
+    } @loading {
+      <p>Chargement du professeur...</p>
+    } @error {
+      <p>L'avatar est indisponible. Le chat reste utilisable.</p>
+    }
+
+    @if (avatarReady() === false) {
+      <p class="fallback">Mode texte actif : l'avatar n'a pas pu démarrer.</p>
+    }
+  </section>
+
+  <section class="learning-panel">
+    <section class="auth-panel" aria-label="Authentification Firebase">
+      <h1>Professeur adaptatif</h1>
+      @if (auth.loading()) {
+        <p>Initialisation de la connexion...</p>
+      } @else if (auth.user(); as user) {
+        <p>Connecté : {{ user.email ?? 'Compte Firebase' }}</p>
+        <button type="button" (click)="signOut()" [disabled]="authBusy()">
+          Se déconnecter
+        </button>
+      } @else {
+        <p>Connecte-toi pour activer la voix de l’avatar. Le chat reste disponible.</p>
+        <form class="auth-form" (ngSubmit)="signIn()">
+          <label for="auth-email">E-mail</label>
+          <input
+            id="auth-email"
+            name="authEmail"
+            #emailField="ngModel"
+            type="email"
+            [ngModel]="authEmail()"
+            (ngModelChange)="authEmail.set($event)"
+            autocomplete="email"
+            required
+          />
+          <label for="auth-password">Mot de passe</label>
+          <input
+            id="auth-password"
+            name="authPassword"
+            #passwordField="ngModel"
+            type="password"
+            [ngModel]="authPassword()"
+            (ngModelChange)="authPassword.set($event)"
+            autocomplete="current-password"
+            minlength="6"
+            required
+          />
+          <div class="actions">
+            <button
+              type="submit"
+              [disabled]="
+                authBusy() ||
+                auth.loading() ||
+                !emailField.valid ||
+                !passwordField.valid
+              "
+            >
+              Se connecter
+            </button>
+            <button
+              type="button"
+              (click)="createAccount()"
+              [disabled]="
+                authBusy() ||
+                auth.loading() ||
+                !emailField.valid ||
+                !passwordField.valid
+              "
+            >
+              Créer un compte
+            </button>
+          </div>
+        </form>
+      }
+      @if (auth.initializationError(); as error) {
+        <p class="auth-error" role="alert">{{ error }}</p>
+      }
+      @if (authActionError(); as error) {
+        <p class="auth-error" role="alert">{{ error }}</p>
+      }
+    </section>
+
+    <app-board
+      [lines]="boardLines()"
+    />
+
+    @if (devMode) {
+      <section class="avatar-debug-panel" aria-label="Tests de l’avatar">
+        <h2>Tests de l’avatar</h2>
+        <div class="avatar-debug-group">
+          <strong>Gestes</strong>
+          <div class="actions">
+            @for (gesture of debugGestures; track gesture) {
+              <button
+                type="button"
+                [disabled]="avatarReady() !== true"
+                (click)="testAvatarGesture(gesture)"
+              >
+                {{ gesture }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="avatar-debug-group">
+          <strong>Humeurs</strong>
+          <div class="actions">
+            @for (mood of debugMoods; track mood) {
+              <button
+                type="button"
+                [disabled]="avatarReady() !== true"
+                (click)="testAvatarMood(mood)"
+              >
+                {{ mood }}
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <div class="chat">
+      @for (reply of replies(); track $index) {
+        <p>{{ reply }}</p>
+      }
+    </div>
+
+    <label for="student-id">Identifiant élève</label>
+    <input
+      id="student-id"
+      [ngModel]="studentId()"
+      (ngModelChange)="studentId.set($event)"
+      maxlength="64"
+      autocomplete="off"
+    />
+
+    <label for="message">Question ou réponse</label>
+    <textarea
+      id="message"
+      [ngModel]="message()"
+      (ngModelChange)="message.set($event)"
+      maxlength="2000"
+      rows="3"
+      (keydown.control.enter)="send()"
+    ></textarea>
+
+    <div class="actions">
+      <button type="button" (click)="send()" [disabled]="playing">Envoyer</button>
+      <button type="button" (click)="stop()">Arrêter</button>
+    </div>
+
+    <p class="state" aria-live="polite">{{ state() }}</p>
+  </section>
+</main>
 <router-outlet />

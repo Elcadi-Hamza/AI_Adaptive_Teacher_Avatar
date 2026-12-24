@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #f4f7f5;
+  color: #18322a;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.lesson-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) 1fr;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  padding: 1.25rem;
+}
+
+.avatar-panel,
+.learning-panel {
+  min-height: 560px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(31 58 48 / 10%);
+  overflow: hidden;
+}
+
+.learning-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dce6e1;
+}
+
+.auth-panel h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.auth-error {
+  margin: 0;
+  color: #a12622;
+}
+
+.chat {
+  min-height: 120px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid #dce6e1;
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fafcfb;
+}
+
+.avatar-debug-panel {
+  border: 1px dashed #b9c9c1;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.avatar-debug-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.avatar-debug-group + .avatar-debug-group {
+  margin-top: 0.75rem;
+}
+
+.avatar-debug-group strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.avatar-debug-panel .actions {
+  flex-wrap: wrap;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #b9c9c1;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  background: #1b6b50;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.state,
+.fallback {
+  margin: 0;
+  color: #52635d;
+}
+
+@media (max-width: 900px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+  .avatar-panel {
+    min-height: 420px;
+  }
+}
