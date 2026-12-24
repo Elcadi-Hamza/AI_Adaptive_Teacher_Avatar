@@ -12,8 +12,21 @@ import pix2tex.cli as pix2tex_cli
 from PIL import Image
 from tqdm import tqdm
 
+import math
+import numpy as np
+
+from pix2tex.dataset.transforms import test_transform
+
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+
+import sys
+
+sys.path.insert(0, str(BASE_DIR))
+
+from p1_api.services.ocr_preprocessing import (
+    predict_training_preprocessing
+)
 
 DATASET_DIR = BASE_DIR / "dataset"
 ANNOTATIONS_FILE = DATASET_DIR / "annotations.csv"
@@ -170,11 +183,19 @@ def load_dataset(split, per_category):
     return samples
 
 
+
 # =========================
 # Evaluation
 # =========================
 
-def evaluate(samples, checkpoint=None, max_tokens=None):
+
+def evaluate(
+    samples,
+    checkpoint=None,
+    max_tokens=None,
+    preprocess="standard",
+    temperature=None
+):
 
     torch.manual_seed(SEED)
 
@@ -187,6 +208,16 @@ def evaluate(samples, checkpoint=None, max_tokens=None):
     start = perf_counter()
 
     model = pix2tex_cli.LatexOCR()
+
+    if temperature is not None:
+        if temperature <= 0:
+            raise ValueError("Temperature must be positive")
+        model.args.temperature = temperature
+
+    print(
+        "Generation temperature:",
+        model.args.get("temperature", 0.25)
+    )
 
     # Optional fine-tuned checkpoint
     if checkpoint:
@@ -247,7 +278,12 @@ def evaluate(samples, checkpoint=None, max_tokens=None):
 
             with torch.inference_mode():
 
-                prediction = model(image)
+                if preprocess == "training":
+                    prediction = predict_training_preprocessing(
+                        model, image
+                    )
+                else:
+                    prediction = model(image)
 
             elapsed = perf_counter() - start
 
@@ -355,6 +391,18 @@ if __name__ == "__main__":
         default=None
     )
 
+    parser.add_argument(
+        "--preprocess",
+        choices=["standard", "training"],
+        default="standard"
+    )
+
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None
+    )
+
     args = parser.parse_args()
 
     samples = load_dataset(
@@ -372,7 +420,9 @@ if __name__ == "__main__":
     results = evaluate(
         samples,
         args.checkpoint,
-        args.max_tokens
+        args.max_tokens,
+        args.preprocess,
+        args.temperature
     )
 
     print("\n========== EVALUATION SUMMARY ==========")
@@ -393,6 +443,12 @@ if __name__ == "__main__":
         f"_max{args.max_tokens}"
         if args.max_tokens else ""
     )
+    if args.preprocess == "training":
+        suffix += "_trainprep"
+
+    if args.temperature is not None:
+        temp = str(args.temperature).replace(".", "p")
+        suffix += f"_temp{temp}"
 
     output = RESULTS_DIR / (
         f"{model_name}_{args.split}_{len(results)}{suffix}.csv"

@@ -1,0 +1,16 @@
+{
+    "scenario": "Equation image and student voice question",
+    "response_type": "mock_teacher_response",
+    "context": {
+        "equation": "2x^{2}+5x-3=0",
+        "question": "Bonjour professeur, pouvez-vous m'expliquer comment résoudre une équation du seconde degré ?",
+        "language": "fr"
+    },
+    "teacher_response": "Pour résoudre cette équation du second degré, calculons le discriminant. Le discriminant vaut quarante-neuf. Nous obtenons deux solutions : moins trois et un demi.",
+    "ocr_time_s": 5.947,
+    "stt_time_s": 10.662,
+    "tts_time_s": 3.72,
+    "output_audio_duration_s": 8.731,
+    "total_latency_s": 30.19,
+    "status": "PASS"
+}

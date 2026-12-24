@@ -20,6 +20,7 @@ from app.api.routes.speech import router as speech_router
 from app.api.routes.chat import router as chat_router
 from app.api.routes.ws import router as ws_router
 from app.api.routes.mathematics import router as math_router
+from app.api.routes.sessions import router as sessions_router
 
 
 @asynccontextmanager
@@ -66,6 +67,7 @@ app.include_router(speech_router, prefix="/api")
 app.include_router(chat_router, prefix="/api")
 app.include_router(ws_router)
 app.include_router(math_router, prefix="/api")
+app.include_router(sessions_router, prefix="/api")
 
 
 # Basic API test

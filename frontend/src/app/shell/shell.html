@@ -1,0 +1,29 @@
+<mat-toolbar class="bar">
+  <span class="brand">
+    <mat-icon fontSet="material-symbols-outlined">school</mat-icon>
+    Professeur IA
+  </span>
+
+  <nav class="links" aria-label="Navigation principale">
+    @for (link of links; track link.path) {
+      <a mat-button [routerLink]="link.path" routerLinkActive="active">
+        <mat-icon fontSet="material-symbols-outlined">{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  @if (session.student(); as student) {
+    <span class="who">
+      <mat-icon fontSet="material-symbols-outlined">account_circle</mat-icon>
+      {{ student.username }}
+    </span>
+  }
+  <button mat-stroked-button type="button" (click)="finish()">Terminer la séance</button>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

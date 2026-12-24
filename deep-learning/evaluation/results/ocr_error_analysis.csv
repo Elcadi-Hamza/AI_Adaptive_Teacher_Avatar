@@ -1,0 +1,147 @@
+id,category,expected,prediction,correct,edit_distance,reference_length,inference_time_s,error_types
+linear_1829,linear,11 x - 10 = 133,11x-10=13,0,1,10,1.6596,digit_sequence_mismatch
+linear_0916,linear,9 x - 27 = -162,9x-37[9],0,6,10,1.2022,digit_sequence_mismatch | missing_equal_sign
+linear_1509,linear,- 3 x - 15 = 27,-3x-15=97,0,1,9,1.6704,digit_sequence_mismatch
+linear_0999,linear,x - 2 = -8,x-2,0,3,6,1.1424,digit_sequence_mismatch | missing_equal_sign
+linear_0666,linear,23 - 7 x = -110,29-7x=-116,0,2,10,2.7909,digit_sequence_mismatch
+linear_0728,linear,20 - 11 x = 108,20-11x=18,0,1,10,3.6435,digit_sequence_mismatch
+linear_1330,linear,14 - 3 x = -7,14-32,0,4,8,2.6645,digit_sequence_mismatch | missing_equal_sign
+linear_1850,linear,- 9 x - 20 = -146,-9x-20=146,0,1,11,1.1866,other_error
+linear_0686,linear,3 x + 26 = 32,3x+26=39,0,1,8,0.9132,digit_sequence_mismatch
+linear_1525,linear,23 - 5 x = 38,22-5x=38,0,1,8,0.9687,digit_sequence_mismatch
+linear_0922,linear,- 11 x - 30 = -19,-1\x-30=-19,0,1,11,1.637,digit_sequence_mismatch | unexpected_latex_command
+linear_0335,linear,- 3 x - 25 = -10,-3x-23=-109,0,2,10,2.6575,digit_sequence_mismatch
+linear_0203,linear,8 x + 11 = 11,8x+1=11,0,1,8,2.2653,digit_sequence_mismatch
+linear_0098,linear,- 11 x - 5 = -16,-11{x-5=-16,0,1,10,0.9874,unbalanced_braces
+linear_1059,linear,10 x - 27 = -227,10x-27=-27,0,1,11,1.6251,digit_sequence_mismatch
+linear_0362,linear,11 x - 5 = -38,11x-3=-38,0,1,9,0.9928,digit_sequence_mismatch
+linear_1651,linear,27 - 12 x = 27,271-12x=-7,0,2,9,2.5701,digit_sequence_mismatch
+linear_0299,linear,- 2 x - 13 = -49,-2x-13=49,0,1,10,2.5579,other_error
+linear_1917,linear,7 x - 5 = 114,7x-9=1\4,0,2,8,0.9386,digit_sequence_mismatch
+linear_0205,linear,10 x - 17 = 103,10x-17=13,0,1,10,1.072,digit_sequence_mismatch
+linear_0924,linear,- 2 x - 12 = -30,-^{^7\!9\!x-1{atoplongrightarrow}sqrt{,0,30,10,2.7383,digit_sequence_mismatch | missing_equal_sign | unbalanced_braces
+linear_1936,linear,5 x + 28 = 43,5x+28=\4,0,2,8,0.8985,digit_sequence_mismatch
+linear_0486,linear,13 - x = 17,13-x\f,0,3,7,0.9307,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+linear_1124,linear,- 12 x - 12 = -84,-12x-12underline{{=}}-84,0,13,11,2.0258,other_error
+linear_0532,linear,27 - 10 x = 177,27-10x=17,0,1,10,1.9643,digit_sequence_mismatch
+linear_0778,linear,11 x + 15 = 235,14+15=235,0,2,10,1.6966,digit_sequence_mismatch
+linear_1904,linear,15 - 5 x = -20,15-5x=-200,0,1,9,1.6178,digit_sequence_mismatch
+linear_0937,linear,- 7 x - 22 = -92,-7{7}{2}=92,0,6,10,1.0096,digit_sequence_mismatch
+linear_1590,linear,24 - 6 x = 60,24-6x-60,0,1,8,0.7256,missing_equal_sign
+linear_1637,linear,- 8 x - 18 = -26,-8x-18=-36,0,1,10,0.4668,digit_sequence_mismatch
+linear_1182,linear,- 2 x - 26 = -24,-2x-26=-34,0,1,10,0.9209,digit_sequence_mismatch
+linear_1537,linear,7 x + 13 = 146,7x+13^{\1},0,5,9,0.5143,digit_sequence_mismatch | missing_equal_sign
+linear_1760,linear,1 - 7 x = 85,1-7x=8,0,1,7,0.8133,digit_sequence_mismatch
+linear_1789,linear,5 x + 4 = 104,9x+4\=104,0,2,8,0.991,digit_sequence_mismatch
+linear_1177,linear,- x - 11 = -12,-x-1=-12,0,1,9,0.5487,digit_sequence_mismatch
+linear_1737,linear,- 4 x - 27 = -75,-\4x-27=-78,0,2,10,0.53,digit_sequence_mismatch
+linear_1109,linear,8 x - 12 = -52,8x-12=-92,0,1,9,0.7123,digit_sequence_mismatch
+linear_1566,linear,- 5 x - 22 = -17,-5x-7=-17,0,2,10,1.1023,digit_sequence_mismatch
+linear_1385,linear,3 x + 17 = -28,3x+17=-38,0,1,9,0.4736,digit_sequence_mismatch
+linear_1710,linear,22 - x = 21,22=x\perp,0,6,7,0.6278,digit_sequence_mismatch | unexpected_latex_command
+linear_0643,linear,x - 4 = -3,x-4lceil7rceil,0,11,6,0.9466,digit_sequence_mismatch | missing_equal_sign
+linear_0976,linear,6 x - 27 = -123,6x-27=123,0,1,10,0.7085,other_error
+linear_0701,linear,- 3 x - 15 = -12,-3x-15=-192,0,1,10,1.1782,digit_sequence_mismatch
+quadratic_0726,quadratic,- 4 x^{2} - 28 x - 40 = 0,-4x^{2}-482-40=0,0,2,14,2.5239,digit_sequence_mismatch
+quadratic_1128,quadratic,- 2 x^{2} + 2 x + 420 = 0,-2x^{2}\+40,0,6,14,2.4251,digit_sequence_mismatch | missing_equal_sign
+quadratic_0721,quadratic,450 - 2 x^{2} = 0,490-2x^{2}=0,0,1,10,1.202,digit_sequence_mismatch
+quadratic_1088,quadratic,3 x^{2} - 30 x + 75 = 0,3x^{2}-30x+79=0,0,1,13,1.9859,digit_sequence_mismatch
+quadratic_0059,quadratic,- 2 x^{2} - 50 x - 300 = 0,-2x^{2}-50=0,0,5,15,1.2686,digit_sequence_mismatch
+quadratic_1280,quadratic,4 x^{2} - 32 x + 28 = 0,4x^{2}+32x+38=0,0,2,13,1.881,digit_sequence_mismatch
+quadratic_0226,quadratic,- x^{2} + 24 x - 140 = 0,-x^{2}+140=0,0,4,14,1.4315,digit_sequence_mismatch
+quadratic_1183,quadratic,3 x^{2} - 9 x = 0,3x^{2}-9x\underline{{{-}}},0,17,9,1.5615,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+quadratic_1337,quadratic,x^{2} - 24 x + 140 = 0,x^{2}--140,0,6,13,2.3597,digit_sequence_mismatch | missing_equal_sign
+quadratic_1052,quadratic,- 3 x^{2} - 87 x - 630 = 0,-3x^{2}-87x-63=0,0,1,15,1.6654,digit_sequence_mismatch
+quadratic_0927,quadratic,4 x^{2} + 24 x - 160 = 0,4x-160=0,0,6,14,2.07,digit_sequence_mismatch
+quadratic_1398,quadratic,- 2 x^{2} + 26 x - 84 = 0,-2x^{2}+36x-84=0,0,1,14,3.7352,digit_sequence_mismatch
+quadratic_0267,quadratic,- 4 x^{2} - 44 x - 112 = 0,-4x-442=0,0,6,15,3.5946,digit_sequence_mismatch
+quadratic_0217,quadratic,x^{2} - 24 x + 135 = 0,x^{2}--135\longrightarrow0,0,19,13,2.4859,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+quadratic_1034,quadratic,- 2 x^{2} + 18 x + 44 = 0,-2x^{2}\18x+44\longrightarrow0,0,16,14,4.131,missing_equal_sign | unexpected_latex_command
+quadratic_0930,quadratic,- 3 x^{2} + 24 x + 99 = 0,-3x^{2}\+9^{A},0,8,14,2.7029,digit_sequence_mismatch | missing_equal_sign
+quadratic_1053,quadratic,- 4 x^{2} + 36 x - 72 = 0,-4x^{2}+36x-72,0,2,14,1.4002,digit_sequence_mismatch | missing_equal_sign
+quadratic_0215,quadratic,2 x^{2} - 24 x + 70 = 0,x^{2}-24x+70=0,0,1,13,1.663,digit_sequence_mismatch
+quadratic_0385,quadratic,4 x^{2} + 48 x - 180 = 0,4x-180=0,0,6,14,1.7282,digit_sequence_mismatch
+quadratic_1495,quadratic,- 2 x^{2} - 42 x - 180 = 0,-2x^{2}-42\!R-180=0,0,1,15,2.0761,other_error
+quadratic_0027,quadratic,- 3 x^{2} - 18 x + 48 = 0,-3x^{2}-18x+48\equiv0,0,6,14,1.8838,missing_equal_sign | unexpected_latex_command
+quadratic_1013,quadratic,4 x^{2} + 24 x - 540 = 0,4x-540=0,0,6,14,2.9635,digit_sequence_mismatch
+quadratic_0463,quadratic,2 x^{2} - 10 x - 28 = 0,2x^{2}+10x-28=0,0,1,13,1.7439,other_error
+quadratic_0660,quadratic,2 x^{2} - 20 x - 112 = 0,2x^{2}-20x-12=0,0,1,14,1.3997,digit_sequence_mismatch
+quadratic_0979,quadratic,- 2 x^{2} - 30 x - 100 = 0,-2x^{2}-30x-10=0,0,1,15,1.1445,digit_sequence_mismatch
+quadratic_1184,quadratic,- 2 x^{2} - 44 x - 210 = 0,-2x^{2}-44x-21=0,0,1,15,1.5615,digit_sequence_mismatch
+quadratic_0916,quadratic,x^{2} + 23 x + 130 = 0,x^{2}+33x+136=0,0,2,13,1.0991,digit_sequence_mismatch
+quadratic_0654,quadratic,- 2 x^{2} - 32 x - 56 = 0,"-2x^{2}-32\,0",0,5,14,1.1948,digit_sequence_mismatch | missing_equal_sign
+quadratic_0944,quadratic,3 x^{2} - 33 x + 54 = 0,3x^{2}-33x+94=0,0,1,13,1.3159,digit_sequence_mismatch
+quadratic_1332,quadratic,- 2 x^{2} - 24 x - 40 = 0,-2x^{2}-342\0,0,6,14,1.4609,digit_sequence_mismatch | missing_equal_sign
+quadratic_0227,quadratic,x^{2} + 24 x + 135 = 0,x^{2}+3x+135=0,0,2,13,1.1757,digit_sequence_mismatch
+quadratic_1101,quadratic,4 x^{2} - 20 x - 24 = 0,4x^{2}-30x-24=0,0,1,13,2.6705,digit_sequence_mismatch
+quadratic_0285,quadratic,- 2 x^{2} - 2 x + 420 = 0,-2x^{2}-320,0,6,14,1.2919,digit_sequence_mismatch | missing_equal_sign
+quadratic_1266,quadratic,2 x^{2} - 4 x - 96 = 0,"x^{2}\,+\,4x\!-\!\,9\mathrm{underline{{6}}}\longrightarrow0",0,39,12,2.3668,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+quadratic_1011,quadratic,3 x^{2} - 15 x + 12 = 0,3x^{2}-152+0,0,4,13,1.302,digit_sequence_mismatch | missing_equal_sign
+quadratic_0612,quadratic,4 x^{2} + 20 x + 16 = 0,4x^{2}+30x+16=0,0,1,13,1.4448,digit_sequence_mismatch
+quadratic_1255,quadratic,2 x^{2} + 22 x + 60 = 0,2x^{2}+32x+60=0,0,1,13,1.4522,digit_sequence_mismatch
+quadratic_0709,quadratic,3 x^{2} + 33 x + 72 = 0,3x+72=0,0,6,13,3.01,digit_sequence_mismatch
+quadratic_0034,quadratic,4 x^{2} - 72 x + 324 = 0,4x^{2}-724=0,0,4,14,0.776,digit_sequence_mismatch
+quadratic_1081,quadratic,- 3 x^{2} - 42 x - 72 = 0,-3x^{2}-42\!\!\!/1\dots0,0,7,14,0.9334,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+fraction_0252,fraction,\frac{4 x - 28}{2} = 0,\frac{4x-bf6}{2}\longrightarrow0,0,18,17,0.9242,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+fraction_0509,fraction,\frac{10 x + 149}{3} = 3,\frac{10x+149}{3}\longrightarrow3,0,15,19,0.7289,missing_equal_sign | unexpected_latex_command
+fraction_0188,fraction,\frac{8 x - 60}{2} = -6,\frac{8x-60}{2}{2},0,3,18,1.0825,digit_sequence_mismatch | missing_equal_sign
+fraction_0993,fraction,\frac{10 x + 176}{8} = 7,\frac{10x+76}{8}\longrightarrow7,0,16,19,0.7727,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+fraction_0842,fraction,\frac{7 x + 38}{2} = -2,\frac{7x+38}{2}\longrightarrow\2,0,16,18,0.6363,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0742,fraction,\frac{3 x - 54}{3} = -4,\frac{3x-54}{3}{3}{\mathbb{Q}}{3},0,18,18,1.0617,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+fraction_0994,fraction,\frac{x - 21}{5} = -6,"-V^{\frac{a}{5}}=0\,.",0,11,17,0.6381,digit_sequence_mismatch
+fraction_0730,fraction,\frac{3 x + 42}{4} = 3,fracx+4overset{2}{4}=3,0,11,17,0.6752,digit_sequence_mismatch
+fraction_0967,fraction,\frac{8 x - 23}{3} = -5,\frac{8x-23}{3}\longrightarrow-9,0,16,18,0.7954,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0703,fraction,\frac{6 x - 80}{5} = 2,\frac{6x-80}{5}\longrightarrow\2,0,16,17,0.6862,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0704,fraction,\frac{7 x + 39}{8} = 4,\frac{7x+39}{8}{8},0,3,17,0.5748,digit_sequence_mismatch | missing_equal_sign
+fraction_0195,fraction,\frac{8 x - 56}{8} = 4,\frac{8x-56}{8}\longrightarrow4,0,15,17,0.649,missing_equal_sign | unexpected_latex_command
+fraction_0887,fraction,\frac{2 x - 8}{2} = -7,-x-8=7,0,12,17,0.3012,digit_sequence_mismatch
+fraction_0822,fraction,\frac{4 x - 49}{7} = -3,\frac{4x-49}{7}\longrightarrow,0,15,18,0.4355,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0787,fraction,\frac{9 x - 49}{2} = -2,\frac{9x-49}{2}\ \longrightarrow,0,15,18,0.4615,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0193,fraction,\frac{3 x + 71}{7} = 5,\frac{3x+71}{7}\longrightarrow\9,0,17,17,0.4709,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0675,fraction,\frac{x - 29}{5} = -4,"-V^{\frac{n}{5}}=-4\,.",0,10,17,0.5894,digit_sequence_mismatch
+fraction_0686,fraction,\frac{7 x - 38}{2} = -5,7x-38=-9,0,11,18,0.3545,digit_sequence_mismatch
+fraction_0435,fraction,\frac{2 x + 65}{9} = 9,-9x^{H},0,14,17,0.3491,digit_sequence_mismatch | missing_equal_sign
+fraction_0613,fraction,\frac{x + 9}{2} = 2,x+9}=2,0,9,15,0.2856,digit_sequence_mismatch | unbalanced_braces
+fraction_0271,fraction,\frac{3 x - 19}{4} = 2,\frac{3x-19}{4}\longrightarrow\2,0,16,17,0.4919,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0422,fraction,\frac{4 x - 2}{6} = -7,\frac{4-2}{6}=-7,0,1,17,0.4602,other_error
+fraction_0531,fraction,\frac{11 x + 8}{7} = -2,\frac{11x+8}{7}\longrightarrow\2,0,16,18,0.6034,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0197,fraction,\frac{7 x + 11}{4} = -6,\frac{7x+11}{4}{4}{4}{,0,7,18,0.7971,digit_sequence_mismatch | missing_equal_sign | unbalanced_braces
+fraction_0314,fraction,\frac{10 x - 102}{2} = -6,\frac{10x-102}{2}\longrightarrow,0,15,20,0.8852,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0246,fraction,\frac{5 x + 59}{4} = 6,{\frac{5x+59}{4}}\longrightarrow6,0,17,17,0.526,missing_equal_sign | unexpected_latex_command
+fraction_0332,fraction,\frac{12 x - 72}{3} = -4,\frac{12x-72}{3}{,0,3,19,0.5118,digit_sequence_mismatch | missing_equal_sign | unbalanced_braces
+fraction_0234,fraction,\frac{11 x + 4}{9} = -2,\frac{11x+4}{9}\longrightarrow-2,0,15,18,0.5277,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0296,fraction,\frac{6 x + 64}{4} = 4,\frac{6x+64}{4}\longrightarrow4,0,15,17,0.4769,missing_equal_sign | unexpected_latex_command
+fraction_0645,fraction,\frac{6 x - 60}{2} = 3,\frac{6x-60}{2}\longrightarrow3,0,15,17,0.5282,missing_equal_sign | unexpected_latex_command
+fraction_0065,fraction,\frac{11 x + 153}{3} = 7,\frac{11x+53}{3}\longrightarrow7,0,16,19,0.5418,digit_sequence_mismatch | missing_equal_sign | unexpected_latex_command
+fraction_0546,fraction,\frac{6 x + 45}{3} = 3,\frac{6x+45}]},0,4,17,1.633,digit_sequence_mismatch | missing_equal_sign | unbalanced_braces
+fraction_0094,fraction,\frac{6 x + 111}{3} = 9,{\frac{6x+11}{3}}=9,0,1,18,0.5315,digit_sequence_mismatch
+fraction_0588,fraction,\frac{2 x + 58}{4} = 7,\frac{2x+58}{4}\longrightarrow7,0,15,17,0.5313,missing_equal_sign | unexpected_latex_command
+fraction_0677,fraction,\frac{x - 3}{4} = -2,\frac{x-3}{4}\longrightarrow-2,0,15,16,0.4464,missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0897,fraction,\frac{8 x - 98}{6} = -3,\frac{8}{6}{6},0,7,18,0.4317,digit_sequence_mismatch | missing_equal_sign
+fraction_0699,fraction,\frac{5 x - 20}{4} = -10,-x-10=-10,0,12,19,0.4357,digit_sequence_mismatch
+fraction_0574,fraction,\frac{5 x - 125}{5} = -10,\frac{5x-12}{5}=-10,0,1,20,0.5728,digit_sequence_mismatch
+fraction_0604,fraction,\frac{7 x + 77}{9} = 0,\frac{7x+77rceil=6,0,6,17,0.4648,digit_sequence_mismatch | unbalanced_braces
+fraction_0969,fraction,\frac{7 x + 65}{2} = 8,fracx+65=8,0,7,17,0.3117,digit_sequence_mismatch
+fraction_0500,fraction,\frac{3 x - 19}{7} = -7,\frac{3x-19}{7}{-7x-7,0,4,18,0.578,digit_sequence_mismatch | missing_equal_sign | unbalanced_braces
+fraction_0524,fraction,\frac{2 x + 76}{9} = 8,fracx+76}=8,0,6,17,0.3413,digit_sequence_mismatch | unbalanced_braces
+fraction_0482,fraction,\frac{8 x + 8}{6} = 4,{\frac{\mathrm{a}+\mathrm{s}}{\mathrm{o}}}=4,0,30,16,0.8094,digit_sequence_mismatch | unexpected_latex_command
+fraction_0316,fraction,\frac{6 x - 49}{7} = -1,\frac{6x-49}{7}{-1},0,2,18,0.7705,missing_equal_sign
+fraction_0335,fraction,\frac{4 x - 29}{5} = -9,\frac{4x-29}{5}longrightarrow-9,0,14,18,0.4976,missing_equal_sign
+fraction_0620,fraction,\frac{8 x - 32}{4} = -6,\frac{8x-32}{4}\longrightarrow-9,0,16,18,0.5358,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+fraction_0549,fraction,\frac{5 x - 131}{9} = -9,{\frac{s x-13!}{9}}=-9,0,2,19,0.5737,digit_sequence_mismatch
+fraction_0945,fraction,\frac{5 x + 40}{5} = 10,nonumber,0,18,18,0.3258,digit_sequence_mismatch | missing_equal_sign
+radical_0369,radical,\sqrt{2 x + 42} = 4,\sqrt{2x+42}\equiv4,0,6,14,0.6365,missing_equal_sign | unexpected_latex_command
+radical_0018,radical,\sqrt{4 x + 89} = 7,\sqrt{4x+89}\L7w,0,3,14,0.6345,missing_equal_sign | unexpected_latex_command
+radical_0020,radical,\sqrt{3 x + 61} = 5,\sqrt{3x+61},0,2,14,0.4361,digit_sequence_mismatch | missing_equal_sign
+radical_0148,radical,\sqrt{4 x + 64} = 2,\sqrt{4x+64}\ --2,0,2,14,0.4987,missing_equal_sign
+radical_0320,radical,\sqrt{5 x + 4} = 3,\sqrt{9x+4}\longrightarrow-,0,17,13,0.4089,digit_sequence_mismatch | missing_equal_sign | alternative_relation | unexpected_latex_command
+radical_0490,radical,\sqrt{2 x + 75} = 9,\sqrt{2x+75},0,2,14,0.4616,digit_sequence_mismatch | missing_equal_sign
+radical_0138,radical,\sqrt{3 x + 31} = 8,\sqrt{3x+31},0,2,14,0.4328,digit_sequence_mismatch | missing_equal_sign
+radical_0350,radical,\sqrt{3 x + 22} = 7,\sqrt{3x+22},0,2,14,0.598,digit_sequence_mismatch | missing_equal_sign
+radical_0396,radical,\sqrt{4 x + 73} = 11,\sqrt{4x+73},0,3,15,0.6377,digit_sequence_mismatch | missing_equal_sign
+radical_0305,radical,\sqrt{x + 31} = 5,\sqrt{x+31},0,2,13,0.3667,digit_sequence_mismatch | missing_equal_sign
+radical_0466,radical,\sqrt{2 x + 57} = 7,\sqrt{2x+57}\rightarrow7,0,11,14,0.8358,missing_equal_sign | unexpected_latex_command
+radical_0293,radical,\sqrt{5 x + 94} = 7,\sqrt{5x+94}\;\mathrm{=7},0,9,14,0.6159,unexpected_latex_command
+radical_0445,radical,\sqrt{4 x + 12} = 4,\sqrt{4x+12},0,2,14,0.4764,digit_sequence_mismatch | missing_equal_sign
+radical_0090,radical,\sqrt{5 x + 6} = 9,\sqrt{9x+6}{9}{9},0,6,13,0.696,digit_sequence_mismatch | missing_equal_sign
+radical_0077,radical,\sqrt{2 x + 53} = 5,\sqrt{2x+53},0,2,14,0.4438,digit_sequence_mismatch | missing_equal_sign

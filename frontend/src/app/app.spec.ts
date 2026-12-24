@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { signal } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
 import type { AvatarStep } from './avatar/avatar.component';
 import { AVATAR_CONFIG } from './avatar/avatar.config';
@@ -41,6 +43,8 @@ describe('App', () => {
       ],
     })
       .compileComponents();
+      providers: [provideRouter([])],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -215,5 +219,6 @@ describe('App', () => {
     expect(app.state()).toBe('La synthèse vocale a échoué.');
     expect(app.playing).toBe(false);
     expect(app.boardLines()).toEqual([{ latex, highlighted: false }]);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });
