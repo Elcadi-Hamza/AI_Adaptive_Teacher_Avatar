@@ -39,16 +39,16 @@ describe('speech TTS client', () => {
     const result = await synthesizeSpeechPhrase(
       'Bonjour professeur.',
       new AbortController().signal,
-      async () => 'test-id-token',
       audioContext,
       { fetchImpl },
     );
 
     expect(fetchImpl).toHaveBeenCalledOnce();
     const [, init] = fetchImpl.mock.calls[0];
-    expect(init?.headers).toMatchObject({
-      Authorization: 'Bearer test-id-token',
-    });
+
+    expect(
+      new Headers(init?.headers).has('Authorization'),
+    ).toBe(false);
     expect(JSON.parse(String(init?.body)).input.ssml).toBe(
       '<speak><mark name="0"/>Bonjour <mark name="1"/>professeur.</speak>',
     );
@@ -72,7 +72,6 @@ describe('speech TTS client', () => {
     const result = await synthesizeSpeechPhrase(
       'Bonjour professeur.',
       new AbortController().signal,
-      async () => 'token',
       fakeAudioContext(),
       { fetchImpl, retryDelayMs: 0 },
     );
@@ -88,7 +87,6 @@ describe('speech TTS client', () => {
       synthesizeSpeechPhrase(
         'Bonjour professeur.',
         new AbortController().signal,
-        async () => 'token',
         fakeAudioContext(),
         { fetchImpl, retryDelayMs: 0 },
       ),
@@ -112,7 +110,6 @@ describe('speech TTS client', () => {
       synthesizeSpeechPhrase(
         'Bonjour professeur.',
         new AbortController().signal,
-        async () => 'token',
         fakeAudioContext(),
         { fetchImpl, requestTimeoutMs: 5 },
       ),
@@ -135,7 +132,6 @@ describe('speech TTS client', () => {
     const request = synthesizeSpeechPhrase(
       'Bonjour professeur.',
       controller.signal,
-      async () => 'token',
       fakeAudioContext(),
       { fetchImpl },
     );

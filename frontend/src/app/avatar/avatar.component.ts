@@ -8,24 +8,25 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import type { AvatarStep as SharedAvatarStep } from '../core/models/chat';
 import { TalkingHead } from '@met4citizen/talkinghead';
 import { LipsyncFr } from '@met4citizen/talkinghead/modules/lipsync-fr.mjs';
-import { FirebaseAuthService } from '../core/services/auth';
 import { AVATAR_CONFIG as cfg } from './avatar.config';
 import { loadAvatarWithFallback } from './avatar-model-loader';
 import { SpeechPlayback, type SpeechAudio } from './speech-playback';
 import { splitSpeechIntoPhrases } from './speech-phrases';
 import { synthesizeSpeechPhrase } from './speech-tts';
 
-export interface AvatarStep {
-  speech: string;
-  emotion?: string;
-  gesture?: string;
-  board_action?: {
-    type: 'write' | 'highlight' | 'clear';
-    latex?: string | null;
-  } | null;
-}
+// export interface AvatarStep {
+//   speech: string;
+//   emotion?: string;
+//   gesture?: string;
+//   board_action?: {
+//     type: 'write' | 'highlight' | 'clear';
+//     latex?: string | null;
+//   } | null;
+// }
+export type AvatarStep = SharedAvatarStep;
 
 export interface SpeechPhraseTiming {
   durationMs: number;
@@ -43,7 +44,6 @@ export interface SpeechPhraseTiming {
 export class AvatarComponent implements OnDestroy {
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
   private readonly zone = inject(NgZone);
-  private readonly auth = inject(FirebaseAuthService);
   private readonly speechPlayback = new SpeechPlayback();
   private head: any;
   private activePlayback?: AbortController;
@@ -65,7 +65,6 @@ export class AvatarComponent implements OnDestroy {
     try {
       this.head = new TalkingHead(this.host().nativeElement, {
         ttsEndpoint: cfg.ttsEndpoint,
-        jwtGet: () => this.auth.getIdToken(),
         lipsyncModules: [],
         cameraView: cfg.view,
         modelMovementFactor: cfg.modelMovementFactor,
@@ -100,6 +99,14 @@ export class AvatarComponent implements OnDestroy {
       if (!this.destroyed) this.zone.run(() => this.readyChange.emit(false));
     }
   }
+  resumeAudio(): void {
+    const audioContext = this.head?.audioCtx as AudioContext | undefined;
+    if (audioContext?.state === 'suspended') {
+      void audioContext.resume().catch((error: unknown) => {
+        console.warn('Unable to resume avatar audio:', error);
+      });
+    }
+  }
 
   async play(step: AvatarStep): Promise<void> {
     const controller = new AbortController();
@@ -121,7 +128,7 @@ export class AvatarComponent implements OnDestroy {
         }
       };
 
-      if (cfg.muted || !this.auth.user()) {
+      if (cfg.muted) {
         onFirstPhrase();
         return;
       }
@@ -136,7 +143,6 @@ export class AvatarComponent implements OnDestroy {
           synthesizeSpeechPhrase(
             phrase,
             signal,
-            () => this.auth.getIdToken(),
             this.head.audioCtx,
           ),
         (speech, signal) => {

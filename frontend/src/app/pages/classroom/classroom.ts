@@ -1,12 +1,29 @@
-import { Component, OnDestroy, inject, signal } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import katex from 'katex';
 
-import { AvatarStep, BoardAction } from '../../core/models/chat';
+import type {
+  AvatarStep,
+  BoardAction,
+} from '../../core/models/chat';
+
+import type { SpeechPhraseTiming } from '../../avatar/avatar.component';
+import { AvatarHostComponent } from '../../avatar/avatar-host.component';
+
+import { BoardTextReveal } from '../../board/board-text-reveal';
+import { formatBoardMath } from '../../board/board.component';
+
 import { Chat } from '../../core/services/chat';
 import { Session } from '../../core/services/session';
+
 import { Speech } from '../../core/services/speech';
 
 interface ClassroomTurn {
@@ -29,44 +46,244 @@ interface BoardLine {
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 @Component({
-  imports: [MatButtonModule, MatIconModule],
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    AvatarHostComponent,
+  ],
   selector: 'app-classroom',
   styleUrl: './classroom.scss',
   templateUrl: './classroom.html',
 })
 export class Classroom implements OnDestroy {
+  // Services
   protected readonly session = inject(Session);
 
   private readonly chat = inject(Chat);
-  private readonly speech = inject(Speech);
   private readonly sanitizer = inject(DomSanitizer);
 
+  // Avatar
+  private readonly avatar = viewChild(AvatarHostComponent);
+
+  protected readonly avatarReady = signal<boolean | null>(null);
+
+  // Classroom state
   protected readonly turns = signal<ClassroomTurn[]>([]);
   protected readonly boardLines = signal<BoardLine[]>([]);
+
   protected readonly message = signal('');
   protected readonly equation = signal('');
+
   protected readonly selectedImage = signal<File | null>(null);
   protected readonly imagePreview = signal<string | null>(null);
+
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly audioError = signal<string | null>(null);
+
   protected readonly activeTurnId = signal<number | null>(null);
   protected readonly activeStepIndex = signal(-1);
 
+  // Board progressive reveal
+  private readonly boardTextReveal = new BoardTextReveal();
+
+  private progressiveBoardLineIndex: number | null = null;
+  private activeStepSpeechWordCount = 0;
+  private activeWriteAction: BoardAction | null = null;
+  private activeWriteActionApplied = false;
+
+  // Playback management
+  private playbackId = 0;
+
+  // IDs and image URLs
   private nextTurnId = 1;
   private nextBoardLineId = 1;
   private readonly objectUrls: string[] = [];
 
+  // Speech to text
+  private readonly speech = inject(Speech);
+
+  protected readonly recording = signal(false);
+  protected readonly transcribing = signal(false);
+  protected readonly voiceStatus = signal<string | null>(null);
+
+  private mediaRecorder: MediaRecorder | null = null;
+  private mediaStream: MediaStream | null = null;
+  private audioChunks: Blob[] = [];
+  private destroyed = false;
+  // ==========================================
+  // record
+  // ==========================================
+  protected async toggleRecording(): Promise<void> {
+    if (this.recording()) {
+      this.mediaRecorder?.stop();
+      return;
+    }
+
+    if (this.busy() || this.transcribing()) return;
+
+    if (
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === 'undefined'
+    ) {
+      this.voiceStatus.set('Enregistrement audio non disponible.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+      });
+
+      const supportedTypes = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus',
+      ];
+
+      const mimeType = supportedTypes.find((type) =>
+        MediaRecorder.isTypeSupported(type),
+      );
+
+      const recorder = mimeType
+        ? new MediaRecorder(stream, { mimeType })
+        : new MediaRecorder(stream);
+
+      this.mediaStream = stream;
+      this.audioChunks = [];
+      this.mediaRecorder = recorder;
+
+      recorder.ondataavailable = (event: BlobEvent) => {
+        if (event.data.size > 0) {
+          this.audioChunks.push(event.data);
+        }
+      };
+
+      recorder.onerror = () => {
+        this.voiceStatus.set('Erreur pendant l’enregistrement.');
+        this.recording.set(false);
+        this.stopMicrophoneTracks();
+      };
+
+      recorder.onstop = () => {
+        const actualType =
+          recorder.mimeType ||
+          this.audioChunks[0]?.type ||
+          'audio/webm';
+
+        const audio = new Blob(this.audioChunks, {
+          type: actualType,
+        });
+
+        this.audioChunks = [];
+        this.mediaRecorder = null;
+        this.stopMicrophoneTracks();
+        this.recording.set(false);
+
+        if (this.destroyed) return;
+
+        if (!audio.size) {
+          this.voiceStatus.set('Aucun son enregistré.');
+          return;
+        }
+
+        const extension = this.getAudioExtension(actualType);
+
+        void this.transcribeRecording(
+          audio,
+          `recording.${extension}`,
+        );
+      };
+
+      recorder.start();
+      this.recording.set(true);
+      this.voiceStatus.set('Enregistrement en cours… Clique sur Arrêter quand tu as terminé.');
+      this.error.set(null);
+
+    } catch (err: unknown) {
+      this.voiceStatus.set(
+        err instanceof Error
+          ? err.message
+          : 'Impossible d’accéder au microphone.',
+      );
+    }
+  }
+
+  private async transcribeRecording(
+    audio: Blob,
+    filename: string,
+  ): Promise<void> {
+    this.transcribing.set(true);
+    this.voiceStatus.set('Transcription en cours…');
+
+    try {
+      const response = await this.speech.transcribe(
+        audio,
+        filename,
+      );
+
+      const recognizedText = response.text.trim();
+
+      if (!recognizedText) {
+        this.voiceStatus.set('Aucune parole reconnue.');
+        return;
+      }
+
+      this.message.update((current) =>
+        [current.trim(), recognizedText]
+          .filter(Boolean)
+          .join(' '),
+      );
+
+      this.voiceStatus.set(
+        'Texte reconnu. Tu peux le corriger puis envoyer.',
+      );
+
+    } catch (err: unknown) {
+      this.voiceStatus.set(
+        err instanceof Error
+          ? err.message
+          : 'La transcription a échoué.',
+      );
+    } finally {
+      this.transcribing.set(false);
+    }
+  }
+
+  private getAudioExtension(mimeType: string): string {
+    const type = mimeType.split(';')[0].toLowerCase();
+
+    if (type === 'audio/mp4') return 'mp4';
+    if (type === 'audio/ogg') return 'ogg';
+    if (type === 'audio/wav') return 'wav';
+
+    return 'webm';
+  }
+
+  private stopMicrophoneTracks(): void {
+    this.mediaStream?.getTracks().forEach((track) => track.stop());
+    this.mediaStream = null;
+  }
+
+
+  // ==========================================
+  // CHAT
+  // ==========================================
+
   async send(event: Event): Promise<void> {
     event.preventDefault();
+
     if (this.busy()) return;
 
     const message = this.message().trim();
     const equation = this.equation().trim();
     const image = this.selectedImage();
+
     if (!message && !equation && !image) return;
 
     const imageUrl = this.imagePreview() ?? undefined;
+
     this.turns.update((items) => [
       ...items,
       {
@@ -77,21 +294,30 @@ export class Classroom implements OnDestroy {
         imageUrl,
       },
     ]);
-
+    this.avatar()?.resumeAudio();
     this.message.set('');
     this.equation.set('');
     this.selectedImage.set(null);
     this.imagePreview.set(null);
+
     this.error.set(null);
     this.audioError.set(null);
     this.busy.set(true);
 
     try {
       const response = image
-        ? await this.chat.sendMultimodal({ message, equation, image })
-        : await this.chat.send({ message, equation });
+        ? await this.chat.sendMultimodal({
+            message,
+            equation,
+            image,
+          })
+        : await this.chat.send({
+            message,
+            equation,
+          });
 
       const teacherTurnId = this.nextTurnId++;
+
       this.turns.update((items) => [
         ...items,
         {
@@ -99,34 +325,47 @@ export class Classroom implements OnDestroy {
           role: 'teacher',
           steps: response.steps,
           warnings: response.warnings,
-          recognizedLatex: response.perception?.recognized_latex ?? null,
+          recognizedLatex:
+            response.perception?.recognized_latex ?? null,
         },
       ]);
 
       await this.playSteps(teacherTurnId, response.steps);
     } catch (err: unknown) {
-      this.error.set(err instanceof Error ? err.message : 'Une erreur est survenue. Réessaie.');
+      this.error.set(
+        err instanceof Error
+          ? err.message
+          : 'Une erreur est survenue. Réessaie.',
+      );
     } finally {
       this.busy.set(false);
     }
   }
 
+  // ==========================================
+  // IMAGE UPLOAD
+  // ==========================================
+
   selectImage(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
+
     input.value = '';
+
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
       this.error.set('Choisis un fichier image.');
       return;
     }
+
     if (file.size > MAX_IMAGE_BYTES) {
       this.error.set('La photo ne doit pas dépasser 5 Mo.');
       return;
     }
 
     const url = URL.createObjectURL(file);
+
     this.objectUrls.push(url);
     this.selectedImage.set(file);
     this.imagePreview.set(url);
@@ -138,9 +377,18 @@ export class Classroom implements OnDestroy {
     this.imagePreview.set(null);
   }
 
+  // ==========================================
+  // PLAYBACK
+  // ==========================================
+
   async replay(turn: ClassroomTurn): Promise<void> {
-    if (this.busy() || turn.role !== 'teacher' || !turn.steps?.length) return;
+    if (this.busy() || turn.role !== 'teacher' || !turn.steps?.length) {
+      return;
+    }
+
     this.busy.set(true);
+    this.avatar()?.resumeAudio();
+
     try {
       await this.playSteps(turn.id, turn.steps);
     } finally {
@@ -148,28 +396,12 @@ export class Classroom implements OnDestroy {
     }
   }
 
-  protected renderLatex(latex: string): SafeHtml {
-    const html = katex.renderToString(latex, {
-      displayMode: true,
-      throwOnError: false,
-      trust: false,
-      strict: 'ignore',
-    });
+  private async playSteps(
+    turnId: number,
+    steps: AvatarStep[],
+  ): Promise<void> {
+    const playbackId = ++this.playbackId;
 
-    // KaTeX generates the markup. User-provided text is never bound as HTML.
-    return this.sanitizer.bypassSecurityTrustHtml(html);
-  }
-
-  protected isActiveStep(turnId: number, index: number): boolean {
-    return this.activeTurnId() === turnId && this.activeStepIndex() === index;
-  }
-
-  protected trackTurn(_index: number, turn: ClassroomTurn): number {
-    return turn.id;
-  }
-
-  private async playSteps(turnId: number, steps: AvatarStep[]): Promise<void> {
-    this.speech.stop();
     this.audioError.set(null);
     this.activeTurnId.set(turnId);
     this.activeStepIndex.set(-1);
@@ -180,57 +412,249 @@ export class Classroom implements OnDestroy {
 
     try {
       for (let index = 0; index < steps.length; index++) {
-        const step = steps[index];
-        this.activeStepIndex.set(index);
-        this.applyBoardAction(step.board_action);
+        if (playbackId !== this.playbackId) return;
 
-        const result = await this.speech.synthesize(step.speech);
-        await this.speech.play(result.audio);
+        const step = steps[index];
+
+        this.activeStepIndex.set(index);
+        this.activeStepSpeechWordCount = countWords(step.speech);
+
+        this.activeWriteAction =
+          step.board_action?.type === 'write'
+            ? step.board_action
+            : null;
+
+        this.activeWriteActionApplied = false;
+
+        try {
+          await this.avatar()?.play(step);
+        } finally {
+          if (playbackId === this.playbackId) {
+            this.finishCurrentBoardStep();
+          }
+        }
       }
     } catch (err: unknown) {
-      const detail = err instanceof Error ? err.message : 'Lecture audio impossible.';
-      this.audioError.set(`${detail} Le texte reste disponible. Tu peux relancer la lecture.`);
+      if (playbackId !== this.playbackId) return;
+
+      const detail =
+        err instanceof Error
+          ? err.message
+          : 'Lecture audio impossible.';
+
+      this.audioError.set(
+        `${detail} Le texte reste disponible. Tu peux relancer la lecture.`,
+      );
     } finally {
-      this.activeTurnId.set(null);
-      this.activeStepIndex.set(-1);
+      if (playbackId === this.playbackId) {
+        this.finishCurrentBoardStep();
+        this.activeTurnId.set(null);
+        this.activeStepIndex.set(-1);
+      }
     }
   }
 
-  private applyBoardAction(action: BoardAction | null): void {
+  protected stopPlayback(): void {
+    this.finishCurrentBoardStep();
+
+    this.playbackId += 1;
+
+    this.avatar()?.stop();
+
+    this.activeTurnId.set(null);
+    this.activeStepIndex.set(-1);
+    this.busy.set(false);
+  }
+
+  // ==========================================
+  // AVATAR EVENTS
+  // ==========================================
+
+  protected onSpeechPhraseTiming(timing: SpeechPhraseTiming): void {
+    if (this.progressiveBoardLineIndex === null) return;
+
+    this.boardTextReveal.revealPhrase(
+      timing.durationMs,
+      timing.wordCount,
+    );
+  }
+
+  // ==========================================
+  // INTERACTIVE BOARD
+  // ==========================================
+
+  protected applyBoardAction(
+    action: BoardAction | null | undefined,
+  ): void {
     if (!action) return;
+
+    if (action.type !== 'write') {
+      this.finishProgressiveBoardWrite();
+    }
 
     switch (action.type) {
       case 'clear':
         this.boardLines.set([]);
         break;
-      case 'write':
-        if (action.latex) {
-          this.boardLines.update((lines) => [
-            ...lines,
-            { id: this.nextBoardLineId++, latex: action.latex!, highlighted: false },
-          ]);
+
+      case 'write': {
+        this.finishProgressiveBoardWrite();
+
+        if (this.activeWriteAction) {
+          this.activeWriteActionApplied = true;
         }
-        break;
-      case 'highlight':
-        if (action.latex) {
+
+        const latex = action.latex;
+
+        if (latex) {
           this.boardLines.update((lines) => [
             ...lines,
-            { id: this.nextBoardLineId++, latex: action.latex!, highlighted: true },
+            {
+              id: this.nextBoardLineId++,
+              latex,
+              highlighted: false,
+            },
           ]);
-        } else {
-          this.boardLines.update((lines) =>
-            lines.map((line, index) => ({
-              ...line,
-              highlighted: index === lines.length - 1,
-            })),
+
+          const lineIndex = this.boardLines().length - 1;
+
+          const isProgressive = this.boardTextReveal.start(
+            latex,
+            this.activeStepSpeechWordCount,
+            (visibleText) =>
+              this.updateBoardLine(lineIndex, visibleText),
           );
+
+          this.progressiveBoardLineIndex = isProgressive
+            ? lineIndex
+            : null;
         }
+
+        break;
+      }
+
+      case 'highlight':
+        this.boardLines.update((lines) => {
+          if (!lines.length && !action.latex) return lines;
+
+          const latex = action.latex?.trim();
+          const lastIndex = lines.length - 1;
+          const lastLine = lines[lastIndex];
+
+          if (
+            !latex ||
+            (lastLine &&
+              formatBoardMath(lastLine.latex) ===
+                formatBoardMath(latex))
+          ) {
+            return lines.map((line, index) =>
+              index === lastIndex
+                ? { ...line, highlighted: true }
+                : line,
+            );
+          }
+
+          return [
+            ...lines,
+            {
+              id: this.nextBoardLineId++,
+              latex,
+              highlighted: true,
+            },
+          ];
+        });
+
         break;
     }
   }
 
-  ngOnDestroy(): void {
-    this.speech.stop();
-    for (const url of this.objectUrls) URL.revokeObjectURL(url);
+  private finishCurrentBoardStep(): void {
+    if (this.activeWriteAction && !this.activeWriteActionApplied) {
+      this.applyBoardAction(this.activeWriteAction);
+    }
+
+    this.finishProgressiveBoardWrite();
+
+    this.activeStepSpeechWordCount = 0;
+    this.activeWriteAction = null;
+    this.activeWriteActionApplied = false;
   }
+
+  private finishProgressiveBoardWrite(): void {
+    this.boardTextReveal.complete();
+    this.progressiveBoardLineIndex = null;
+  }
+
+  private updateBoardLine(index: number, latex: string): void {
+    this.boardLines.update((lines) =>
+      lines.map((line, lineIndex) =>
+        lineIndex === index
+          ? { ...line, latex }
+          : line,
+      ),
+    );
+  }
+
+  // ==========================================
+  // LATEX RENDERING
+  // ==========================================
+
+  protected renderLatex(latex: string): SafeHtml {
+    const html = katex.renderToString(latex, {
+      displayMode: true,
+      throwOnError: false,
+      trust: false,
+      strict: 'ignore',
+    });
+
+    return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
+
+  // ==========================================
+  // TEMPLATE HELPERS
+  // ==========================================
+
+  protected isActiveStep(turnId: number, index: number): boolean {
+    return (
+      this.activeTurnId() === turnId &&
+      this.activeStepIndex() === index
+    );
+  }
+
+  protected trackTurn(
+    _index: number,
+    turn: ClassroomTurn,
+  ): number {
+    return turn.id;
+  }
+
+  // ==========================================
+  // CLEANUP
+  // ==========================================
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+
+    if (this.mediaRecorder?.state === 'recording') {
+      this.mediaRecorder.stop();
+    }
+
+    this.stopMicrophoneTracks();
+    this.playbackId += 1;
+
+    this.avatar()?.stop();
+    this.boardTextReveal.complete();
+
+    for (const url of this.objectUrls) {
+      URL.revokeObjectURL(url);
+    }
+  }
+}
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function countWords(text: string): number {
+  return text.trim().split(/\s+/u).filter(Boolean).length;
 }
