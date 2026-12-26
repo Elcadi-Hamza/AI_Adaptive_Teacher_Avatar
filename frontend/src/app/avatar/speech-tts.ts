@@ -127,7 +127,6 @@ async function fetchWithTimeout(
 export async function synthesizeSpeechPhrase(
   phrase: string,
   signal: AbortSignal,
-  getIdToken: () => Promise<string>,
   audioContext: AudioContext,
   options: SpeechTtsOptions = {},
 ): Promise<SpeechAudio> {
@@ -138,7 +137,6 @@ export async function synthesizeSpeechPhrase(
   const { payload, words } = createSpeechTtsPayload(phrase);
 
   try {
-    const token = await getIdToken();
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (signal.aborted) throw abortError();
       const { response, result } = await fetchWithTimeout(
@@ -148,7 +146,6 @@ export async function synthesizeSpeechPhrase(
           method: 'POST',
           headers: {
             'Content-Type': 'application/json; charset=utf-8',
-            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(payload),
         },

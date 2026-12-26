@@ -21,6 +21,7 @@ export class AvatarHostComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
   private instance: {
     play(step: AvatarStep): Promise<void>;
+    resumeAudio(): void;
     testGesture(gestureKey: string): void;
     testMood(mood: string): void;
     stop(): void;
@@ -67,6 +68,9 @@ export class AvatarHostComponent implements OnDestroy {
   async play(step: AvatarStep): Promise<void> {
     await this.ready;
     if (!this.destroyed) await this.instance?.play(step);
+  }
+  resumeAudio(): void {
+    this.instance?.resumeAudio();
   }
 
   testGesture(gestureKey: string): void {

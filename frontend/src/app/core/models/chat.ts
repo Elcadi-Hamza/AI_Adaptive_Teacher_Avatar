@@ -1,17 +1,28 @@
 import { QuizDto } from './quiz';
 
+// export interface BoardAction {
+//   type: 'write' | 'highlight' | 'clear' | string;
+//   latex: string | null;
+// }
 export interface BoardAction {
-  type: 'write' | 'highlight' | 'clear' | string;
-  latex: string | null;
+  type: 'write' | 'highlight' | 'clear';
+  latex?: string | null;
 }
 
 /** One step of the AvatarAction contract (played by the avatar / board). */
+// export interface AvatarStep {
+//   id: number;
+//   speech: string;
+//   emotion: string;
+//   gesture: string;
+//   board_action: BoardAction | null;
+// }
 export interface AvatarStep {
-  id: number;
+  id?: number;
   speech: string;
-  emotion: string;
-  gesture: string;
-  board_action: BoardAction | null;
+  emotion?: string;
+  gesture?: string;
+  board_action?: BoardAction | null;
 }
 
 export interface ChatEvaluation {
