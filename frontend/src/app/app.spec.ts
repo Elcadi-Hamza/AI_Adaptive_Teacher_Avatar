@@ -11,9 +11,8 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the root application', () => {
+  it('creates the root component', () => {
     const fixture = TestBed.createComponent(App);
-
     expect(fixture.componentInstance).toBeTruthy();
   });
 });
