@@ -34,7 +34,7 @@ class OCRService:
             os.getenv("OCR_MAX_TOKENS", "64")
         )
 
-        if self.engine not in {"pix2tex", "pix2text"}:
+        if self.engine not in {"pix2tex", "pix2text", "screen2tex"}:
             raise ValueError("Invalid OCR engine")
 
         if not 1 <= self.max_tokens <= 512:
@@ -74,7 +74,21 @@ class OCRService:
 
             with torch.inference_mode():
 
-                if self.engine == "pix2text":
+                if self.engine == "screen2tex":
+
+                    latex, truncated = self.model.predict(
+                        image,
+                        max_tokens=self.max_tokens
+                    )
+
+                    if truncated or not latex.strip():
+
+                        raise InvalidImageError(
+                            "No complete equation recognized. "
+                            "Try a clearer image."
+                        )
+
+                elif self.engine == "pix2text":
 
                     latex = self.model.predict(
                         image,
@@ -105,6 +119,21 @@ class OCRService:
     def load_model(self):
 
         try:
+
+            # Screen2Tex backend
+            if self.engine == "screen2tex":
+
+                from p1_api.services.screen2tex_backend import (
+                    load_screen2tex
+                )
+
+                try:
+                    return load_screen2tex()
+
+                except Exception as exc:
+                    raise OCRModelUnavailableError(
+                        "Unable to load Screen2Tex"
+                    ) from exc
 
             # Pix2Text backend
             if self.engine == "pix2text":
@@ -166,6 +195,9 @@ class OCRService:
             print(f"OCR preprocessing: {self.preprocess}")
 
             return model
+
+        except OCRModelUnavailableError:
+            raise
 
         except (ImportError, OSError, RuntimeError, ValueError) as exc:
 
