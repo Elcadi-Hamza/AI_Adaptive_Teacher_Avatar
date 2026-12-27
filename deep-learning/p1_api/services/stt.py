@@ -38,20 +38,16 @@ class STTService:
         if duration == 0 or duration > 120:
             raise InvalidAudioError("Audio must be between 0 and 120 seconds")
 
-        # TEMPORAIRE : pour écouter ce que P1 reçoit
-        with open("dernier_audio.webm", "wb") as f:
-            f.write(audio_bytes)
-
         decoding_time = perf_counter() - start
 
         with self.lock:
 
             # Load the model only once
             if self.model is None:
-                print("Loading Faster-Whisper model...", flush=True)
+                print("Loading Faster-Whisper model...")
 
                 self.model = WhisperModel(
-                    os.getenv("STT_MODEL", "small"),
+                    "base",
                     device="cpu",
                     compute_type="int8",
                     cpu_threads=4
@@ -63,26 +59,22 @@ class STTService:
                 audio,
                 language="fr",
                 beam_size=self.beam_size,
-                vad_filter=False,
-                condition_on_previous_text=False
+                vad_filter=True
             )
 
             text = " ".join(
                 segment.text.strip()
                 for segment in segments
-            ).strip()
+            )
 
             inference_time = (
                 decoding_time + perf_counter() - start
             )
 
-        peak = float(abs(audio).max())
-        print(f"[STT] duree={duration:.2f}s peak={peak:.4f} texte={text!r}", flush=True)
-
         return {
             "text": text,
             "language": info.language,
-            "audio_duration_s": round(duration, 3),
+            "audio_duration_s": round(info.duration, 3),
             "inference_time_s": round(inference_time, 3),
             "real_time_factor": round(
                 inference_time / duration, 3
