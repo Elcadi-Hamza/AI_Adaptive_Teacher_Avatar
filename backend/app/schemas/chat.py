@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.schemas.quiz import QuizOut
@@ -19,6 +20,7 @@ class AvatarStep(BaseModel):
 
 
 class ChatRequest(BaseModel):
+    classroom_action: Literal["generate_exercise"] | None = None
     student_id: str = Field(min_length=1, max_length=64)
     session_id: int | str | None = None
 

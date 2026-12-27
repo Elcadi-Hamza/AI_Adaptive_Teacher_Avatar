@@ -20,14 +20,21 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/classroom/classroom').then((m) => m.Classroom),
       },
       {
+        path: 'chat',
+        redirectTo: 'learn?tab=chat',
+        pathMatch: 'full',
+      },
+      {
         path: 'quiz',
         data: { title: 'Exercices', icon: 'quiz' },
-        loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.Placeholder),
+        redirectTo: 'learn?tab=quiz',
+        pathMatch: 'full',
       },
       {
         path: 'progress',
         data: { title: 'Ma progression', icon: 'monitoring' },
-        loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.Placeholder),
+        redirectTo: 'learn?tab=progress',
+        pathMatch: 'full',
       },
     ],
   },

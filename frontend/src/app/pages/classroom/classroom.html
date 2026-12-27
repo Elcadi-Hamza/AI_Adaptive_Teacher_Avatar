@@ -1,305 +1,209 @@
-<section class="classroom">
-  <header class="classroom-header">
-    <div>
-      <p class="eyebrow">ESPACE D'APPRENTISSAGE</p>
-      <h1>Salle de classe</h1>
-      <p class="subtitle">
-        Pose une question. Le professeur t'explique et écrit les étapes au tableau.
-      </p>
-    </div>
-
-    <div class="lesson-presence">
-      <span class="pulse-dot"></span>
-      Séance active
-    </div>
-  </header>
-
-  <!-- One classroom surface: teaching stage, conversation and composer. -->
-  <main class="classroom-space" aria-label="Salle de classe virtuelle">
-    <section class="lesson-stage" aria-label="Professeur et tableau">
-      <section class="avatar-zone" aria-label="Professeur virtuel">
-        <div class="stage-heading">
-          <div>
-            <span class="stage-kicker">PROFESSEUR</span>
-            <p>Ton enseignant interactif</p>
-          </div>
-
-          @if (activeTurnId() !== null) {
-            <button
-              mat-stroked-button
-              type="button"
-              class="stop-button"
-              (click)="stopPlayback()"
-            >
-              <mat-icon fontSet="material-symbols-outlined">stop</mat-icon>
-              Arrêter
-            </button>
+<section class="room" [class.flat]="fallback()">
+  <div #stage class="stage"></div>
+  <div #teacher class="teacher">
+    <app-avatar-host
+      (boardAction)="applyBoardAction($event)"
+      (readyChange)="avatarReady.set($event)"
+      (speechPhraseTiming)="onSpeechPhraseTiming($event)"
+    />
+  </div>
+  <div #board class="board">
+    @if (!boardLines().length) {
+      <div class="chalk">Équations du 1ᵉʳ degré</div>
+      <strong>2x + 6 = 14</strong
+      ><button [disabled]="busy()" (click)="equation.set('2x+6=14'); send($event)">
+        ▷ Voir la résolution
+      </button>
+    }
+    @for (line of boardLines().slice(-4); track line.id) {
+      <div
+        [class.gold]="line.highlighted"
+        [style.font-size.px]="line.latex.length > 36 ? 36 : 65"
+        [innerHTML]="renderLatex(line.latex)"
+      ></div>
+    }
+  </div>
+  @if (!current()) {
+    <div class="tools">
+      <button (click)="seating.set(!seating())">▦　Place {{ seat() }} ⌄</button
+      ><button (click)="zoom.set(!zoom())">⛶　Tableau</button>
+      @if (seating()) {
+        <div class="seats">
+          @for (s of seats; track s) {
+            <button [class.pick]="s === seat()" (click)="choose(s)">{{ s }}</button>
           }
-        </div>
-
-        <div class="avatar-stage">
-          <app-avatar-host
-            (boardAction)="applyBoardAction($event)"
-            (readyChange)="avatarReady.set($event)"
-            (speechPhraseTiming)="onSpeechPhraseTiming($event)"
-          />
-
-          @if (avatarReady() === false) {
-            <p class="avatar-fallback">L'avatar est indisponible.</p>
-          } @else if (avatarReady() === null) {
-            <p class="avatar-fallback">Chargement du professeur…</p>
-          }
-        </div>
-
-        <div class="avatar-status" aria-live="polite">
-          @if (activeTurnId() !== null) {
-            <span class="pulse-dot"></span>
-            Le professeur explique l'étape {{ activeStepIndex() + 1 }}.
-          } @else if (avatarReady() === true) {
-            Le professeur est prêt à parler.
-          } @else {
-            Initialisation du professeur…
-          }
-        </div>
-      </section>
-
-      <section class="board-zone" aria-label="Tableau de mathématiques">
-        <div class="board-heading">
-          <div>
-            <span class="stage-kicker">TABLEAU</span>
-            <p>Les étapes apparaissent pendant l'explication</p>
-          </div>
-          <mat-icon fontSet="material-symbols-outlined">edit_note</mat-icon>
-        </div>
-
-        <div class="board-surface" aria-live="polite">
-          @if (boardLines().length === 0) {
-            <div class="board-empty">
-              <mat-icon fontSet="material-symbols-outlined">functions</mat-icon>
-              <p>Le tableau est prêt.</p>
-              <span>Envoie une question pour voir le professeur écrire ici.</span>
-            </div>
-          }
-
-          @for (line of boardLines(); track line.id) {
-            <div class="board-line" [class.highlighted]="line.highlighted">
-              <div [innerHTML]="renderLatex(line.latex)"></div>
-            </div>
-          }
-        </div>
-      </section>
-    </section>
-
-    <section class="conversation" aria-label="Conversation avec le professeur">
-      <div class="conversation-heading">
-        <div>
-          <span class="stage-kicker">ÉCHANGE</span>
-          <h2>Conversation</h2>
-        </div>
-        <span class="conversation-hint">Pose ta prochaine question à tout moment.</span>
-      </div>
-
-      <div class="messages" aria-live="polite" aria-relevant="additions text">
-        @if (turns().length === 0) {
-          <div class="welcome">
-            <h3>
-              Bonjour{{ session.student()?.username ? ', ' + session.student()?.username : '' }} !
-            </h3>
-            <p>
-              Je suis prêt à travailler avec toi. Écris une question, ajoute une équation
-              ou dicte ton message.
-            </p>
-            <div class="suggestion">Exemple : Résous 2x + 6 = 14</div>
-          </div>
-        }
-
-        @for (turn of turns(); track turn.id) {
-          @if (turn.role === 'student') {
-            <article class="message-row student-row">
-              <div class="message-bubble student-bubble">
-                @if (turn.message) {
-                  <p>{{ turn.message }}</p>
-                }
-                @if (turn.equation) {
-                  <div class="equation-chip">{{ turn.equation }}</div>
-                }
-                @if (turn.imageUrl) {
-                  <img
-                    class="sent-image"
-                    [src]="turn.imageUrl"
-                    alt="Photo envoyée par l'élève"
-                  />
-                }
-              </div>
-              <div class="student-avatar" aria-hidden="true">
-                <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
-              </div>
-            </article>
-          } @else {
-            <article class="message-row teacher-row">
-              <div class="teacher-content">
-                <div class="teacher-name">Professeur IA</div>
-
-                @if (turn.recognizedLatex) {
-                  <div class="recognized-equation">
-                    <span>Équation reconnue</span>
-                    <div [innerHTML]="renderLatex(turn.recognizedLatex)"></div>
-                  </div>
-                }
-
-                @if (turn.steps; as steps) {
-                  <div class="steps-list">
-                    @for (step of steps; track $index; let i = $index) {
-                      <div class="speech-step" [class.active]="isActiveStep(turn.id, i)">
-                        <span class="step-number">{{ i + 1 }}</span>
-                        <p>{{ step.speech }}</p>
-                      </div>
-                    } @empty {
-                      <p class="muted">Aucune étape à afficher.</p>
-                    }
-                  </div>
-
-                  @if (steps.length > 0) {
-                    <button
-                      mat-stroked-button
-                      type="button"
-                      class="replay-button"
-                      [disabled]="busy()"
-                      (click)="replay(turn)"
-                    >
-                      <mat-icon fontSet="material-symbols-outlined">replay</mat-icon>
-                      Réécouter
-                    </button>
-                  }
-                }
-
-                @if (turn.warnings?.length) {
-                  <p class="warning-text">{{ turn.warnings?.join(' ') }}</p>
-                }
-              </div>
-            </article>
-          }
-        }
-
-        @if (busy() && activeTurnId() === null) {
-          <div class="thinking">
-            <span></span><span></span><span></span>
-            Le professeur prépare sa réponse…
-          </div>
-        }
-      </div>
-
-      @if (error(); as message) {
-        <div class="error-message" role="alert">
-          <mat-icon fontSet="material-symbols-outlined">error</mat-icon>
-          <span>{{ message }}</span>
         </div>
       }
-
-      @if (audioError(); as message) {
-        <div class="audio-message" role="status">
-          <mat-icon fontSet="material-symbols-outlined">volume_off</mat-icon>
-          <span>{{ message }}</span>
-        </div>
+    </div>
+  }
+  @if (zoom()) {
+    <article class="zoom">
+      <button (click)="zoom.set(false)">Fermer ×</button>
+      @for (line of boardLines(); track line.id) {
+        <div [innerHTML]="renderLatex(line.latex)"></div>
+      } @empty {
+        2x + 6 = 14
       }
-
-      <form class="composer" (submit)="send($event)">
-        @if (imagePreview(); as preview) {
-          <div class="attachment-preview">
-            <img [src]="preview" alt="Aperçu de la photo à envoyer" />
-            <div>
-              <strong>{{ selectedImage()?.name }}</strong>
-              <span>Photo jointe</span>
-            </div>
+    </article>
+  }
+  @if (tab() === 'chat') {
+    <aside class="discussion">
+      <h2>Discussion</h2>
+      @for (t of turns().slice().reverse(); track t.id) {
+        <article [class.me]="t.role === 'student'">
+          @if (t.imageUrl) {
+            <img [src]="t.imageUrl" alt="Équation" />
+          }
+          {{ t.message }}
+          @if (t.equation) {
+            <div [innerHTML]="renderLatex(t.equation)"></div>
+          }
+          @if (t.recognizedLatex) {
+            <div [innerHTML]="renderLatex(t.recognizedLatex)"></div>
+          }
+          @for (step of t.steps; track $index) {
+            <p>{{ step.speech }}</p>
+            @if (step.board_action?.latex) {
+              <div [innerHTML]="renderLatex(step.board_action!.latex!)"></div>
+            }
+          }
+          @if (t.steps) {
+            <button [disabled]="busy()" (click)="replay(t)">▷ Réécouter</button>
+          }
+        </article>
+      } @empty {
+        Pose ta première question en bas de la page.
+      }
+    </aside>
+  }
+  @if (tab() === 'quiz' && !current()) {
+    <aside>
+      <h2>Mes exercices</h2>
+      <button class="primary" (click)="generate()" [disabled]="busy()">
+        ＋ Demander un exercice au professeur
+      </button>
+      @for (p of papers(); track p.quiz_id) {
+        <button class="card" [disabled]="busy()" (click)="openPaper(p)">
+          <b>{{ p.topic }} · #{{ p.quiz_id }}</b
+          ><br />{{ p.questions.length }} question(s) · {{ p.difficulty }}<br /><em>{{
+            p.mark === null ? (p.answered ? 'En cours' : 'À faire') : p.mark + ' / 100 · Refaire'
+          }}</em>
+        </button>
+      } @empty {
+        <p>Aucun exercice disponible.</p>
+      }
+    </aside>
+  }
+  @if (current(); as p) {
+    <section class="paper">
+      <button class="exit" [disabled]="busy()" (click)="closePaper()">Retour ×</button>
+      <h2>Feuille de réponses · {{ p.quiz_id }}</h2>
+      <p>Choisis une option ou écris ta réponse.</p>
+      @for (q of p.questions; track q.question_id) {
+        <fieldset [disabled]="busy() || done.has(q.question_id)">
+          <legend>Question {{ q.position }}</legend>
+          <div [innerHTML]="renderLatex(q.equation_latex)"></div>
+          @for (opt of q.options; track opt) {
             <button
-              mat-icon-button
-              type="button"
-              aria-label="Retirer la photo"
-              (click)="removeImage()"
+              [class.pick]="draft()[q.question_id] === opt"
+              (click)="answer(q.question_id, opt)"
             >
-              <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+              {{ opt }}
             </button>
-          </div>
-        }
-
-        <div class="composer-fields">
-          <div class="message-field">
-            <label class="field-label" for="message">Ton message</label>
-            <textarea
-              id="message"
-              rows="2"
-              placeholder="Écris ta question ici…"
-              [value]="message()"
-              (input)="message.set($any($event.target).value)"
-            ></textarea>
-          </div>
-
-          <div class="equation-field">
-            <label class="field-label" for="equation">Équation</label>
-            <input
-              id="equation"
-              class="equation-input"
-              type="text"
-              placeholder="Ex. : 2x + 6 = 14"
-              [value]="equation()"
-              (input)="equation.set($any($event.target).value)"
-            />
-          </div>
-        </div>
-
-        <div class="composer-actions">
+          }
           <input
-            #imagePicker
-            class="file-input"
-            type="file"
-            accept="image/*"
-            (change)="selectImage($event)"
+            maxlength="200"
+            [value]="draft()[q.question_id] || ''"
+            (input)="answer(q.question_id, $any($event.target).value)"
+            placeholder="Réponse · ex. 4 ou 1/2"
           />
-
-          <button
-            mat-stroked-button
-            type="button"
-            [disabled]="busy()"
-            (click)="imagePicker.click()"
-          >
-            <mat-icon fontSet="material-symbols-outlined">attach_file</mat-icon>
-            Photo
-          </button>
-
-          <button
-            mat-stroked-button
-            type="button"
-            class="voice-button"
-            [disabled]="busy() || transcribing()"
-            (click)="toggleRecording()"
-          >
-            <mat-icon fontSet="material-symbols-outlined">
-              {{ recording() ? 'stop_circle' : 'mic' }}
-            </mat-icon>
-            {{ recording() ? 'Arrêter' : transcribing() ? 'Transcription…' : 'Dicter' }}
-          </button>
-
-          @if (voiceStatus(); as status) {
-            <span class="voice-status" role="status">{{ status }}</span>
+          @if (q.last_answer !== null) {
+            <small
+              >Réponse précédente : {{ q.last_answer }} ·
+              {{ q.last_score === null ? 'Non notée' : q.last_score + '/100' }}</small
+            >
           }
-
-          <span class="file-hint">Image · 5 Mo max.</span>
-          <span class="action-spacer"></span>
-
-          <button
-            mat-flat-button
-            color="primary"
-            type="submit"
-            [disabled]="
-              busy() ||
-              (!message().trim() && !equation().trim() && !selectedImage())
-            "
-          >
-            <mat-icon fontSet="material-symbols-outlined">send</mat-icon>
-            {{ busy() ? 'En cours…' : 'Envoyer' }}
-          </button>
-        </div>
-      </form>
+        </fieldset>
+      }
+      <button class="primary" (click)="grade(p)" [disabled]="busy()">Remettre ma copie →</button>
     </section>
-  </main>
+  }
+  @if (tab() === 'progress') {
+    <aside>
+      <h2>Ma progression</h2>
+      @for (s of skills(); track s.skill) {
+        <article>
+          <b>{{ s.topic || s.skill }}</b>
+          <p>{{ s.mastery_level }} · {{ s.attempts }} tentative(s)</p>
+          <progress max="100" [value]="s.last_score || 0"></progress> {{ s.last_score ?? '—' }} /
+          100
+          <p>Prochain niveau · {{ s.next_difficulty || s.difficulty }}</p>
+        </article>
+      } @empty {
+        Termine un exercice pour suivre ta progression.
+      }
+    </aside>
+  }
+  @if (tab() === 'chat' || tab() === 'learn') {
+    <div class="dock">
+      @if (activeTurnId() !== null) {
+        <div class="subtitle">
+          {{ caption() }} <button (click)="stopPlayback()">■ Arrêter</button>
+        </div>
+      }
+      @if (selectedImage()) {
+        <button (click)="removeImage()">{{ selectedImage()?.name }} ×</button>
+      }
+      @if (writing()) {
+        <input
+          class="formula"
+          [value]="equation()"
+          maxlength="200"
+          (input)="equation.set($any($event.target).value)"
+          placeholder="Équation · ex. 3x + 5 = 20"
+        />
+      }
+      <form (submit)="send($event)">
+        <input #file hidden type="file" accept="image/*" (change)="selectImage($event)" />
+        <button type="button" (click)="file.click()" title="Photo">▧</button
+        ><button type="button" (click)="writing.set(!writing()); equation.set('')" title="Équation">
+          Σ
+        </button>
+        <input
+          maxlength="2000"
+          [value]="message()"
+          (input)="message.set($any($event.target).value)"
+          placeholder="Pose ta question au professeur…"
+        />
+        <button type="button" [disabled]="busy() || transcribing()" (click)="toggleRecording()">
+          {{ recording() ? '■ Stop' : 'Dicter' }}
+        </button>
+        <button class="primary" [disabled]="busy() || recording() || transcribing()">↑</button>
+      </form>
+    </div>
+  }
+  @if (
+    error() ||
+    audioError() ||
+    status() ||
+    voiceStatus() ||
+    (busy() && activeTurnId() === null) ||
+    avatarReady() === false
+  ) {
+    <div class="notice" role="status">
+      {{
+        error() ||
+          audioError() ||
+          status() ||
+          voiceStatus() ||
+          (avatarReady() === false
+            ? 'Avatar indisponible · mode texte'
+            : 'Le professeur réfléchit…')
+      }}
+      <button (click)="error.set(null); audioError.set(null); voiceStatus.set(null)">×</button>
+    </div>
+  }
+  @if (source() && !current()) {
+    <span class="source">{{ source() === 'p2' ? 'Agents P2' : 'Professeur local' }}</span>
+  }
 </section>

@@ -259,3 +259,47 @@ def submit_quiz(
         progress_recorded=progress_recorded,
         results=results,
     )
+
+
+def _options(question):
+    """Stable choices for a single rational root. Other problems use written answers."""
+    from fractions import Fraction
+    import random
+
+    try:
+        roots = math_service.solve_equation(question.equation)["solutions"]
+        if len(roots) != 1:
+            return []
+        root = Fraction(roots[0])
+    except (MathError, ValueError, ZeroDivisionError):
+        return []
+    rng = random.Random(question.id)
+    choices = [root, *[root + d for d in rng.sample([-5, -3, -2, -1, 1, 2, 3, 5], 3)]]
+    rng.shuffle(choices)
+    return [str(v) for v in choices]
+
+
+@router.get("/library/{student_ref}")
+def quiz_library(student_ref: str, db: Session = Depends(get_db)):
+    from sqlalchemy.orm import selectinload
+    student = resolve_student(db, student_ref)
+    if not student:
+        raise HTTPException(404, "Élève introuvable.")
+    quizzes = db.query(Quiz).filter(Quiz.student_id == student.id).options(
+        selectinload(Quiz.questions).selectinload(QuizQuestion.attempts)
+    ).order_by(Quiz.id.desc()).all()
+    items = []
+    for quiz in quizzes:
+        item = _quiz_out(quiz).model_dump()
+        marks = []
+        for dto, q in zip(item["questions"], quiz.questions):
+            last = max((a for a in q.attempts if a.student_id == student.id),
+                       key=lambda a: a.id, default=None)
+            dto.update(options=_options(q), last_answer=last.student_answer if last else None,
+                       last_score=last.score if last else None)
+            if last and last.score is not None:
+                marks.append(last.score)
+        item.update(answered=len(marks), mark=round(sum(marks)/len(marks),1)
+                    if marks and len(marks)==len(quiz.questions) else None)
+        items.append(item)
+    return items

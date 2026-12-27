@@ -79,6 +79,28 @@ def build_response(agent_input: dict) -> dict:
             "concerned", "idle")]
         next_action = "wait_student_answer"
 
+    elif intent == "clarify":
+        if not solved:
+            steps = [_step("Quelle étape veux-tu reprendre ? Rappelle-moi l’équation ou le passage qui te pose problème.", "friendly", "nod")]
+        else:
+            recap = _walkthrough(solved)
+            reason = "Imagine une balance. Pour garder l’égalité, on fait la même opération des deux côtés."
+            if solved["equation_type"] == "quadratic":
+                reason = "On cherche les valeurs qui rendent cette égalité vraie. Le discriminant nous aide à compter les solutions réelles."
+            match = re.search(r"étape *(\d+)|deuxième étape|seconde étape|troisième étape|première étape", message)
+            if match:
+                n = int(match[1][:3]) if match[1] else (3 if "troisième" in match[0] else 1 if "première" in match[0] else 2)
+                if 1 <= n <= len(recap):
+                    recap = recap[max(0,n-2):n]
+            if "divis" in message:
+                for i, step in enumerate(recap):
+                    if "divisons" in step["speech"].lower():
+                        reason = "Le nombre devant l’inconnue la multiplie. Pour l’isoler, on fait l’opération inverse des deux côtés."
+                        recap = recap[max(0,i-1):i+2]
+                        break
+            steps = [_step("Reprenons doucement. " + reason, "encouraging", "nod")] + recap
+        next_action = "wait_student_answer"
+
     elif intent == "explain_equation" and solved:
         steps = _walkthrough(solved)
         next_action = "generate_exercise"
@@ -117,11 +139,22 @@ def build_response(agent_input: dict) -> dict:
 
     else:
         intent = "chat"
-        greeting = "Bonjour ! " if re.search(r"bonjour|salut|hello|coucou|bonsoir", message) else ""
-        steps = [_step(
-            greeting + "Je peux t'aider à résoudre des équations. Écris-en une, prends-la en photo, "
-                       "ou demande-moi un exercice.",
-            "friendly", "wave" if greeting else "idle")]
+        if re.search(r"[cç]a va|comment (vas|allez)|et (toi|vous)", message):
+            text = "Très bien, merci ! Et toi, comment te sens-tu aujourd’hui ?"
+            if re.search(r"bien|et (toi|vous)", message):
+                text = "Ça va très bien, merci ! De quoi aimerais-tu parler ?"
+        elif re.search(r"au revoir|à bientôt|bonne journée", message):
+            text = "À bientôt ! Passe une bonne journée."
+        elif "merci" in message:
+            text = "Avec plaisir !"
+        elif re.search(r"fatigu|stress|décourag", message):
+            text = "On peut prendre le temps. Tu préfères faire une pause ou continuer doucement ?"
+        elif re.search(r"bonjour|salut|hello|coucou|bonsoir|^hi\b", message):
+            text = "Bonsoir !" if "bonsoir" in message else "Bonjour !"
+            text += " Comment vas-tu aujourd’hui ?"
+        else:
+            text = "Je n’ai pas bien compris. Peux-tu préciser ce que tu veux dire ?"
+        steps = [_step(text, "friendly", "nod")]
         next_action = "wait_student_answer"
 
     for i, s in enumerate(steps, start=1):

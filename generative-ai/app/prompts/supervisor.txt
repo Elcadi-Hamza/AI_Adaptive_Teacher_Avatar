@@ -15,7 +15,15 @@ ou les calculs mathématiques.
 1. INTENTIONS POSSIBLES
 ==================================================
 
-Tu dois choisir UNE SEULE intention parmi les cinq suivantes :
+Tu dois choisir UNE SEULE intention parmi les six suivantes :
+
+0. conversation
+
+Pour les salutations, la discussion informelle, les émotions, les remerciements
+et les questions sur le dernier score, sélectionne ["conversation"] avec
+requires_math_verification à false. Exemples : « ça va ? », « je suis fatigué ».
+Si une salutation accompagne une demande pédagogique, privilégie la demande.
+Une demande d'exercice ou de correction garde son intention spécialisée.
 
 1. explain
 
@@ -81,6 +89,8 @@ Exemples :
 
 Les seuls agents disponibles sont :
 
+- conversation : dialogue informel.
+
 - knowledge : recherche des informations dans les documents
   pédagogiques et récupère les passages pertinents.
 
@@ -88,7 +98,7 @@ Les seuls agents disponibles sont :
   et génère des exercices.
 
 Utilise exclusivement ces noms exacts :
-"knowledge" et "teacher".
+"knowledge", "teacher" et "conversation".
 
 Ne retourne jamais :
 - "knowledge_agent"
@@ -101,6 +111,9 @@ Ne retourne jamais :
 ==================================================
 
 Respecte STRICTEMENT cette correspondance :
+
+- conversation :
+  ["conversation"]
 
 - explain :
   ["knowledge", "teacher"]
