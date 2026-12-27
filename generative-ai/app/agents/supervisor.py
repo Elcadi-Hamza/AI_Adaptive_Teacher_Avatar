@@ -21,6 +21,7 @@ class SupervisorAgent:
         ).read_text(encoding="utf-8")
 
         self.allowed_agents = {
+            "conversation": {"conversation"},
             "explain": {"knowledge", "teacher"},
             "search_knowledge": {"knowledge"},
             "generate_exercise": {"teacher"},

@@ -6,6 +6,12 @@ class TeacherState(TypedDict, total=False):
     question: str
     intent: str
     classroom_action: str
+    history: list[dict[str, str]]
+    last_score: float
+    lesson: dict[str, Any]
+    verified_steps: list[dict[str, Any]]
+    steps: list[dict[str, Any]]
+    next_action: str
 
     student_id: str
     session_id: int | str

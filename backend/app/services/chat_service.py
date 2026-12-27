@@ -22,6 +22,7 @@ from app.models.quiz import Quiz, QuizQuestion, QuizAttempt
 from app.schemas.chat import AvatarStep, ChatResponse
 from app.schemas.progress import ProgressCreate
 from app.schemas.quiz import QuizGenerateRequest
+from app.services import lesson_memory
 from app.services import behavior, local_teacher, math_service, p1_client, p2_client
 from app.services.math_service import MathError
 from app.services.quiz_service import mastery_from_scores
@@ -69,7 +70,11 @@ class Context:
 # --------------------------------------------------------- equation in text
 _MATH_TOKEN = re.compile(r"[0-9A-Za-z+\-*/^().={}\\,_]+")
 _GREETING = re.compile(
-    r"^(?:bonjour|bonsoir|salut|coucou|hello|hi)"
+    r"^(?:(?:bonjour|bonsoir|salut|coucou|hello|hi)"
+    r"(?:[, ]+(?:professeur|madame|monsieur|madame la prof|prof))?"
+    r"(?:[.!?,\s]+(?:[cç]a va|comment (?:vas[- ]tu|allez[- ]vous|[cç]a va)))?"
+    r"|[cç]a va(?: bien)?(?: et (?:toi|vous))?|comment (?:vas[- ]tu|allez[- ]vous|[cç]a va)"
+    r"|merci(?: beaucoup)?|au revoir|à bientôt|bonne journée|et toi|et vous)"
     r"(?:[, ]+(?:professeur|madame|monsieur))?[.!?,\s]*$",
     re.IGNORECASE,
 )
@@ -151,8 +156,28 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
     if not equation:
         equation = extract_equation(message) or ""
 
+    # conversation memory (before the new message is stored)
+    hist_q = db.query(ChatMessage).filter(ChatMessage.student_id == student.id)
+    hist_q = hist_q.filter(ChatMessage.session_ref == session_ref)
+    rows = hist_q.order_by(ChatMessage.created_at.desc(), ChatMessage.id.desc()).limit(6).all()
+    history = [{"role": r.role, "content": r.content.split(lesson_memory.MARKER, 1)[0]} for r in reversed(rows)]
+
+    request = None
+    lesson = {}
+    if not question and not inp.classroom_action and inp.student_answer is None:
+        request = lesson_memory.followup(message)
+        if request:
+            lesson = lesson_memory.recall(db, student.id, session_ref, history)
+            if equation and equation != lesson.get("equation"):
+                lesson = {}
+            equation = equation or lesson.get("equation", "")
+
     # intent hint (P2's supervisor can overrule it)
-    if inp.classroom_action == "generate_exercise" and not equation:
+    if request == "similar":
+        intent = "generate_exercise"
+    elif request == "clarify":
+        intent = "clarify"
+    elif inp.classroom_action == "generate_exercise" and not equation:
         intent = "generate_exercise"
     elif not equation and _is_greeting(message):
         intent = "greeting"
@@ -191,13 +216,6 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
         "difficulty": (last.next_difficulty if last and last.next_difficulty else "beginner"),
         "skills": [s.model_dump(mode="json") for s in skills],
     }
-
-    # conversation memory (before the new message is stored)
-    hist_q = db.query(ChatMessage).filter(ChatMessage.student_id == student.id)
-    if session_ref:
-        hist_q = hist_q.filter(ChatMessage.session_ref == session_ref)
-    rows = hist_q.order_by(ChatMessage.created_at.desc(), ChatMessage.id.desc()).limit(6).all()
-    history = [{"role": r.role, "content": r.content} for r in reversed(rows)]
 
     # skill / topic / difficulty of what is being worked on (P2 needs them)
     kind = verified["equation_type"] if verified else None
@@ -275,7 +293,17 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
             ", ".join(verified["solutions"])
             if verified and verified["solution_type"] == "finite" else None),
     }
-    if question and intent == "check_answer":
+    if request or intent in {"chat", "greeting"}:
+        p2_payload["history"] = history
+        if last is not None:
+            p2_payload["last_score"] = last.score
+    if request and not math_error:
+        p2_payload["classroom_action"] = intent
+        p2_payload["lesson"] = lesson
+        p2_payload["verified_steps"] = verified["steps"] if verified else []
+    elif intent == "greeting":
+        p2_payload["classroom_action"] = "conversation"
+    elif question and intent == "check_answer":
         p2_payload["classroom_action"] = "evaluate_answer"
     elif intent == "generate_exercise" and inp.classroom_action == "generate_exercise":
         p2_payload["classroom_action"] = "generate_exercise"
@@ -438,7 +466,7 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
             warnings.append(f"p2_error: {code}" if code else "p2_invalid_response")
         if (ctx.intent == "generate_exercise" or p2_exercise_bad) and exercise_out is None:
             exercise_out = generate_quiz(
-                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=1, difficulty=ctx.difficulty),
+                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=1, difficulty=ctx.difficulty, topic=ctx.topic),
                 db=db,
             )
             ctx.agent_input["intent_hint"] = "generate_exercise"
@@ -476,9 +504,12 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
     if saved is None and ctx.assessment is not None:
         saved = _fallback_progress(db, ctx)
 
+    remembered = ctx.equation if ctx.verified else None
+    if exercise_out and exercise_out.questions:
+        remembered = exercise_out.questions[0].equation
     db.add(ChatMessage(
         student_id=ctx.student.id, session_ref=ctx.session_ref, role="assistant",
-        content=" ".join(x.speech for x in steps)[:4000],
+        content=lesson_memory.remember(" ".join(x.speech for x in steps), remembered, steps),
     ))
     db.commit()
 
@@ -519,7 +550,7 @@ async def handle_chat(db: Session, inp: ChatInput) -> ChatResponse:
     await run_in_threadpool(db.commit)
 
     p2_result = None
-    if ctx.intent not in {"invalid_equation", "greeting"}:
+    if ctx.intent != "invalid_equation":
         try:
             p2_result = await p2_client.run_workflow(ctx.p2_payload)
         except p2_client.P2Error as e:
