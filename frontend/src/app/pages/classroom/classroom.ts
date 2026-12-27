@@ -5,6 +5,7 @@ import { Api } from '../../core/services/api';
 import { Progress } from '../../core/services/progress';
 import type { SkillSummary } from '../../core/models/progress';
 import type { QuizQuestionDto } from '../../core/models/quiz';
+import { spokenMath } from './spoken-math';
 import { classroom } from './room';
 interface Paper {
   quiz_id: number;
@@ -92,6 +93,7 @@ export class Classroom implements OnDestroy {
       .subscribe((p) => {
         this.tab.set(p['tab'] || 'learn');
         this.closePaper();
+        this.room?.discussion(this.tab() === 'chat');
         this.seating.set(false);
         this.zoom.set(false);
         if (this.tab() === 'quiz' || this.tab() === 'progress') void this.reload();
@@ -103,6 +105,7 @@ export class Classroom implements OnDestroy {
           this.board().nativeElement,
           this.teacher().nativeElement,
         );
+        this.room.discussion(this.tab() === 'chat');
         this.choose(this.seats.includes(this.seat()) ? this.seat() : 'B2');
       } catch (e) {
         this.fallback.set(true);
@@ -116,6 +119,14 @@ export class Classroom implements OnDestroy {
     this.room?.setSeat(s.charCodeAt(0) - 65, +s[1] - 2);
     this.seating.set(false);
   }
+  readonly level = signal<{ code: string; label: string; reason: string } | null>(null);
+  readonly levels: Record<string, string> = {
+    beginner: 'Débutant',
+    intermediate: 'Intermédiaire',
+    advanced: 'Avancé',
+  };
+  readonly count = signal(1);
+  readonly notice = signal('');
   async reload() {
     const id = ++this.revision;
     try {
@@ -123,6 +134,10 @@ export class Classroom implements OnDestroy {
         '/quiz/library/' + encodeURIComponent(this.session.studentRef()!),
       );
       if (id === this.revision) this.papers.set(list);
+      const info = await this.api.get<{ code: string; label: string; reason: string }>(
+        '/quiz/level/' + encodeURIComponent(this.session.studentRef()!),
+      );
+      if (id === this.revision) this.level.set(info);
       if (this.tab() === 'progress') this.skills.set(await this.progress.skills());
     } catch (e) {
       this.error.set(String(e));
@@ -147,16 +162,22 @@ export class Classroom implements OnDestroy {
     if (this.busy()) return;
     this.busy.set(true);
     this.error.set(null);
-    this.status.set('Préparation de l’exercice…');
+    this.avatar()?.resumeAudio();
+    this.notice.set('');
+    this.status.set('Préparation de l’épreuve…');
     try {
       const r = await this.chat.send({
-        classroomAction: "generate_exercise",
-        message: 'Génère un exercice adapté à mon niveau sur les équations du premier degré.',
+        classroomAction: 'generate_exercise',
+        message: `Génère ${this.count()} exercices adaptés à mon niveau sur les équations du premier degré.`,
       });
       this.source.set(r.source);
       await this.reload();
       if (!r.exercise) throw Error('Aucun exercice reçu. Vérifie P2.');
-      this.turns.update((t) => [...t, { id: this.nextTurnId++, role: 'teacher', steps: r.steps }]);
+      const id = this.nextTurnId++;
+      this.notice.set(r.steps[0]?.speech || '');
+      this.turns.update((t) => [...t, { id, role: 'teacher', steps: r.steps }]);
+      this.status.set('');
+      await this.playSteps(id, r.steps);
     } catch (e) {
       this.error.set(String(e));
     } finally {
@@ -197,7 +218,7 @@ export class Classroom implements OnDestroy {
           },
         ];
         if (!check.correct) {
-          steps.push(...r.steps.filter(s => s.speech.trim() !== check.feedback.trim()));
+          steps.push(...r.steps.filter((s) => s.speech.trim() !== check.feedback.trim()));
           const solution = r.math?.solutions_latex?.join(', ');
           if (solution)
             steps.push({
@@ -349,28 +370,38 @@ export class Classroom implements OnDestroy {
       };
 
       recorder.onstop = () => {
-        const actualType = recorder.mimeType || this.audioChunks[0]?.type || 'audio/webm';
+  console.log('[STT] onstop déclenché');
+  console.log('[STT] Chunks:', this.audioChunks.length);
 
-        const audio = new Blob(this.audioChunks, {
-          type: actualType,
-        });
+  const actualType =
+    recorder.mimeType || this.audioChunks[0]?.type || 'audio/webm';
 
-        this.audioChunks = [];
-        this.mediaRecorder = null;
-        this.stopMicrophoneTracks();
-        this.recording.set(false);
+  const audio = new Blob(this.audioChunks, {
+    type: actualType,
+  });
 
-        if (this.destroyed) return;
+  console.log('[STT] MIME:', actualType);
+  console.log('[STT] Taille:', audio.size);
 
-        if (!audio.size) {
-          this.voiceStatus.set('Aucun son enregistré.');
-          return;
-        }
+  this.audioChunks = [];
+  this.mediaRecorder = null;
+  this.stopMicrophoneTracks();
+  this.recording.set(false);
 
-        const extension = this.getAudioExtension(actualType);
+  if (this.destroyed) return;
 
-        void this.transcribeRecording(audio, `recording.${extension}`);
-      };
+  if (!audio.size) {
+    console.error('[STT] Blob audio vide');
+    this.voiceStatus.set('Aucun son enregistré.');
+    return;
+  }
+
+  const extension = this.getAudioExtension(actualType);
+
+  console.log('[STT] Appel transcribeRecording');
+
+  void this.transcribeRecording(audio, `recording.${extension}`);
+};
 
       recorder.start();
       this.recording.set(true);
@@ -384,29 +415,39 @@ export class Classroom implements OnDestroy {
   }
 
   private async transcribeRecording(audio: Blob, filename: string): Promise<void> {
-    this.transcribing.set(true);
-    this.voiceStatus.set('Transcription en cours…');
+  console.log('[STT] Audio reçu :', audio.size, audio.type, filename);
 
-    try {
-      const response = await this.speech.transcribe(audio, filename);
+  this.transcribing.set(true);
+  this.voiceStatus.set('Transcription en cours…');
 
-      const recognizedText = response.text.trim();
+  try {
+    const response = await this.speech.transcribe(audio, filename);
+    
 
-      if (!recognizedText) {
-        this.voiceStatus.set('Aucune parole reconnue.');
-        return;
-      }
+    console.log('[STT] Réponse complète :', response);
+console.log('[STT] Texte :', response.text);
 
-      this.message.update((current) => [current.trim(), recognizedText].filter(Boolean).join(' '));
+    const recognizedText = response.text.trim();
 
-      this.voiceStatus.set('Texte reconnu. Tu peux le corriger puis envoyer.');
-    } catch (err: unknown) {
-      this.voiceStatus.set(err instanceof Error ? err.message : 'La transcription a échoué.');
-    } finally {
-      this.transcribing.set(false);
+    if (!recognizedText) {
+      this.voiceStatus.set('Aucune parole reconnue.');
+      return;
     }
-  }
 
+    this.message.update((current) =>
+      [current.trim(), recognizedText].filter(Boolean).join(' ')
+    );
+
+    console.log('[STT] Message actualisé :', this.message());
+
+    this.voiceStatus.set('Texte reconnu. Tu peux le corriger puis envoyer.');
+  } catch (err: unknown) {
+    console.error('[STT] Erreur :', err);
+    this.voiceStatus.set(err instanceof Error ? err.message : 'La transcription a échoué.');
+  } finally {
+    this.transcribing.set(false);
+  }
+}
   private getAudioExtension(mimeType: string): string {
     const type = mimeType.split(';')[0].toLowerCase();
 
@@ -564,7 +605,7 @@ export class Classroom implements OnDestroy {
       for (let index = 0; index < steps.length; index++) {
         if (playbackId !== this.playbackId) return;
 
-        const step = steps[index];
+        const step = { ...steps[index], speech: spokenMath(steps[index].speech) };
         this.caption.set(step.speech);
 
         this.activeStepIndex.set(index);

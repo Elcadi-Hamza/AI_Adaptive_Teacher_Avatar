@@ -8,7 +8,7 @@ def test_direct_conversation(monkeypatch):
     def chat(**kwargs):
         calls.append(kwargs)
         return SimpleNamespace(message=SimpleNamespace(content='{"speech":"Très bien, merci !"}'))
-    monkeypatch.setattr(conversation_agent.ollama, "chat", chat)
+    monkeypatch.setattr(conversation_agent.llm, "chat", chat)
     result = teacher_graph.invoke({"question": "Ça va ?", "classroom_action": "conversation",
         "history": [{"role": "user", "content": "Bonjour"}], "last_score": 80})
     assert len(calls) == 1
@@ -23,15 +23,15 @@ def test_supervisor_conversation(monkeypatch):
                     '{"speech":"On peut faire une pause."}'])
     def chat(**kwargs):
         return SimpleNamespace(message=SimpleNamespace(content=next(answers)))
-    monkeypatch.setattr(conversation_agent.ollama, "chat", chat)
+    monkeypatch.setattr(conversation_agent.llm, "chat", chat)
     result = teacher_graph.invoke({"question": "Je suis fatigué."})
     assert result["steps"][0]["speech"] == "On peut faire une pause."
 
 
-def test_unavailable_ollama(monkeypatch):
+def test_unavailable_provider(monkeypatch):
     def offline(**kwargs):
         raise ConnectionError()
-    monkeypatch.setattr(conversation_agent.ollama, "chat", offline)
+    monkeypatch.setattr(conversation_agent.llm, "chat", offline)
     result = teacher_graph.invoke({"question": "Bonjour", "classroom_action": "conversation"})
     assert result["error_code"] == "conversation_failed"
     assert not result.get("steps")

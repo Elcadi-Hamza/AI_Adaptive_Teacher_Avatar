@@ -386,3 +386,42 @@ app-classroom .room {
     transform: none;
   }
 }
+
+.room {
+  .tier {
+    background: #edf6f0;
+    border-left: 4px solid #267059;
+    padding: 14px;
+    border-radius: 10px;
+    color: #194738;
+    line-height: 1.55;
+  }
+  .tier div {
+    padding: 5px 10px;
+  }
+  .chosen {
+    background: #17533f;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0;
+  }
+  .amount select {
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: white;
+    color: #173e32;
+  }
+  @media (max-width: 640px) {
+    aside.discussion {
+      top: 42%;
+      bottom: 100px;
+      padding: 12px;
+    }
+  }
+}

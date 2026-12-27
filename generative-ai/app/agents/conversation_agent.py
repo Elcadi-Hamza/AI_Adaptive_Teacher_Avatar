@@ -1,10 +1,9 @@
 """Short spoken dialogue for the classroom. No board actions or grading."""
 from typing import Literal
 
-import ollama
+from app import llm
 from pydantic import BaseModel, Field
 
-from app.config.settings import settings
 
 
 class Reply(BaseModel):
@@ -33,7 +32,7 @@ def conversation_node(state):
             messages.append({"role": turn["role"], "content": str(turn.get("content", ""))[:700]})
     messages.append({"role": "user", "content": state["question"]})
     try:
-        result = ollama.chat(model=settings.ollama_model, messages=messages,
+        result = llm.chat(model=llm.model_name(), messages=messages,
                              format=Reply.model_json_schema(),
                              options={"temperature": 0.55, "num_predict": 256})
         reply = Reply.model_validate_json(result.message.content)

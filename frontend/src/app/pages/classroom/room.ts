@@ -516,6 +516,9 @@ export function classroom(stage, board, teacher) {
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
+  const home = person.position.clone();
+  let talking = false,
+    closeUp = 0;
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (document.hidden || !dirty) return;
@@ -540,15 +543,38 @@ export function classroom(stage, board, teacher) {
     );
     camera.fov = (2 * Math.atan(height / (2 * Math.max(4, dist))) * 180) / pi;
     camera.updateProjectionMatrix();
+    closeUp += (Number(talking) - closeUp) * speed;
+    if (Math.abs(closeUp - Number(talking)) < 0.001) closeUp = Number(talking);
+    // Camera-local framing keeps the same portrait from every seat.
+    const small = stage.clientWidth <= 640;
+    const h = 2 * Math.tan((camera.fov * pi) / 360) * 2;
+    const center = new T.Vector3(
+      small ? 0 : -Math.min(225 / stage.clientWidth, 0.36) * h * camera.aspect,
+      (small ? 0.09 : -0.54) * h,
+      -2,
+    )
+      .applyQuaternion(camera.quaternion)
+      .add(camera.position);
+    person.position.copy(home).lerp(center, closeUp);
+    person.quaternion.identity().slerp(camera.quaternion, closeUp);
+    person.scale.setScalar(T.MathUtils.lerp(0.00355, (h * (small ? 0.76 : 2.08)) / 646, closeUp));
+    panel.visible = closeUp < 0.55;
     if (dirty) {
       css.render(overlay, camera);
-      dirty = eye.distanceTo(camera.position) > 0.0001 || look.distanceTo(target) > 0.0001;
+      dirty =
+        closeUp !== Number(talking) ||
+        eye.distanceTo(camera.position) > 0.0001 ||
+        look.distanceTo(target) > 0.0001;
     }
     r.render(scene, camera);
   }
   let raf = requestAnimationFrame(frame);
   return {
     setSeat,
+    discussion(on) {
+      talking = on;
+      dirty = true;
+    },
     desk(on) {
       if (on) {
         eye.set(col * 1.93 - 0.12, 1.46, 3.88 + row * 1.88);

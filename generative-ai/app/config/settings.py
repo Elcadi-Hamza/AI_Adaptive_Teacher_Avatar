@@ -1,6 +1,7 @@
+from typing import Literal
 from pathlib import Path
 
-from pydantic import field_validator
+from pydantic import field_validator, SecretStr, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +9,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
+
+    llm_provider: Literal["groq", "ollama"] = "groq"
+    groq_api_key: SecretStr = SecretStr("")
+    groq_model: str = "openai/gpt-oss-20b"
+    groq_timeout: float = Field(default=45, gt=0)
 
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:4b"

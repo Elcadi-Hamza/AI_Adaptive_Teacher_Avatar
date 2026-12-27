@@ -2,10 +2,9 @@ from pathlib import Path
 import re
 import unicodedata
 
-import ollama
+from app import llm
 
 from app.agents.assessment_agent import AssessmentAgent
-from app.config.settings import settings
 from app.core.schemas import (
     ExerciseRequest,
     GeneratedExercise
@@ -20,7 +19,7 @@ class ExerciseGenerator:
 
     def __init__(self):
 
-        self.model = settings.ollama_model
+        self.model = llm.model_name()
 
         self.prompt = Path(
             "app/prompts/exercise.txt"
@@ -36,7 +35,7 @@ class ExerciseGenerator:
             .replace("{difficulty}", request.difficulty)
         )
 
-        response = ollama.chat(
+        response = llm.chat(
             model=self.model,
             messages=[
                 {

@@ -303,3 +303,23 @@ def quiz_library(student_ref: str, db: Session = Depends(get_db)):
                     if marks and len(marks)==len(quiz.questions) else None)
         items.append(item)
     return items
+
+
+def recommended_level(db, student_id):
+    row = (db.query(Progress).filter(Progress.student_id == student_id,
+           Progress.score.isnot(None)).order_by(Progress.created_at.desc(), Progress.id.desc()).first())
+    code = (row.next_difficulty or row.difficulty) if row else "beginner"
+    labels = {"beginner": "1 · Débutant", "intermediate": "2 · Intermédiaire", "advanced": "3 · Avancé"}
+    if code not in labels:
+        code = "beginner"
+    reason = (f"Ton dernier score enregistré est de {row.score:g} sur 100."
+              if row else "On commence par un diagnostic pour situer ton niveau.")
+    return {"code": code, "label": labels[code], "reason": reason}
+
+
+@router.get("/level/{student_ref}")
+def student_level(student_ref: str, db: Session = Depends(get_db)):
+    student = resolve_student(db, student_ref)
+    if not student:
+        raise HTTPException(404, "Élève introuvable.")
+    return recommended_level(db, student.id)

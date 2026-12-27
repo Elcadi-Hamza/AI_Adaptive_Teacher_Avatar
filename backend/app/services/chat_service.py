@@ -15,7 +15,8 @@ from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
 from app.api.routes.progress import get_skill_summary, record_progress
-from app.api.routes.quizzes import _quiz_out, generate_quiz
+from app.api.routes.quizzes import _quiz_out, generate_quiz, recommended_level
+from app.class_scope import allowed, REFUSAL, plain
 from app.models.chat import ChatMessage
 from app.models.progress import Progress
 from app.models.quiz import Quiz, QuizQuestion, QuizAttempt
@@ -130,6 +131,21 @@ async def _perceive(inp: ChatInput):
 
 
 # ----------------------------------------------------------------- prepare
+def sheet_size(message):
+    words = "zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt".split()
+    quantities = r"-?\d+|une|" + "|".join(words)
+    match = re.search(r"(?<!\w)(" + quantities + r")\s+(?:petits? |nouveaux? )?(?:exer?cices?|exos?|questions?|equations?|problemes?|qcm)\b", plain(message))
+    if not match:
+        return 3 if re.search(r"\b(?:plusieurs|des|quelques) (?:exer?cices|exos|questions|equations)\b", plain(message)) else 1
+    value = match[1]
+    if len(value) > 10:
+        raise HTTPException(422, "Choisis entre 1 et 10 exercices par épreuve.")
+    n = words.index(value) if value in words else 1 if value == "une" else int(value)
+    if not 1 <= n <= 10:
+        raise HTTPException(422, "Choisis entre 1 et 10 exercices par épreuve.")
+    return n
+
+
 def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Context:
     student = resolve_student(db, inp.student_id)
     if student is None and AUTO_CREATE_STUDENTS:
@@ -173,7 +189,15 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
             equation = equation or lesson.get("equation", "")
 
     # intent hint (P2's supervisor can overrule it)
-    if request == "similar":
+    if not allowed(message, bool(equation or question or request or _is_greeting(message))):
+        intent = "out_of_scope"
+        equation = ""
+        request = None
+    elif not question and inp.student_answer is None and re.search(
+        r"\b(?:exer?cices?|exos?|epreuve|qcm|quiz)\b|(?:genere|donne|prepare|cree).*?(?:equations|questions|problemes)", plain(message)
+    ) and (not equation or re.search("genere|donne|prepare|cree", plain(message))):
+        intent = "generate_exercise"
+    elif request == "similar":
         intent = "generate_exercise"
     elif request == "clarify":
         intent = "clarify"
@@ -223,6 +247,14 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
     topic = question["topic"] if question else (
         "equations du second degré" if kind == "quadratic" else "equations du premier degré")
     difficulty = question["difficulty"] if question else student_context["difficulty"]
+
+    if intent == "generate_exercise":
+        student_context["level"] = recommended_level(db, student.id)
+        difficulty = student_context["level"]["code"]
+        student_context["difficulty"] = difficulty
+        student_context["size"] = sheet_size(message)
+        if re.search(r"second|quadrati|2e|2eme|deuxieme", plain(message)):
+            topic = "equations du second degré"
 
     skill_scores = []
     skill_level = None
@@ -305,7 +337,7 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
         p2_payload["classroom_action"] = "conversation"
     elif question and intent == "check_answer":
         p2_payload["classroom_action"] = "evaluate_answer"
-    elif intent == "generate_exercise" and inp.classroom_action == "generate_exercise":
+    elif intent == "generate_exercise":
         p2_payload["classroom_action"] = "generate_exercise"
     p2_payload = {k: v for k, v in p2_payload.items() if v is not None}
 
@@ -429,6 +461,8 @@ def _store_p2_exercise(db: Session, ctx: Context, ex: dict):
     difficulty = ex.get("difficulty")
     if difficulty not in ("beginner", "intermediate", "advanced"):
         difficulty = ctx.difficulty
+    if difficulty != ctx.difficulty or ("second" in ctx.topic and solved["equation_type"] != "quadratic"):
+        return None
     quiz = Quiz(
         student_id=ctx.student.id, session_ref=ctx.session_ref,
         topic=str(ex.get("concept") or ctx.topic)[:100], difficulty=difficulty,
@@ -454,19 +488,21 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
         exercise_out = _store_p2_exercise(db, ctx, raw_ex)
         if exercise_out is None:
             p2_exercise_bad = True
-            warnings.append("p2_exercise_unsolvable")
+            warnings.append("p2_exercise_rejected")
 
     avatar = None if p2_exercise_bad else behavior.adapt_p2_result(p2_raw, ctx.assessment)
     steps = _normalize_steps(avatar)
     source = "p2"
 
+    if ctx.intent == "generate_exercise" and not exercise_out:
+        steps = None
     if steps is None:                        # P3's local teacher answers
         if p2_raw is not None and not p2_exercise_bad:
             code = p2_raw.get("error_code")
             warnings.append(f"p2_error: {code}" if code else "p2_invalid_response")
         if (ctx.intent == "generate_exercise" or p2_exercise_bad) and exercise_out is None:
             exercise_out = generate_quiz(
-                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=1, difficulty=ctx.difficulty, topic=ctx.topic),
+                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=ctx.student_context.get("size", 1), difficulty=ctx.difficulty, topic=ctx.topic),
                 db=db,
             )
             ctx.agent_input["intent_hint"] = "generate_exercise"
@@ -477,6 +513,26 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
 
     intent = avatar.get("intent") or ctx.intent
     next_action = avatar.get("next_action")
+    if ctx.intent == "out_of_scope":
+        source, intent = "local", ctx.intent
+        steps = [AvatarStep(id=1, speech=REFUSAL, gesture="nod", emotion="friendly")]
+        next_action = None
+    if exercise_out and ctx.intent == "generate_exercise":
+        level = ctx.student_context["level"]
+        n = len(exercise_out.questions)
+        intro = f"Niveau {level['label'].replace(' · ', ', ')}. {level['reason']} "
+        aims = {
+            "beginner": ("isoler une inconnue", "utiliser la racine carrée"),
+            "intermediate": ("regrouper les termes en x", "factoriser un trinôme"),
+            "advanced": ("résoudre des équations avec fractions ou parenthèses", "utiliser le discriminant"),
+        }
+        if source == "local":
+            goal = aims[level["code"]][int("second" in ctx.topic)]
+            intro += f"On va travailler un objectif précis, {goal}. "
+        intro += f"Ta feuille de {n} exercice{'s' if n > 1 else ''} est prête dans Exercices."
+        steps = [AvatarStep(id=1, speech=intro, emotion="encouraging", gesture="nod")] + (
+            [step.model_copy(update={"id": i}) for i, step in enumerate(steps, 2)] if n == 1 else [])
+        intent = "generate_exercise"
 
     if ctx.question and ctx.assessment is not None:
         qid = ctx.question["question_id"]
@@ -550,7 +606,7 @@ async def handle_chat(db: Session, inp: ChatInput) -> ChatResponse:
     await run_in_threadpool(db.commit)
 
     p2_result = None
-    if ctx.intent != "invalid_equation":
+    if ctx.intent not in {"invalid_equation", "out_of_scope"} and (ctx.intent != "generate_exercise" or ctx.student_context.get("size", 1) == 1):
         try:
             p2_result = await p2_client.run_workflow(ctx.p2_payload)
         except p2_client.P2Error as e:

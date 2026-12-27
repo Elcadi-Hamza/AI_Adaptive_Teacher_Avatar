@@ -16,6 +16,8 @@ _SPOKEN = [
 
 def speakable(text: str) -> str:
     """Make a sentence easy to read aloud by the TTS."""
+    # Preserve slash-prefixed commands for the avatar's math reader.
+    text = re.sub(r"/(sqrt|qdrt|d?frac|tfrac)\b", lambda m: "\\" + m[1], text)
     for old, new in _SPOKEN:
         text = text.replace(old, new)
     return re.sub(r"\s+", " ", text).strip()
