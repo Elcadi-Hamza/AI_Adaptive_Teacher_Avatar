@@ -23,7 +23,7 @@
       ></div>
     }
   </div>
-  @if (!current()) {
+  @if (!current() && tab() !== 'chat') {
     <div class="tools">
       <button (click)="seating.set(!seating())">▦　Place {{ seat() }} ⌄</button
       ><button (click)="zoom.set(!zoom())">⛶　Tableau</button>
@@ -78,14 +78,31 @@
   }
   @if (tab() === 'quiz' && !current()) {
     <aside>
-      <h2>Mes exercices</h2>
-      <button class="primary" (click)="generate()" [disabled]="busy()">
-        ＋ Demander un exercice au professeur
-      </button>
+      <h2>Mes épreuves</h2>
+      @if (level(); as l) {
+        <p class="tier">Niveau {{ l.label }}<br />{{ l.reason }}</p>
+      }
+      <label class="amount"
+        >Exercices par feuille
+        <select
+          #quantity
+          [disabled]="busy()"
+          [value]="count()"
+          (change)="count.set(+quantity.value)"
+        >
+          @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
+            <option [value]="n">{{ n }}</option>
+          }
+        </select>
+      </label>
+      <button class="primary" (click)="generate()" [disabled]="busy()">＋ Créer une épreuve</button>
+      @if (notice()) {
+        <p role="status">{{ notice() }}</p>
+      }
       @for (p of papers(); track p.quiz_id) {
         <button class="card" [disabled]="busy()" (click)="openPaper(p)">
-          <b>{{ p.topic }} · #{{ p.quiz_id }}</b
-          ><br />{{ p.questions.length }} question(s) · {{ p.difficulty }}<br /><em>{{
+          <b>Épreuve #{{ p.quiz_id }} · {{ p.topic }}</b
+          ><br />{{ p.questions.length }} exercice(s) · {{ levels[p.difficulty] }}<br /><em>{{
             p.mark === null ? (p.answered ? 'En cours' : 'À faire') : p.mark + ' / 100 · Refaire'
           }}</em>
         </button>
@@ -97,11 +114,11 @@
   @if (current(); as p) {
     <section class="paper">
       <button class="exit" [disabled]="busy()" (click)="closePaper()">Retour ×</button>
-      <h2>Feuille de réponses · {{ p.quiz_id }}</h2>
+      <h2>Épreuve #{{ p.quiz_id }} · {{ levels[p.difficulty] }}</h2>
       <p>Choisis une option ou écris ta réponse.</p>
       @for (q of p.questions; track q.question_id) {
         <fieldset [disabled]="busy() || done.has(q.question_id)">
-          <legend>Question {{ q.position }}</legend>
+          <legend>Exercice {{ q.position }}</legend>
           <div [innerHTML]="renderLatex(q.equation_latex)"></div>
           @for (opt of q.options; track opt) {
             <button
@@ -131,13 +148,27 @@
   @if (tab() === 'progress') {
     <aside>
       <h2>Ma progression</h2>
+      @if (level(); as l) {
+        <section class="tier">
+          <b>Niveau recommandé · {{ l.label }}</b>
+          <p>{{ l.reason }}</p>
+          @for (code of ['beginner', 'intermediate', 'advanced']; track code) {
+            <div [class.chosen]="l.code === code">
+              {{ $index + 1 }} · {{ levels[code] }} {{ l.code === code ? '✓' : '' }}
+            </div>
+          }
+        </section>
+      }
       @for (s of skills(); track s.skill) {
         <article>
           <b>{{ s.topic || s.skill }}</b>
           <p>{{ s.mastery_level }} · {{ s.attempts }} tentative(s)</p>
           <progress max="100" [value]="s.last_score || 0"></progress> {{ s.last_score ?? '—' }} /
           100
-          <p>Prochain niveau · {{ s.next_difficulty || s.difficulty }}</p>
+          <p>
+            Prochain niveau ·
+            {{ levels[s.next_difficulty || s.difficulty || ''] || 'À déterminer' }}
+          </p>
         </article>
       } @empty {
         Termine un exercice pour suivre ta progression.

@@ -4,7 +4,11 @@ from typing import Any, Protocol
 from langgraph.graph import StateGraph, START, END
 
 from app.agents.state import TeacherState
-from app.agents.conversation_agent import conversation_node
+from app.agents import conversation_agent
+from app.class_scope import allowed, REFUSAL, RULE
+
+conversation_agent.SYSTEM += "\n" + RULE
+conversation_node = conversation_agent.conversation_node
 from app.agents.supervisor import SupervisorAgent
 from app.agents.teacher_agent import TeacherAgent
 from app.agents.assessment_agent import AssessmentAgent
@@ -79,6 +83,9 @@ def configure_knowledge_agent(agent: KnowledgeAgentPort) -> None:
     knowledge_agent = agent
 
 def supervisor_node(state: TeacherState):
+    if not allowed(state.get("question", ""), bool(state.get("equation") or state.get("student_answer"))):
+        return {"intent": "conversation", "supervisor_decision": {"intent": "conversation", "blocked": True},
+                "steps": [{"id": 1, "speech": REFUSAL, "emotion": "friendly", "gesture": "nod", "board_action": None}]}
     # Explicit exercise UI actions have a known destination. Free chat still uses the supervisor.
     action = state.get("classroom_action")
     if action == "clarify" and not state.get("student_answer"):
@@ -284,6 +291,8 @@ def progress_node(state: TeacherState):
 
 def route_intent(state: TeacherState):
 
+    if state.get("supervisor_decision", {}).get("blocked"):
+        return "end"
     intent = state["intent"]
     if intent == "error":
         return "error"

@@ -1,7 +1,6 @@
 from pathlib import Path
-import ollama
+from app import llm
 
-from app.config.settings import settings
 from app.core.schemas import TeacherResponse
 
 
@@ -12,7 +11,7 @@ class TeacherAgent:
 
     def __init__(self):
 
-        self.model = settings.ollama_model
+        self.model = llm.model_name()
 
         self.prompt_template = PROMPT_PATH.read_text(
             encoding="utf-8"
@@ -46,7 +45,7 @@ class TeacherAgent:
             retrieved_context=context
         )
 
-        response = ollama.chat(
+        response = llm.chat(
             model=self.model,
             messages=[
                 {

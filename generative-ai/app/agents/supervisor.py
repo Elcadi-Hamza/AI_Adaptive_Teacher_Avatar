@@ -1,9 +1,8 @@
 
 from pathlib import Path
 
-import ollama
+from app import llm
 
-from app.config.settings import settings
 from app.core.schemas import SupervisorDecision
 
 
@@ -14,7 +13,7 @@ class SupervisorError(RuntimeError):
 class SupervisorAgent:
 
     def __init__(self):
-        self.model = settings.ollama_model
+        self.model = llm.model_name()
 
         self.prompt = Path(
             "app/prompts/supervisor.txt"
@@ -53,7 +52,7 @@ class SupervisorAgent:
         )
 
         try:
-            response = ollama.chat(
+            response = llm.chat(
                 model=self.model,
                 messages=[
                     {

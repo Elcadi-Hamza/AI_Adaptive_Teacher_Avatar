@@ -2,6 +2,7 @@
 langgraph
 
 # LLM
+groq>=0.31.0
 ollama
 
 # RAG
