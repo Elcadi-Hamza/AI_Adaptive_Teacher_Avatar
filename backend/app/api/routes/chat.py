@@ -24,6 +24,7 @@ async def chat(data: ChatRequest, db: Session = Depends(get_db)):
         equation=data.equation,
         student_answer=data.student_answer,
         question_id=data.question_id,
+        classroom_action=data.classroom_action,
     ))
 
 

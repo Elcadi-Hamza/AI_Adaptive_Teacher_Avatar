@@ -1,6 +1,17 @@
-## P1 — Deep Learning & Speech Processing
+# P1 — Deep Learning & Speech Processing
 
-### Sprint 1 — Setup & Proof of Concept
+## Table of Contents
+
+- [Sprint 1: Setup and Proof of Concept](#sprint-1-setup-and-proof-of-concept)
+- [Sprint 2: MVP API Integration](#sprint-2-mvp-api-integration)
+  - [Pix2Tex Fine-tuning](#pix2tex-fine-tuning)
+- [Sprint 3: Model Publication and Optimization](#sprint-3-model-publication-and-optimization)
+  - [Performance Optimization and Multimodal Validation](#performance-optimization-and-multimodal-validation)
+- [Sprint 4: Final OCR Benchmark and MVP Integration](#sprint-4-final-ocr-benchmark-and-mvp-integration)
+  - [Final OCR Model Selection](#final-ocr-model-selection)
+  - [Run the API with Screen2Tex](#run-the-api-with-screen2tex)
+
+## Sprint 1: Setup and Proof of Concept
 
 Implementation and validation of the multimodal perception and speech synthesis modules using pretrained models running locally on CPU.
 
@@ -12,7 +23,7 @@ Implementation and validation of the multimodal perception and speech synthesis 
 - Faster-Whisper Base (INT8) — Speech-to-Text
 - Piper TTS (SIWIS Medium) — Text-to-Speech
 
-### Current Progress
+### Sprint 1 Progress
 
 - [x] Python virtual environment setup
 - [x] Pix2Tex proof of concept
@@ -70,7 +81,7 @@ Dataset preparation, OCR model adaptation, performance evaluation and integratio
 
 
 
-## Sprint 2 — MVP API Integration
+## Sprint 2: MVP API Integration
 
 The perception and speech modules are exposed as an
 independent FastAPI service running locally on CPU.
@@ -111,7 +122,7 @@ python deep-learning/tests/smoke_test.py
 ```
 
 
-## Sprint 2 — Pix2Tex Fine-tuning
+### Pix2Tex Fine-tuning
 
 A synthetic dataset of 5,000 mathematical equations was
 generated and expanded to 9,000 images through training-only
@@ -120,7 +131,7 @@ data augmentation.
 The Pix2Tex decoder was fine-tuned on Google Colab GPU,
 while the encoder remained frozen.
 
-### Final Test Results
+#### Final Test Results
 
 | Metric | Baseline | Fine-tuned |
 |---|---:|---:|
@@ -128,7 +139,7 @@ while the encoder remained frozen.
 | CER | 156.34% | 13.92% |
 | CPU Inference | 1.602 s | 1.071 s |
 
-### OCR Model Configuration
+#### OCR Model Configuration
 
 The pretrained model is used by default.
 
@@ -141,7 +152,7 @@ $env:OCR_MAX_TOKENS = "64"
 
 Restart the P1 API after changing the configuration.
 
-### Limitations
+#### Limitations
 
 Evaluation was primarily performed on synthetic equations.
 Further testing on handwritten and photographed equations
@@ -149,7 +160,7 @@ is required before general deployment.
 
 
 
-## Sprint 3 — Model Publication & Reproducibility
+## Sprint 3: Model Publication and Optimization
 
 The fine-tuned Pix2Tex checkpoint is versioned using Git LFS.
 
@@ -185,15 +196,15 @@ The pretrained Pix2Tex model remains the default OCR model. The fine-tuned check
 
 
 
-## Sprint 3 — Performance Optimization & Multimodal Validation
+### Performance Optimization and Multimodal Validation
 
-### OCR Error Analysis
+#### OCR Error Analysis
 
 An evaluation of 500 validation images identified 146 incorrect predictions with the fine-tuned model using standard preprocessing.
 
 The main error patterns were digit substitutions, missing equality signs, unexpected LaTeX commands and incomplete equations.
 
-### OCR Preprocessing Optimization
+#### OCR Preprocessing Optimization
 
 The inference preprocessing was aligned with the image preparation used during training.
 
@@ -207,7 +218,7 @@ Results obtained on 500 synthetic validation images.
 
 The pretrained OCR model remains the default because the optimized configuration still shows limitations on the independent POC images.
 
-### Experimental OCR Configuration
+#### Experimental OCR Configuration
 
 ```powershell
 $env:OCR_CHECKPOINT = (Resolve-Path "deep-learning/models/pix2tex/pix2tex_finetuned_best.pth").Path
@@ -215,7 +226,7 @@ $env:OCR_PREPROCESS = "training"
 $env:OCR_MAX_TOKENS = "64"
 ```
 
-### Speech Performance
+#### Speech Performance
 
 Faster-Whisper was evaluated with different beam sizes using repeated benchmarks.
 
@@ -231,7 +242,7 @@ The beam size can be configured through `STT_BEAM_SIZE`.
 
 Piper achieved a mean warm latency of 0.677 s in the final benchmark.
 
-### Multimodal Validation
+#### Multimodal Validation
 
 The complete P1 perception and speech pipeline was successfully tested using an equation image, a spoken student question and a simulated teacher response.
 
@@ -244,7 +255,7 @@ The complete P1 perception and speech pipeline was successfully tested using an 
 
 All functional checks passed. The teacher response was predefined, and real agentic integration remains to be validated. Further investigation of multimodal latency and generalization to real-world images is required.
 
-### Reproduce the Tests
+#### Reproduce the Tests
 
 ```powershell
 python deep-learning/tests/smoke_test.py
@@ -253,7 +264,7 @@ python deep-learning/evaluation/benchmark_speech.py --runs 5 --label baseline
 ```
 
 
-## Sprint 4 — Final OCR Benchmark & MVP Integration
+## Sprint 4: Final OCR Benchmark and MVP Integration
 
 Three OCR models were evaluated on an external dataset
 containing 24 images: 8 digital, 8 photographed and
@@ -325,3 +336,43 @@ The external dataset contains only eight distinct equations
 across three image modalities. Handwritten recognition
 remains limited to 37.5% exact match with Pix2Text.
 Further validation is required on larger unseen datasets.
+
+
+### Final OCR Model Selection
+
+Screen2Tex Student 104M was selected as the recommended MVP OCR engine following the external benchmark.
+
+- 104.4M parameters, ONNX INT8, CPU inference.
+- Exact Match: 91.67% (22/24).
+- Digital: 100%, photographed: 100%, handwritten: 75%.
+- CER: 2.22%.
+- Mean inference latency: 0.989 s.
+- Model license: CC BY-NC-SA 4.0 (non-commercial).
+
+Model: https://huggingface.co/wei2hu0/screen2tex-student-104m
+
+The API supports three configurable OCR engines: `screen2tex` (recommended), `pix2text` (alternative), and `pix2tex` (pretrained or fine-tuned experimental model). Pix2Tex remains the default for backward compatibility.
+
+### Run the API with Screen2Tex
+
+Use the environment installed with `requirements-pix2text.txt`.
+
+```powershell
+$altPython = "$env:LOCALAPPDATA\venvs\ai_teacher_ocr_alt\Scripts\python.exe"
+$env:OCR_ENGINE = "screen2tex"
+$env:OCR_MAX_TOKENS = "64"
+& $altPython -m uvicorn p1_api.main:app --app-dir deep-learning --port 8001
+```
+
+The model weights are automatically downloaded from Hugging Face when no custom model directory is configured.
+
+### Final Multimodal Validation
+
+| Component | Processing Time |
+|---|---:|
+| OCR | 1.817 s |
+| STT | 2.474 s |
+| TTS | 0.930 s |
+| Total latency | 5.263 s |
+
+All smoke tests and the simulated multimodal test passed. The external OCR benchmark contains eight distinct equations across three modalities; broader generalization and live P2 integration still require validation.

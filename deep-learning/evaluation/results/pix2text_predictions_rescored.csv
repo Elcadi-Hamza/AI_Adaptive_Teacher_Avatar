@@ -1,0 +1,49 @@
+configuration,id,category,modality,expected,prediction,correct,edit_distance,reference_length,inference_time_s
+pix2text_original,linear_01,linear,digital,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,1.400394
+pix2text_original,linear_02,linear,digital,-7x+34=-15,- 7 x + 3 4 = - 1 5,1,0,10,1.396552
+pix2text_original,quadratic_01,quadratic,digital,2x^{2}+x-15=0,2 x ^ { 2 } + x - 1 5 = 0,1,0,11,2.131666
+pix2text_original,quadratic_02,quadratic,digital,3x^{2}-14x+8=0,3 x ^ { 2 } - 1 4 x + 8 = 0,1,0,12,1.501308
+pix2text_original,fraction_01,fraction,digital,\frac{7x-4}{5}=3,"\frac { 7 x \, - \, 4 } { 5 } = 3",1,0,16,1.673174
+pix2text_original,fraction_02,fraction,digital,\frac{3x+2}{4}-1=5,\frac { 3 x \; + \; 2 } { 4 } - \; 1 = 5,1,0,18,1.83365
+pix2text_original,radical_01,radical,digital,\sqrt{5x+11}=6,\sqrt { 5 x + 1 1 } = 6,1,0,14,1.429881
+pix2text_original,radical_02,radical,digital,\sqrt{2x-1}+2=9,\sqrt { 2 x - 1 } + 2 = 9,1,0,15,1.515237
+pix2text_original,linear_01,linear,photographed,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,1.57826
+pix2text_original,linear_02,linear,photographed,-7x+34=-15,- 7 x + 3 4 = - 1 5,1,0,10,1.113597
+pix2text_original,quadratic_01,quadratic,photographed,2x^{2}+x-15=0,2 x ^ { 2 } + x - 1 5 = 0,1,0,11,1.343455
+pix2text_original,quadratic_02,quadratic,photographed,3x^{2}-14x+8=0,3 x ^ { 2 } - 1 4 x + 8 = 0,1,0,12,1.458807
+pix2text_original,fraction_01,fraction,photographed,\frac{7x-4}{5}=3,\frac { 7 x - 4 } { 5 } = 3,1,0,16,1.508623
+pix2text_original,fraction_02,fraction,photographed,\frac{3x+2}{4}-1=5,\frac { 3 x + 2 } { 4 } - 1 = 5,1,0,18,1.887522
+pix2text_original,radical_01,radical,photographed,\sqrt{5x+11}=6,\sqrt { 5 x + 1 1 } = 6,1,0,14,1.797439
+pix2text_original,radical_02,radical,photographed,\sqrt{2x-1}+2=9,\sqrt { 2 x - 1 } + 2 = 9,1,0,15,1.530479
+pix2text_original,linear_01,linear,handwritten,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,1.008911
+pix2text_original,linear_02,linear,handwritten,-7x+34=-15,- 7 x + 3 y = - 1 5,0,1,10,1.259581
+pix2text_original,quadratic_01,quadratic,handwritten,2x^{2}+x-15=0,2 x ^ { 2 } + x - \Lambda S = 0,0,8,11,1.420893
+pix2text_original,quadratic_02,quadratic,handwritten,3x^{2}-14x+8=0,3 x ^ { 2 } - 2 4 x + 8 = 0,0,1,12,1.232022
+pix2text_original,fraction_01,fraction,handwritten,\frac{7x-4}{5}=3,\frac { 7 x - 4 } { 5 } = 3,1,0,16,1.53614
+pix2text_original,fraction_02,fraction,handwritten,\frac{3x+2}{4}-1=5,\frac { 3 x + 2 } { 4 } - 1 = 5,1,0,18,1.567716
+pix2text_original,radical_01,radical,handwritten,\sqrt{5x+11}=6,\sqrt { 5 x + 5 1 } = 6,0,1,14,0.894294
+pix2text_original,radical_02,radical,handwritten,\sqrt{2x-1}+2=9,\sqrt { 2 x - \Lambda + 2 } = 9,0,8,15,0.778765
+pix2text_cleaned_v2,linear_01,linear,digital,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,0.741901
+pix2text_cleaned_v2,linear_02,linear,digital,-7x+34=-15,- 7 x + 3 4 = - 1 5,1,0,10,0.681636
+pix2text_cleaned_v2,quadratic_01,quadratic,digital,2x^{2}+x-15=0,2 x ^ { 2 } + x - 1 5 = 0,1,0,11,2.583662
+pix2text_cleaned_v2,quadratic_02,quadratic,digital,3x^{2}-14x+8=0,3 x ^ { 2 } - 1 4 x + 8 = 0,1,0,12,1.856905
+pix2text_cleaned_v2,fraction_01,fraction,digital,\frac{7x-4}{5}=3,"\frac { 7 x \, - \, 4 } { 5 } = 3",1,0,16,1.887399
+pix2text_cleaned_v2,fraction_02,fraction,digital,\frac{3x+2}{4}-1=5,\frac { 3 x \; + \; 2 } { 4 } - \; 1 = 5,1,0,18,1.924018
+pix2text_cleaned_v2,radical_01,radical,digital,\sqrt{5x+11}=6,\sqrt { 5 x + \textbf { 1 1 } } = 6,0,9,14,1.665944
+pix2text_cleaned_v2,radical_02,radical,digital,\sqrt{2x-1}+2=9,\sqrt { 2 x - 1 } + 2 = 9,1,0,15,0.896868
+pix2text_cleaned_v2,linear_01,linear,photographed,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,0.777801
+pix2text_cleaned_v2,linear_02,linear,photographed,-7x+34=-15,- 7 x + 3 4 = - 1 5,1,0,10,0.909995
+pix2text_cleaned_v2,quadratic_01,quadratic,photographed,2x^{2}+x-15=0,2 x ^ { 2 } + x - 1 5 = 0,1,0,11,0.812013
+pix2text_cleaned_v2,quadratic_02,quadratic,photographed,3x^{2}-14x+8=0,3 x ^ { 2 } - 1 4 x + 8 = 0,1,0,12,0.928471
+pix2text_cleaned_v2,fraction_01,fraction,photographed,\frac{7x-4}{5}=3,\frac { 7 x - 4 } { 5 } = 3,1,0,16,1.71829
+pix2text_cleaned_v2,fraction_02,fraction,photographed,\frac{3x+2}{4}-1=5,\frac { 3 x + 2 } { 4 } - 1 = 5,1,0,18,1.102297
+pix2text_cleaned_v2,radical_01,radical,photographed,\sqrt{5x+11}=6,\sqrt { 5 x + { \bf 1 1 } } = 6,0,5,14,1.294337
+pix2text_cleaned_v2,radical_02,radical,photographed,\sqrt{2x-1}+2=9,\sqrt { 2 x - 1 } + 2 = 9,1,0,15,1.018123
+pix2text_cleaned_v2,linear_01,linear,handwritten,17x-23=79,1 7 x - 2 3 = 7 9,1,0,9,0.885284
+pix2text_cleaned_v2,linear_02,linear,handwritten,-7x+34=-15,- 7 x + 3 y = - 1 5,0,1,10,0.874007
+pix2text_cleaned_v2,quadratic_01,quadratic,handwritten,2x^{2}+x-15=0,2 x ^ { 2 } + x - \Delta 5 = 0,0,6,11,0.981874
+pix2text_cleaned_v2,quadratic_02,quadratic,handwritten,3x^{2}-14x+8=0,3 x ^ { 2 } - 2 4 x + 8 = 0,0,1,12,1.033856
+pix2text_cleaned_v2,fraction_01,fraction,handwritten,\frac{7x-4}{5}=3,\frac { 7 x - 4 } { 5 } = 3,1,0,16,0.929726
+pix2text_cleaned_v2,fraction_02,fraction,handwritten,\frac{3x+2}{4}-1=5,\frac { 3 x + 2 } { 4 } - 1 = 5,1,0,18,0.990479
+pix2text_cleaned_v2,radical_01,radical,handwritten,\sqrt{5x+11}=6,\sqrt { 5 x + 3 1 } = 6,0,1,14,0.856779
+pix2text_cleaned_v2,radical_02,radical,handwritten,\sqrt{2x-1}+2=9,\sqrt { 2 x - \Lambda + 2 } = 3,0,9,15,0.888334

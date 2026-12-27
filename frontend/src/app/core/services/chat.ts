@@ -20,6 +20,7 @@ export class Chat {
       equation: input.equation ?? null,
       student_answer: input.studentAnswer ?? null,
       question_id: input.questionId ?? null,
+      classroom_action: input.classroomAction,
     });
   }
 

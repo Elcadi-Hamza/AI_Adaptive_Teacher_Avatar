@@ -37,3 +37,352 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+@font-face {
+  font-family: Manrope;
+  src: url('/class/font.woff2');
+}
+@font-face {
+  font-family: Caveat;
+  src: url('/class/chalk.woff2');
+}
+app-classroom .room {
+  position: relative;
+  isolation: isolate;
+  height: calc(100dvh - 66px);
+  overflow: hidden;
+  background: #efe7d5;
+  font:
+    15px/1.5 Manrope,
+    Arial,
+    sans-serif;
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+  .teacher {
+    width: 480px;
+    height: 646px;
+    pointer-events: none !important;
+  }
+  app-avatar-host {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .board {
+    width: 1800px;
+    height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    color: ivory;
+    text-align: center;
+    font:
+      600 70px/1.15 Caveat,
+      cursive;
+  }
+  .board > div {
+    max-width: 1290px;
+    overflow: hidden;
+  }
+  .katex-display {
+    margin: 0.18em 0;
+  }
+  .chalk,
+  .gold {
+    color: #ffdc90;
+  }
+  .chalk {
+    font-size: 86px;
+    border-bottom: 4px solid;
+    border-radius: 5%;
+  }
+  strong {
+    font: 130px Caveat;
+  }
+  .board button {
+    font-size: 36px;
+    padding: 16px 35px;
+    border: 2px solid #ffffffac;
+    color: white;
+    background: #ffffff15;
+  }
+  &.flat .teacher {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28%;
+    height: 82%;
+  }
+  &.flat .board {
+    position: absolute;
+    top: 42%;
+    left: 60%;
+    transform: translate(-50%, -50%) scale(0.38);
+    background: #16483c;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+    box-sizing: border-box;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 700;
+    background: #fffef9;
+    border: 0;
+    border-radius: 32px;
+    padding: 11px 17px;
+    transition: filter 0.18s;
+  }
+  button:hover {
+    filter: brightness(0.92);
+  }
+  button:disabled {
+    opacity: 0.58;
+    cursor: wait;
+  }
+  .primary,
+  .pick {
+    background: #106353;
+    color: white;
+  }
+  .tools,
+  .source,
+  .notice {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .tools button,
+  .source,
+  .notice,
+  form,
+  .formula,
+  .subtitle,
+  aside,
+  .paper,
+  .zoom {
+    box-shadow: 0 5px 25px #25382d30;
+  }
+  .source {
+    left: auto;
+    right: 18px;
+    background: #fffef9ed;
+    padding: 9px 16px;
+    border-radius: 32px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .seats {
+    position: absolute;
+    top: 55px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 24px;
+    background: #fffef9;
+    border-radius: 18px;
+    z-index: 3;
+  }
+  .dock,
+  .notice {
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+  }
+  .dock {
+    bottom: 22px;
+    width: min(780px, 94%);
+    text-align: center;
+  }
+  form,
+  .formula {
+    display: flex;
+    background: #fffefa;
+    padding: 8px;
+    border-radius: 45px;
+    align-items: center;
+    gap: 4px;
+  }
+  form button:first-of-type,
+  form button:last-child {
+    font-size: 21px;
+  }
+  input {
+    min-width: 0;
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+  }
+  .formula {
+    width: 100%;
+    padding: 14px 26px;
+    margin-bottom: 6px;
+  }
+  .subtitle,
+  .notice {
+    background: #12342eea;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 22px;
+    margin: 8px auto;
+    max-height: 18vh;
+    overflow: auto;
+  }
+  .subtitle button,
+  .notice button {
+    background: transparent;
+    padding: 4px 9px;
+  }
+  .notice {
+    z-index: 6;
+    width: max-content;
+    max-width: 80%;
+    top: 12px;
+  }
+  aside,
+  .zoom,
+  .paper {
+    position: absolute;
+    overflow: auto;
+    border-radius: 23px;
+    background: #fffef9;
+    padding: 22px;
+    box-sizing: border-box;
+  }
+  aside {
+    top: 76px;
+    right: 18px;
+    width: min(415px, 94%);
+    bottom: 22px;
+  }
+  h2 {
+    font: 800 23px Manrope;
+    margin: 0 0 16px;
+  }
+  .discussion {
+    bottom: 109px;
+    scrollbar-width: thin;
+  }
+  article,
+  .card {
+    padding: 14px;
+    background: #eff3ee;
+    margin: 12px 0;
+    border-radius: 16px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+  .card {
+    display: block;
+    text-align: left;
+    width: 100%;
+    line-height: 1.85;
+  }
+  .card em {
+    color: #13705a;
+  }
+  .me {
+    background: #daeee4;
+    margin-left: 22px;
+  }
+  img {
+    width: 100%;
+    max-height: 160px;
+    object-fit: contain;
+  }
+  .paper,
+  .zoom {
+    inset: 5% 0;
+    margin: auto;
+    width: min(680px, 94%);
+    z-index: 4;
+    height: fit-content;
+    max-height: 89%;
+    padding: 32px;
+    background: repeating-linear-gradient(#fffdf5 0 29px, #dee6ef 29px 30px);
+    animation: arrive 0.7s ease-out;
+  }
+  .paper {
+    border-left: 9px solid #be8754;
+  }
+  .exit {
+    float: right;
+  }
+  .paper input {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid #257265;
+    margin: 10px 0;
+    color: #15477b;
+  }
+  fieldset {
+    border: 0;
+    border-top: 1px solid #91b0a0;
+    margin: 15px 0;
+    min-width: 0;
+    overflow: auto;
+  }
+  legend {
+    font-weight: 800;
+  }
+  fieldset button {
+    border: 1px solid #aec8bd;
+    margin: 4px;
+  }
+  .zoom {
+    background: #16483c;
+    color: white;
+    font-size: 24px;
+  }
+  .zoom button {
+    color: #143c32;
+  }
+  @media (max-width: 640px) {
+    height: calc(100dvh - 96px);
+    .tools {
+      left: 7px;
+      top: 9px;
+    }
+    .tools button,
+    form button {
+      padding: 9px;
+      font-size: 12px;
+    }
+    .source {
+      display: none;
+    }
+    aside {
+      right: 3%;
+      top: 60px;
+    }
+    .paper {
+      padding: 16px;
+    }
+    .dock {
+      bottom: 10px;
+    }
+    .board button {
+      font-size: 48px;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

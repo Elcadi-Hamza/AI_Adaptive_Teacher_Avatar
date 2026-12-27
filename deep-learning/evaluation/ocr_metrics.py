@@ -64,6 +64,13 @@ def normalize_latex(text):
         text
     )
 
+        # Remove redundant grouping around simple square roots.
+    text = re.sub(
+        r"(^|=|\+|-)\{(\\sqrt\{[^{}]+\})\}(?=[+\-=]|$)",
+        r"\1\2",
+        text
+    )
+
     return text
 
 

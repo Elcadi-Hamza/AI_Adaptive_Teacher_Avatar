@@ -51,6 +51,7 @@ export interface ChatPerception {
 }
 
 export interface ChatInput {
+  classroomAction?: "generate_exercise";
   message?: string;
   equation?: string;
   studentAnswer?: string;

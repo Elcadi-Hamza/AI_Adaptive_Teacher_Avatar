@@ -5,6 +5,7 @@ from typing import Any, TypedDict
 class TeacherState(TypedDict, total=False):
     question: str
     intent: str
+    classroom_action: str
 
     student_id: str
     session_id: int | str

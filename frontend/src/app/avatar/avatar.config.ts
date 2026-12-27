@@ -36,8 +36,8 @@ const AVATAR_GESTURES: Record<string, { name: string; mirror: boolean }> = {
 export const AVATAR_CONFIG = {
   model: AVATURN_MODEL,
   fallbackModel: MPFB_FALLBACK_MODEL,
-  view: 'upper' as 'full' | 'mid' | 'upper' | 'head',
-  ttsEndpoint: '/api/tts',
+  view: 'full' as 'full' | 'mid' | 'upper' | 'head',
+  ttsEndpoint: 'http://127.0.0.1:8000/api/tts',
   voice: 'fr-FR-YvetteNeural',
   rate: 1.0,
   pitch: 0,

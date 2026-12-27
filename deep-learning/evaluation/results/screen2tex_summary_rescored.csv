@@ -1,0 +1,9 @@
+configuration,group_type,group,samples,correct,exact_match_pct,cer_pct,mean_inference_s
+screen2tex_104m_original,global,all,24,22,91.6667,2.2222,0.98874
+screen2tex_104m_original,modality,digital,8,8,100.0,0.0,1.379778
+screen2tex_104m_original,modality,photographed,8,8,100.0,0.0,0.786316
+screen2tex_104m_original,modality,handwritten,8,6,75.0,6.6667,0.800126
+screen2tex_104m_original,category,linear,6,6,100.0,0.0,1.012269
+screen2tex_104m_original,category,quadratic,6,4,66.6667,10.1449,1.09608
+screen2tex_104m_original,category,fraction,6,6,100.0,0.0,0.954411
+screen2tex_104m_original,category,radical,6,6,100.0,0.0,0.892198

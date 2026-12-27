@@ -18,7 +18,7 @@ from app.api.routes.progress import get_skill_summary, record_progress
 from app.api.routes.quizzes import _quiz_out, generate_quiz
 from app.models.chat import ChatMessage
 from app.models.progress import Progress
-from app.models.quiz import Quiz, QuizQuestion
+from app.models.quiz import Quiz, QuizQuestion, QuizAttempt
 from app.schemas.chat import AvatarStep, ChatResponse
 from app.schemas.progress import ProgressCreate
 from app.schemas.quiz import QuizGenerateRequest
@@ -43,6 +43,7 @@ class ChatInput:
     question_id: int | None = None
     image: Upload | None = None
     audio: Upload | None = None
+    classroom_action: str | None = None
 
 
 @dataclass
@@ -145,14 +146,15 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
             "question_id": q.id, "skill": q.skill, "topic": q.quiz.topic,
             "difficulty": q.quiz.difficulty, "equation": q.equation,
         }
-        if not equation:
-            equation = q.equation
+        equation = q.equation  # grade only the assigned equation
 
     if not equation:
         equation = extract_equation(message) or ""
 
     # intent hint (P2's supervisor can overrule it)
-    if not equation and _is_greeting(message):
+    if inp.classroom_action == "generate_exercise" and not equation:
+        intent = "generate_exercise"
+    elif not equation and _is_greeting(message):
         intent = "greeting"
     elif inp.student_answer is not None and equation:
         intent = "check_answer"
@@ -273,6 +275,10 @@ def _prepare(db: Session, inp: ChatInput, message: str, equation: str) -> Contex
             ", ".join(verified["solutions"])
             if verified and verified["solution_type"] == "finite" else None),
     }
+    if question and intent == "check_answer":
+        p2_payload["classroom_action"] = "evaluate_answer"
+    elif intent == "generate_exercise" and inp.classroom_action == "generate_exercise":
+        p2_payload["classroom_action"] = "generate_exercise"
     p2_payload = {k: v for k, v in p2_payload.items() if v is not None}
 
     return Context(
@@ -432,7 +438,7 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
             warnings.append(f"p2_error: {code}" if code else "p2_invalid_response")
         if (ctx.intent == "generate_exercise" or p2_exercise_bad) and exercise_out is None:
             exercise_out = generate_quiz(
-                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=1),
+                QuizGenerateRequest(student_id=ctx.student_ref, session_id=ctx.session_id, num_questions=1, difficulty=ctx.difficulty),
                 db=db,
             )
             ctx.agent_input["intent_hint"] = "generate_exercise"
@@ -444,6 +450,15 @@ def _finalize(db: Session, ctx: Context, p2_raw: dict | None, warnings: list[str
     intent = avatar.get("intent") or ctx.intent
     next_action = avatar.get("next_action")
 
+    if ctx.question and ctx.assessment is not None:
+        qid = ctx.question["question_id"]
+        count = db.query(func.count(QuizAttempt.id)).filter(
+            QuizAttempt.student_id == ctx.student.id, QuizAttempt.question_id == qid
+        ).scalar()
+        check = ctx.assessment
+        db.add(QuizAttempt(question_id=qid, student_id=ctx.student.id,
+            attempt_number=count + 1, student_answer=ctx.agent_input["student_answer"],
+            correct=check["correct"], score=check["score"], error_type=check["error_type"]))
     # progress: P2's record wins, otherwise P3 records the evaluation itself
     saved = None
     pr = (p2_raw or {}).get("progress_record")

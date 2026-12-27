@@ -77,6 +77,12 @@ def configure_knowledge_agent(agent: KnowledgeAgentPort) -> None:
     knowledge_agent = agent
 
 def supervisor_node(state: TeacherState):
+    # Explicit exercise UI actions have a known destination. Free chat still uses the supervisor.
+    action = state.get("classroom_action")
+    if action == "generate_exercise" or (
+        action == "evaluate_answer" and state.get("equation") and state.get("student_answer")
+    ):
+        return {"intent": action, "supervisor_decision": {"intent": action}}
     try:
         decision = supervisor.decide(
             state["question"]

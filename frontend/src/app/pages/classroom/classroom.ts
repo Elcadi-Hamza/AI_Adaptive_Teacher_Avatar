@@ -1,19 +1,30 @@
-import {
-  Component,
-  OnDestroy,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ElementRef, afterNextRender } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Api } from '../../core/services/api';
+import { Progress } from '../../core/services/progress';
+import type { SkillSummary } from '../../core/models/progress';
+import type { QuizQuestionDto } from '../../core/models/quiz';
+import { classroom } from './room';
+interface Paper {
+  quiz_id: number;
+  topic: string;
+  difficulty: string;
+  mark: number | null;
+  answered: number;
+  questions: (QuizQuestionDto & {
+    options: string[];
+    last_answer: string | null;
+    last_score: number | null;
+  })[];
+}
+import { Component, OnDestroy, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import katex from 'katex';
 
-import type {
-  AvatarStep,
-  BoardAction,
-} from '../../core/models/chat';
+import type { AvatarStep, BoardAction } from '../../core/models/chat';
 
 import type { SpeechPhraseTiming } from '../../avatar/avatar.component';
 import { AvatarHostComponent } from '../../avatar/avatar-host.component';
@@ -46,16 +57,192 @@ interface BoardLine {
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 @Component({
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    AvatarHostComponent,
-  ],
+  imports: [MatButtonModule, MatIconModule, AvatarHostComponent],
   selector: 'app-classroom',
   styleUrl: './classroom.scss',
   templateUrl: './classroom.html',
 })
 export class Classroom implements OnDestroy {
+  readonly api = inject(Api);
+  readonly router = inject(Router);
+  readonly progress = inject(Progress);
+  readonly tab = signal('learn');
+  readonly papers = signal<Paper[]>([]);
+  readonly skills = signal<SkillSummary[]>([]);
+  readonly current = signal<Paper | null>(null);
+  readonly seat = signal(localStorage.getItem('classSeat') || 'B2');
+  readonly seats = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'];
+  readonly seating = signal(false);
+  readonly zoom = signal(false);
+  readonly fallback = signal(false);
+  readonly status = signal('');
+  readonly caption = signal('');
+  readonly source = signal('');
+  readonly writing = signal(false);
+  readonly draft = signal<Record<number, string>>({});
+  readonly done = new Set<number>();
+  readonly stage = viewChild.required<ElementRef>('stage');
+  readonly board = viewChild.required<ElementRef>('board');
+  readonly teacher = viewChild.required<ElementRef>('teacher');
+  private room?: ReturnType<typeof classroom>;
+  private revision = 0;
+  constructor() {
+    inject(ActivatedRoute)
+      .queryParams.pipe(takeUntilDestroyed())
+      .subscribe((p) => {
+        this.tab.set(p['tab'] || 'learn');
+        this.closePaper();
+        this.seating.set(false);
+        this.zoom.set(false);
+        if (this.tab() === 'quiz' || this.tab() === 'progress') void this.reload();
+      });
+    afterNextRender(() => {
+      try {
+        this.room = classroom(
+          this.stage().nativeElement,
+          this.board().nativeElement,
+          this.teacher().nativeElement,
+        );
+        this.choose(this.seats.includes(this.seat()) ? this.seat() : 'B2');
+      } catch (e) {
+        this.fallback.set(true);
+        console.error(e);
+      }
+    });
+  }
+  choose(s: string) {
+    this.seat.set(s);
+    localStorage.setItem('classSeat', s);
+    this.room?.setSeat(s.charCodeAt(0) - 65, +s[1] - 2);
+    this.seating.set(false);
+  }
+  async reload() {
+    const id = ++this.revision;
+    try {
+      const list = await this.api.get<Paper[]>(
+        '/quiz/library/' + encodeURIComponent(this.session.studentRef()!),
+      );
+      if (id === this.revision) this.papers.set(list);
+      if (this.tab() === 'progress') this.skills.set(await this.progress.skills());
+    } catch (e) {
+      this.error.set(String(e));
+    }
+  }
+  openPaper(p: Paper) {
+    if (this.busy()) return;
+    this.current.set(p);
+    this.draft.set({});
+    this.done.clear();
+    this.room?.desk(true);
+    this.error.set(null);
+  }
+  closePaper() {
+    this.current.set(null);
+    this.room?.desk(false);
+  }
+  answer(id: number, value: string) {
+    this.draft.update((d) => ({ ...d, [id]: value }));
+  }
+  async generate() {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set(null);
+    this.status.set('Préparation de l’exercice…');
+    try {
+      const r = await this.chat.send({
+        classroomAction: "generate_exercise",
+        message: 'Génère un exercice adapté à mon niveau sur les équations du premier degré.',
+      });
+      this.source.set(r.source);
+      await this.reload();
+      if (!r.exercise) throw Error('Aucun exercice reçu. Vérifie P2.');
+      this.turns.update((t) => [...t, { id: this.nextTurnId++, role: 'teacher', steps: r.steps }]);
+    } catch (e) {
+      this.error.set(String(e));
+    } finally {
+      this.status.set('');
+      this.busy.set(false);
+    }
+  }
+  async grade(p: Paper) {
+    if (this.busy()) return;
+    if (p.questions.some((q) => !this.draft()[q.question_id]?.trim())) {
+      this.error.set('Complète toutes les réponses.');
+      return;
+    }
+    this.avatar()?.resumeAudio();
+    this.busy.set(true);
+    this.error.set(null);
+    const review: AvatarStep[] = [];
+    try {
+      for (const q of p.questions) {
+        if (this.done.has(q.question_id)) continue;
+        this.status.set('Correction · ' + q.position + ' / ' + p.questions.length);
+        const answer = this.draft()[q.question_id].trim();
+        const r = await this.chat.send({
+          message: 'Corrige ma réponse et explique mes erreurs.',
+          questionId: q.question_id,
+          studentAnswer: answer,
+        });
+        if (!r.evaluation) throw Error('Correction indisponible.');
+        this.done.add(q.question_id);
+        this.source.set(r.source);
+        const check = r.evaluation;
+        const steps: AvatarStep[] = [
+          {
+            speech: 'Question ' + q.position + '. ' + check.feedback,
+            gesture: 'point_board',
+            emotion: check.correct ? 'happy' : 'encouraging',
+            board_action: { type: 'write', latex: q.equation_latex },
+          },
+        ];
+        if (!check.correct) {
+          steps.push(...r.steps.filter(s => s.speech.trim() !== check.feedback.trim()));
+          const solution = r.math?.solutions_latex?.join(', ');
+          if (solution)
+            steps.push({
+              speech: 'La réponse attendue est ' + check.expected_solutions.join(' ou ') + '.',
+              emotion: 'friendly',
+              gesture: 'point_board',
+              board_action: { type: 'highlight', latex: 'S=\\{' + solution + '\\}' },
+            });
+        }
+        this.turns.update((t) => [
+          ...t,
+          {
+            id: this.nextTurnId++,
+            role: 'student',
+            equation: q.equation_latex,
+            message: 'Ma réponse : ' + answer,
+          },
+          { id: this.nextTurnId++, role: 'teacher', steps },
+        ]);
+        review.push(...steps);
+      }
+      await this.reload();
+      const mark = this.papers().find((x) => x.quiz_id === p.quiz_id)?.mark;
+      review.unshift({
+        speech:
+          mark == null
+            ? 'Reprenons les réponses ensemble.'
+            : 'Ta note est de ' + mark + ' sur cent.',
+        gesture: 'nod',
+        emotion: 'friendly',
+        board_action: { type: 'clear' },
+      });
+      this.closePaper();
+      this.status.set('');
+      await this.router.navigateByUrl('/learn');
+      if (!this.destroyed) await this.playSteps(this.nextTurnId++, review);
+    } catch (e) {
+      this.error.set(String(e));
+      await this.reload();
+    } finally {
+      this.busy.set(false);
+      this.status.set('');
+    }
+  }
+
   // Services
   protected readonly session = inject(Session);
 
@@ -122,10 +309,7 @@ export class Classroom implements OnDestroy {
 
     if (this.busy() || this.transcribing()) return;
 
-    if (
-      !navigator.mediaDevices?.getUserMedia ||
-      typeof MediaRecorder === 'undefined'
-    ) {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
       this.voiceStatus.set('Enregistrement audio non disponible.');
       return;
     }
@@ -142,9 +326,7 @@ export class Classroom implements OnDestroy {
         'audio/ogg;codecs=opus',
       ];
 
-      const mimeType = supportedTypes.find((type) =>
-        MediaRecorder.isTypeSupported(type),
-      );
+      const mimeType = supportedTypes.find((type) => MediaRecorder.isTypeSupported(type));
 
       const recorder = mimeType
         ? new MediaRecorder(stream, { mimeType })
@@ -167,10 +349,7 @@ export class Classroom implements OnDestroy {
       };
 
       recorder.onstop = () => {
-        const actualType =
-          recorder.mimeType ||
-          this.audioChunks[0]?.type ||
-          'audio/webm';
+        const actualType = recorder.mimeType || this.audioChunks[0]?.type || 'audio/webm';
 
         const audio = new Blob(this.audioChunks, {
           type: actualType,
@@ -190,38 +369,26 @@ export class Classroom implements OnDestroy {
 
         const extension = this.getAudioExtension(actualType);
 
-        void this.transcribeRecording(
-          audio,
-          `recording.${extension}`,
-        );
+        void this.transcribeRecording(audio, `recording.${extension}`);
       };
 
       recorder.start();
       this.recording.set(true);
       this.voiceStatus.set('Enregistrement en cours… Clique sur Arrêter quand tu as terminé.');
       this.error.set(null);
-
     } catch (err: unknown) {
       this.voiceStatus.set(
-        err instanceof Error
-          ? err.message
-          : 'Impossible d’accéder au microphone.',
+        err instanceof Error ? err.message : 'Impossible d’accéder au microphone.',
       );
     }
   }
 
-  private async transcribeRecording(
-    audio: Blob,
-    filename: string,
-  ): Promise<void> {
+  private async transcribeRecording(audio: Blob, filename: string): Promise<void> {
     this.transcribing.set(true);
     this.voiceStatus.set('Transcription en cours…');
 
     try {
-      const response = await this.speech.transcribe(
-        audio,
-        filename,
-      );
+      const response = await this.speech.transcribe(audio, filename);
 
       const recognizedText = response.text.trim();
 
@@ -230,22 +397,11 @@ export class Classroom implements OnDestroy {
         return;
       }
 
-      this.message.update((current) =>
-        [current.trim(), recognizedText]
-          .filter(Boolean)
-          .join(' '),
-      );
+      this.message.update((current) => [current.trim(), recognizedText].filter(Boolean).join(' '));
 
-      this.voiceStatus.set(
-        'Texte reconnu. Tu peux le corriger puis envoyer.',
-      );
-
+      this.voiceStatus.set('Texte reconnu. Tu peux le corriger puis envoyer.');
     } catch (err: unknown) {
-      this.voiceStatus.set(
-        err instanceof Error
-          ? err.message
-          : 'La transcription a échoué.',
-      );
+      this.voiceStatus.set(err instanceof Error ? err.message : 'La transcription a échoué.');
     } finally {
       this.transcribing.set(false);
     }
@@ -265,7 +421,6 @@ export class Classroom implements OnDestroy {
     this.mediaStream?.getTracks().forEach((track) => track.stop());
     this.mediaStream = null;
   }
-
 
   // ==========================================
   // CHAT
@@ -295,6 +450,7 @@ export class Classroom implements OnDestroy {
       },
     ]);
     this.avatar()?.resumeAudio();
+    this.voiceStatus.set(null);
     this.message.set('');
     this.equation.set('');
     this.selectedImage.set(null);
@@ -316,6 +472,8 @@ export class Classroom implements OnDestroy {
             equation,
           });
 
+      this.source.set(response.source);
+      if (response.exercise) void this.reload();
       const teacherTurnId = this.nextTurnId++;
 
       this.turns.update((items) => [
@@ -325,18 +483,13 @@ export class Classroom implements OnDestroy {
           role: 'teacher',
           steps: response.steps,
           warnings: response.warnings,
-          recognizedLatex:
-            response.perception?.recognized_latex ?? null,
+          recognizedLatex: response.perception?.recognized_latex ?? null,
         },
       ]);
 
       await this.playSteps(teacherTurnId, response.steps);
     } catch (err: unknown) {
-      this.error.set(
-        err instanceof Error
-          ? err.message
-          : 'Une erreur est survenue. Réessaie.',
-      );
+      this.error.set(err instanceof Error ? err.message : 'Une erreur est survenue. Réessaie.');
     } finally {
       this.busy.set(false);
     }
@@ -396,10 +549,7 @@ export class Classroom implements OnDestroy {
     }
   }
 
-  private async playSteps(
-    turnId: number,
-    steps: AvatarStep[],
-  ): Promise<void> {
+  private async playSteps(turnId: number, steps: AvatarStep[]): Promise<void> {
     const playbackId = ++this.playbackId;
 
     this.audioError.set(null);
@@ -415,19 +565,20 @@ export class Classroom implements OnDestroy {
         if (playbackId !== this.playbackId) return;
 
         const step = steps[index];
+        this.caption.set(step.speech);
 
         this.activeStepIndex.set(index);
         this.activeStepSpeechWordCount = countWords(step.speech);
 
-        this.activeWriteAction =
-          step.board_action?.type === 'write'
-            ? step.board_action
-            : null;
+        this.activeWriteAction = step.board_action?.type === 'write' ? step.board_action : null;
 
         this.activeWriteActionApplied = false;
 
         try {
-          await this.avatar()?.play(step);
+          if (this.avatarReady() === false) {
+            this.applyBoardAction(step.board_action ?? null);
+            await new Promise((r) => setTimeout(r, 1500));
+          } else await this.avatar()?.play(step);
         } finally {
           if (playbackId === this.playbackId) {
             this.finishCurrentBoardStep();
@@ -437,14 +588,11 @@ export class Classroom implements OnDestroy {
     } catch (err: unknown) {
       if (playbackId !== this.playbackId) return;
 
-      const detail =
-        err instanceof Error
-          ? err.message
-          : 'Lecture audio impossible.';
+      const detail = err instanceof Error ? err.message : 'Lecture audio impossible.';
 
-      this.audioError.set(
-        `${detail} Le texte reste disponible. Tu peux relancer la lecture.`,
-      );
+      for (const pending of steps.slice(this.activeStepIndex() + 1))
+        this.applyBoardAction(pending.board_action ?? null);
+      this.audioError.set(`${detail} Le texte reste disponible. Tu peux relancer la lecture.`);
     } finally {
       if (playbackId === this.playbackId) {
         this.finishCurrentBoardStep();
@@ -473,19 +621,14 @@ export class Classroom implements OnDestroy {
   protected onSpeechPhraseTiming(timing: SpeechPhraseTiming): void {
     if (this.progressiveBoardLineIndex === null) return;
 
-    this.boardTextReveal.revealPhrase(
-      timing.durationMs,
-      timing.wordCount,
-    );
+    this.boardTextReveal.revealPhrase(timing.durationMs, timing.wordCount);
   }
 
   // ==========================================
   // INTERACTIVE BOARD
   // ==========================================
 
-  protected applyBoardAction(
-    action: BoardAction | null | undefined,
-  ): void {
+  protected applyBoardAction(action: BoardAction | null | undefined): void {
     if (!action) return;
 
     if (action.type !== 'write') {
@@ -521,13 +664,10 @@ export class Classroom implements OnDestroy {
           const isProgressive = this.boardTextReveal.start(
             latex,
             this.activeStepSpeechWordCount,
-            (visibleText) =>
-              this.updateBoardLine(lineIndex, visibleText),
+            (visibleText) => this.updateBoardLine(lineIndex, visibleText),
           );
 
-          this.progressiveBoardLineIndex = isProgressive
-            ? lineIndex
-            : null;
+          this.progressiveBoardLineIndex = isProgressive ? lineIndex : null;
         }
 
         break;
@@ -541,16 +681,9 @@ export class Classroom implements OnDestroy {
           const lastIndex = lines.length - 1;
           const lastLine = lines[lastIndex];
 
-          if (
-            !latex ||
-            (lastLine &&
-              formatBoardMath(lastLine.latex) ===
-                formatBoardMath(latex))
-          ) {
+          if (!latex || (lastLine && formatBoardMath(lastLine.latex) === formatBoardMath(latex))) {
             return lines.map((line, index) =>
-              index === lastIndex
-                ? { ...line, highlighted: true }
-                : line,
+              index === lastIndex ? { ...line, highlighted: true } : line,
             );
           }
 
@@ -587,11 +720,7 @@ export class Classroom implements OnDestroy {
 
   private updateBoardLine(index: number, latex: string): void {
     this.boardLines.update((lines) =>
-      lines.map((line, lineIndex) =>
-        lineIndex === index
-          ? { ...line, latex }
-          : line,
-      ),
+      lines.map((line, lineIndex) => (lineIndex === index ? { ...line, latex } : line)),
     );
   }
 
@@ -615,16 +744,10 @@ export class Classroom implements OnDestroy {
   // ==========================================
 
   protected isActiveStep(turnId: number, index: number): boolean {
-    return (
-      this.activeTurnId() === turnId &&
-      this.activeStepIndex() === index
-    );
+    return this.activeTurnId() === turnId && this.activeStepIndex() === index;
   }
 
-  protected trackTurn(
-    _index: number,
-    turn: ClassroomTurn,
-  ): number {
+  protected trackTurn(_index: number, turn: ClassroomTurn): number {
     return turn.id;
   }
 
@@ -634,6 +757,7 @@ export class Classroom implements OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.room?.dispose();
 
     if (this.mediaRecorder?.state === 'recording') {
       this.mediaRecorder.stop();
